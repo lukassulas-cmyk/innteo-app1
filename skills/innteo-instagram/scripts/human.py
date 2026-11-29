@@ -95,9 +95,9 @@ def clean(text, phrases):
     if n:
         out = re.sub(r"(?<=\s)-(?=\s)", "–", out)
         changes.append(f"spojovník mezi mezerami → pomlčka ×{n}")
-    q = len(re.findall(r"[\"“”]", out))
+    q = len(re.findall(r"[\"”]", out))
     if q:
-        out = re.sub(r"[“\"](?=\S)([^\"“”\n]*?)[”\"“]", r"„\1“", out)
+        out = re.sub(r"(?<!„)[“\"](?=\S)([^\"“”„\n]*?)[”\"]", r"„\1“", out)
         rest = len(re.findall(r"[\"”]", out))
         changes.append(f"uvozovky → „české“ ×{(q - rest) // 2}")
     n = out.count("…")
@@ -175,7 +175,7 @@ def score(text, phrases, structures):
     inv = sum(1 for ch in text if ch in INVISIBLE or ch in SPACES or
               (unicodedata.category(ch) == "Cf" and ch not in "\n\t"))
     em = text.count("—")
-    curly = len(re.findall(r"[“”\"]", text))
+    curly = len(re.findall(r"[”\"]", text))  # „české“ končí na “, to je správně
     per1k = (inv * 3 + em * 2 + curly * 0.5) * 1000 / max(len(text), 1)
     fp = clamp(100 - per1k * 8)
     fp_d = f"{inv} neviditelných znaků, {em}× —, {curly} anglických uvozovek"

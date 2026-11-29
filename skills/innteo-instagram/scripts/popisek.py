@@ -117,7 +117,7 @@ def analyse(text, cut=TRUNCATE, keywords=None):
         add("JEDNA VÝZVA", "VAROVÁNÍ", f"{len(asks)} výzvy ({', '.join(asks)}). Dvě výzvy = žádná")
     dens = len(emoji) * 100 / max(chars, 1)
     add("EMOJI", "VAROVÁNÍ" if dens > 4 else "OK", f"{len(emoji)} emoji, {dens:.1f} na 100 znaků")
-    if "—" in s or re.search(r"[\"“”]", s):
+    if "—" in s or re.search(r"[\"”]", s):
         add("TYPOGRAFIE", "VAROVÁNÍ", "anglická pomlčka — nebo uvozovky \"…\" – spusť human.py --fix")
     if keywords:
         lo = s.lower()
