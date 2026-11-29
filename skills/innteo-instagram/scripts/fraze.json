@@ -1,0 +1,110 @@
+{
+  "note": "Seznam strojových / letákových frází pro human.py. Klíč = fráze (malými písmeny, hledá se bez ohledu na velikost). Hodnota = náhrada; prázdný řetězec = smazat; null = jen označit, přepsat ručně. Uprav podle sebe.",
+  "phrases": {
+    "v dnešní rychle se měnící době": "dnes",
+    "v dnešní rychlé době": "dnes",
+    "v dnešní době": "dnes",
+    "v současné době": "teď",
+    "v neposlední řadě": "a taky",
+    "závěrem lze říci": null,
+    "stojí za zmínku, že": "",
+    "je důležité zmínit, že": "",
+    "je třeba zdůraznit, že": "",
+    "pojďme se ponořit": "pojďme na to",
+    "ponořme se": "pojďme na to",
+    "pojďme se podívat": "koukni",
+    "nedílnou součástí": "součástí",
+    "nedílná součást": "součást",
+    "klíčovou roli": "hlavní roli",
+    "hraje klíčovou roli": "rozhoduje",
+    "komplexní řešení": null,
+    "řešení na míru": null,
+    "na míru": null,
+    "jsme lídrem": null,
+    "lídr na trhu": null,
+    "lídrem na trhu": null,
+    "špičková kvalita": null,
+    "nejvyšší kvalita": null,
+    "profesionální přístup": null,
+    "individuální přístup": null,
+    "maximální spokojenost": null,
+    "spokojenost zákazníků je pro nás": null,
+    "synergie": null,
+    "synergii": null,
+    "robustní": "spolehlivý",
+    "bezproblémový": "hladký",
+    "bezproblémově": "hladce",
+    "revoluční": null,
+    "inovativní přístup": null,
+    "posunout na další úroveň": "zlepšit",
+    "posuňte na další úroveň": "zlepšete",
+    "na další úroveň": "dál",
+    "odemknout potenciál": "využít",
+    "odemkněte potenciál": "využijte",
+    "plný potenciál": null,
+    "neváhejte nás kontaktovat": "napiš nám",
+    "neváhejte se na nás obrátit": "napiš nám",
+    "neváhejte": "",
+    "jsme tu pro vás": "",
+    "s radostí vám pomůžeme": "pomůžeme",
+    "dovolujeme si vás pozvat": "zveme tě",
+    "v tomto videu": null,
+    "v dnešním videu": null,
+    "dneska bych chtěl": null,
+    "zastav scrollování": null,
+    "přestaň scrollovat": null,
+    "sleduj pro víc": null,
+    "sledujte pro více": null,
+    "označ kamaráda": null,
+    "označ někoho, kdo": null,
+    "dej like, pokud": null,
+    "algoritmus miluje": null,
+    "game changer": null,
+    "gamechanger": null,
+    "must have": null,
+    "next level": null,
+    "wow efekt": null,
+    "zcela zásadní": "zásadní",
+    "naprosto klíčové": "zásadní",
+    "nepochybně": "",
+    "bezesporu": "",
+    "v podstatě": "",
+    "de facto": "",
+    "samozřejmě": "",
+    "efektivně a efektivně": "efektivně"
+  },
+  "structures": [
+    [
+      "(?i)\\bnejde (jen|pouze|jenom) o\\b[^.!?]{1,80}\\bjde o\\b",
+      "„Nejde jen o X, jde o Y“ – staged reveal, přepiš přímo"
+    ],
+    [
+      "(?i)\\bnejen\\b[^.!?]{1,60}\\bale (i|také|taky)\\b",
+      "„nejen X, ale i Y“ – zvaž přímější větu"
+    ],
+    [
+      "(?m)^\\s*[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][^.!?\\n]{0,25}\\?\\s*$",
+      "řečnická otázka na samostatném řádku („Výsledek?“)"
+    ],
+    [
+      "(?i)\\bv (tomto|dnešním) (videu|příspěvku)\\b",
+      "úvod videa / příspěvku – vyškrtni, začni rovnou věcí"
+    ],
+    [
+      "(?m)^(\\s*[\\U0001F300-\\U0001FAFF\\u2600-\\u27BF].*\\n){3,}",
+      "seznam s emoji na začátku řádků – vypadá strojově"
+    ],
+    [
+      "\\b[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]{3,}\\s+[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]{3,}\\s+[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]{3,}\\b",
+      "3+ slova VELKÝMI za sebou"
+    ],
+    [
+      "(?:#\\w+\\s*){6,}",
+      "zeď hashtagů (víc než 5)"
+    ],
+    [
+      "(?i)\\b(\\w+ý|\\w+í|\\w+á|\\w+é), (\\w+ý|\\w+í|\\w+á|\\w+é) a (\\w+ý|\\w+í|\\w+á|\\w+é)\\b",
+      "trojice přídavných jmen – vyber jedno, nebo ho nahraď číslem"
+    ]
+  ]
+}

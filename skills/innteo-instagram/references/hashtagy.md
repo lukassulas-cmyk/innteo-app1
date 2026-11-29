@@ -1,35 +1,31 @@
 # Hashtagy pro INNTEO
 
-Pravidla: 8–15 hashtagů, vždy 1–2 značkové + mix širokých (velké dosahy) a úzkých (relevantní komunita). Hashtagy dávej na konec popisku, oddělené tečkou na samostatném řádku. Neopakuj pořád stejnou sadu – střídej.
+**Max. 5 na post** (limit Instagramu od 18. 12. 2025). Hashtag je štítek tématu, ne zdroj dosahu – dosah dělají hledané fráze v textu. Proto: 1 značkový + 3–4 konkrétní tematické. Generické (#viral, #fyp, #explore, #instagood, #reels) nikdy – nic nepopisují.
 
-## Značkové (vždy 1–2)
-#innteo #innteosulas #innteohvac
+## Zásobník
 
-## HVAC obecně
-#hvac #hvaccz #vzduchotechnika #vzt #klimatizace #chlazeni #vytapeni #topeni #tepelnecerpadlo #rekuperace #ventilace #technickazarizenibudov #tzb
+**Značkové (1):** #innteo
 
-## MaR / chytré budovy
-#mar #mereniaregulace #regulace #automatizacebudov #buildingautomation #bms #smartbuilding #chytrabudova #dispecink #scada #bacnet #modbus #plc
+**HVAC:** #vzduchotechnika #vzt #rekuperace #klimatizace #chlazeni #vytapeni #tepelnecerpadlo #hvac #tzb
 
-## Stavba / realizace
-#stavba #stavebnictvi #montaz #realizace #developer #developerskyprojekt #novostavba #rekonstrukce #kolaudace #stavbyvcr
+**MaR / chytré budovy:** #mereniaregulace #mar #automatizacebudov #bms #smartbuilding #dispecink #bacnet #modbus
 
-## Úspory / energie / legislativa
-#energetickauspora #uspora #energie #penb #udrzitelnost #esg #energetickymanagement #nzeb
+**Stavba / investoři:** #stavebnictvi #developer #novostavba #rekonstrukce #kolaudace
 
-## Facility / provoz
-#facilitymanagement #spravabudov #servis #udrzba #provozbudov
+**Energie / legislativa:** #uspora #energetickauspora #penb #esg
 
-## Lidi / nábor / komunita
-#technik #remeslo #prace #nabor #hledamekolegu #kariera #projektant #technickaprace
+**Facility:** #facilitymanagement #spravabudov #servisvzt
 
-## AI a inovace
-#ai #umelainteligence #digitalizace #inovace #proptech #construtech
+**Lidi / nábor:** #technik #remeslo #nabor #projektant
 
-## Lokální (doplň dle zakázky)
-#praha #brno #ostrava #plzen #olomouc #morava #cechy #ceskarepublika
+**AI:** #ai #digitalizace #proptech
 
-## Příklady sad
-- **Reel ze stavby (VZT):** #innteo #vzduchotechnika #vzt #hvac #hvaccz #montaz #stavba #stavebnictvi #remeslo #tzb #[mesto]
-- **Edukace MaR pro správce:** #innteo #mar #mereniaregulace #facilitymanagement #spravabudov #bms #smartbuilding #energetickauspora #provozbudov #tzb
-- **Pro developery:** #innteo #developer #developerskyprojekt #novostavba #kolaudace #hvac #mar #tzb #stavebnictvi #penb
+**Lokální:** #praha #brno #ostrava … (podle zakázky)
+
+## Hotové sady (vždy max. 5)
+- **Ze stavby VZT:** #innteo #vzduchotechnika #tzb #stavebnictvi #[mesto]
+- **MaR pro správce:** #innteo #mereniaregulace #facilitymanagement #spravabudov #uspora
+- **Pro developery:** #innteo #developer #tzb #mereniaregulace #kolaudace
+- **Pro projektanty:** #innteo #projektant #tzb #bms #vzduchotechnika
+- **AI ve firmě:** #innteo #ai #digitalizace #stavebnictvi #tzb
+- **Nábor:** #innteo #nabor #technik #remeslo #tzb
