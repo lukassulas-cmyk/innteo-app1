@@ -1,6 +1,6 @@
 {
   "name": "innteo-field-tool",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "private": true,
   "description": "INNTEO Sulas – HVAC/MaR Field Tool (PWA + Android)",
   "scripts": {

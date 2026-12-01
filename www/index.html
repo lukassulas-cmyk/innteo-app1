@@ -87,14 +87,15 @@ html{-webkit-text-size-adjust:100%}
 <body>
 <div class="app" id="app"></div>
 
+<script src="faktury.js"></script>
 <script>
 // ════════════════════════════════════════════════════════════
 // INNTEO Sulas – HVAC / MaR Field Tool v4.0
 // PWA (web) + Android aplikace (Capacitor) – viz README.md
 // ════════════════════════════════════════════════════════════
 
-const APP_VERSION="4.0.0";
-const TABS=["protocol","checklist","errors","diag","calc","pt","fgas","clients","mar","codesys","cheat","ref","data"];
+const APP_VERSION="4.1.0";
+const TABS=["protocol","checklist","errors","diag","calc","pt","fgas","clients","mar","codesys","cheat","ref","invoice","data"];
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const IS_NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const PLATFORM=IS_NATIVE?window.Capacitor.getPlatform():"web";
@@ -803,6 +804,9 @@ let state={
   company:Object.assign({name:"INNTEO Sulas s.r.o.",line:"HVAC • MaR • Servis",contact:""},load("innteo_company",{})),
   // Archiv protokolů
   protocols:load("innteo_protocols",[]),
+  // Fakturace (faktury.js)
+  invClients:load("innteo_inv_clients",[]),
+  invoices:load("innteo_invoices",[]),
   clientForm:{name:"",address:"",phone:"",email:"",notes:""},
   clientSearch:"",
   // MaR veličiny
@@ -854,7 +858,7 @@ function render(){
     {id:"diag",l:"🔍 Diagn."},{id:"calc",l:"🔢 Kalkulačky"},{id:"pt",l:"🌡️ P-T"},
     {id:"fgas",l:"📗 F-Gas"},{id:"clients",l:"👥 Klienti"},{id:"mar",l:"📐 Veličiny"},
     {id:"codesys",l:"💻 CODESYS"},{id:"cheat",l:"📖 MaR Cheat"},{id:"ref",l:"🧊 Chladiva"},
-    {id:"data",l:"⚙️ Data"},
+    {id:"invoice",l:"🧾 Faktury"},{id:"data",l:"⚙️ Data"},
   ];
   const tabBar=h("div",{className:"tabs"});
   tabs.forEach(t=>{
@@ -880,6 +884,7 @@ function render(){
     case"codesys":renderCodesys(content);break;
     case"cheat":renderCheat(content);break;
     case"ref":renderRef(content);break;
+    case"invoice":renderInvoices(content);break;
     case"data":renderData(content);break;
   }
   app.append(content);
@@ -1365,7 +1370,7 @@ function renderRef(c){
 }
 
 // ── DATA / ZÁLOHA ──────────────────────────────────────────
-const BACKUP_KEYS={clients:"innteo_clients",fgEntries:"innteo_fgas",protocols:"innteo_protocols"};
+const BACKUP_KEYS={clients:"innteo_clients",fgEntries:"innteo_fgas",protocols:"innteo_protocols",invClients:"innteo_inv_clients",invoices:"innteo_invoices"};
 
 function exportFgasCsv(){
   const actionMap={check:"Kontrola těsnosti",add:"Doplnění",recover:"Odsátí",install:"Nová náplň",decommission:"Vyřazení"};
@@ -1382,6 +1387,7 @@ function exportFgasCsv(){
 function exportBackup(){
   const data={app:"innteo-field-tool",version:APP_VERSION,exported:new Date().toISOString()};
   Object.keys(BACKUP_KEYS).forEach(k=>data[k]=state[k]);
+  data.invSupplier=load("innteo_inv_supplier",null);
   saveFile("innteo-zaloha-"+today()+".json",JSON.stringify(data,null,2),"application/json")
     .then(ok=>{if(!ok)return;store("innteo_last_backup",new Date().toISOString());render();})
     .catch(e=>alert(e.message));
@@ -1400,6 +1406,7 @@ function importBackup(file){
       else state[k]=data[k];
       store(BACKUP_KEYS[k],state[k]);
     });
+    if(data.invSupplier&&typeof data.invSupplier==="object"&&(merge?!localStorage.getItem("innteo_inv_supplier"):true)){store("innteo_inv_supplier",data.invSupplier);state.inv=null;}
     toast("✅ Záloha obnovena");render();
   };
   rd.readAsText(file);
@@ -1410,7 +1417,7 @@ function renderData(c){
   const stat=(l,v)=>h("div",{style:{flex:"1",minWidth:"90px",background:"var(--inp)",border:"1px solid var(--border)",borderRadius:"8px",padding:"10px",textAlign:"center"}},
     h("div",{style:{fontSize:"22px",fontWeight:800,fontFamily:"monospace",color:"var(--accent)"}},v),h("div",{style:{fontSize:"10px",color:"var(--dim)",textTransform:"uppercase",letterSpacing:"1px"}},l));
   c.append(h("div",{style:{display:"flex",gap:"8px",flexWrap:"wrap",marginBottom:"14px"}},
-    stat("Protokoly",state.protocols.length),stat("Klienti",state.clients.length),stat("F-Gas záznamy",state.fgEntries.length)));
+    stat("Protokoly",state.protocols.length),stat("Klienti",state.clients.length),stat("F-Gas záznamy",state.fgEntries.length),stat("Faktury",state.invoices.length)));
 
   const last=load("innteo_last_backup",null);
   const bk=h("div",{className:"card"});
@@ -1452,7 +1459,7 @@ function renderData(c){
   const dz=h("div",{className:"card",style:{borderColor:"rgba(239,68,68,.3)"}});
   dz.append(h("div",{className:"card-title",style:{color:"var(--red)"}},"⚠️ Smazat všechna data"));
   dz.append(h("button",{className:"btn btn-danger btn-sm",onClick:()=>{
-    if(!confirm("Opravdu smazat VŠECHNY protokoly, klienty a F-Gas záznamy? Tuto akci nelze vrátit."))return;
+    if(!confirm("Opravdu smazat VŠECHNY protokoly, klienty, F-Gas záznamy, firmy a vydané faktury? Tuto akci nelze vrátit."))return;
     Object.keys(BACKUP_KEYS).forEach(k=>{state[k]=[];store(BACKUP_KEYS[k],[]);});
     toast("Data smazána");render();
   }},"Smazat vše"));

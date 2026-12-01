@@ -15,6 +15,18 @@ Jedna aplikace, více podob:
 
 Funguje **offline** – po prvním načtení se vše uloží v zařízení.
 
+## Fakturace z výkazu hodin (v4.1) – záložka 🧾 Faktury
+
+1. **⚙️ Dodavatel** – jednou vyplnit údaje INNTEO (IČO, DIČ, adresa, účet, zápis v OR). IBAN a QR platba se dopočítají.
+2. **🏢 Firmy a sazby** – odběratelé s hodinovou sazbou, výchozím druhem práce, režimem DPH a splatností (IČO lze doplnit z ARES).
+3. **🧾 Nová faktura** – vybrat firmu → nahrát výkaz (Excel/CSV) nebo zadat hodiny → *Vystavit fakturu (PDF)*.
+
+- Na faktuře je **jen text „Za montáž klima potrubí“ / „Za montáž instalatérského potrubí“ a celková částka** – hodiny ani sazba se nevypisují (zůstávají jen ve vnitřní evidenci).
+- Výkaz: sloupec *Hodiny* / *Počet hodin* (8 · 8,5 · 8:30), nebo *Od* + *Do* (+ *Pauza*). Řádek *Celkem* se nepočítá, jen se s ním porovná součet. Se sloupcem *Firma* se vyberou řádky zvolené firmy. Vzor výkazu ke stažení přímo v aplikaci.
+- DPH: přenesená daňová povinnost (§ 92e), 21 % DPH, nebo neplátce. Číslování RRRRNNN (= variabilní symbol).
+- **📁 Vydané** – archiv faktur, opětovné stažení PDF, označení zaplaceno / po splatnosti. Firmy a faktury jsou součástí zálohy.
+- Knihovny `www/lib/` (pdfmake, SheetJS) se načítají až při použití a fungují offline.
+
 ## Co aplikace umí (v4.0)
 
 - Servisní protokol s **automatickým ukládáním rozpracovaného formuláře** a **archivem protokolů**
@@ -34,6 +46,8 @@ Funguje **offline** – po prvním načtení se vše uloží v zařízení.
 ```
 www/                 webová aplikace (to, co se nasazuje)
   index.html         celá aplikace
+  faktury.js         fakturace z výkazu hodin
+  lib/               pdfmake (PDF) a SheetJS (Excel)
   manifest.json      PWA manifest
   sw.js              service worker (offline)
   icons/             ikony
