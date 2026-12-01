@@ -9,16 +9,26 @@ const INV_WORK = {
   klima: "Za montáž klima potrubí",
   voda: "Za montáž instalatérského potrubí",
 };
+// Německý text položky (faktura v němčině / dvojjazyčná)
+const INV_WORK_DE = {
+  klima: "Montage von Klimarohrleitungen",
+  voda: "Montage von Sanitärrohrleitungen",
+};
 const INV_VAT = {
-  pdp: "Přenesená daňová povinnost (§ 92e) – daň odvede zákazník",
+  pdp: "Tuzemsko: přenesená daňová povinnost (§ 92e) – daň odvede zákazník",
+  eu: "EU / Německo: reverse charge (§ 13b UStG) – daň odvede zákazník",
   dph: "Faktura s DPH 21 %",
 };
+// Země odběratele: [česky, název na adrese]
+const INV_COUNTRIES = { CZ: ["Česko", ""], DE: ["Německo", "Deutschland"], AT: ["Rakousko", "Österreich"], SK: ["Slovensko", "Slovensko"], PL: ["Polsko", "Polska"] };
+const INV_LANGS = { cs: "Česky", de: "Německy", "cs-de": "Česky + německy (dvojjazyčně)" };
+const INV_CUR = { CZK: "Kč (CZK)", EUR: "Euro (EUR)" };
 const INV_VAT_RATE = 21;
 
 const INV_SUPPLIER_DEFAULT = {
   name: "INNTEO Sulas s.r.o.", street: "", city: "", ico: "", dic: "", register: "",
-  account: "", bank: "", iban: "", vatPayer: true, issuer: "", phone: "", email: "", web: "",
-  roundTotal: true,
+  account: "", bank: "", iban: "", bic: "", ibanEur: "", bankEur: "", freistellung: "",
+  vatPayer: true, issuer: "", phone: "", email: "", web: "", roundTotal: true,
 };
 
 function invInit() {
@@ -40,8 +50,8 @@ function invRound2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
 // Formát částky „45 000,00 Kč“ (nezlomitelná mezera – font v PDF ji umí)
 function invMoney(n, cur) {
   const neg = n < 0; const s = Math.abs(n).toFixed(2).split(".");
-  const int = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  return (neg ? "-" : "") + int + "," + s[1] + (cur === false ? "" : " Kč");
+  const int = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
+  return (neg ? "-" : "") + int + "," + s[1] + (cur === false ? "" : cur === "EUR" ? "\u00A0€" : "\u00A0Kč");
 }
 function invNum(n, d) { return (Math.round(n * 100) / 100).toFixed(d == null ? 2 : d).replace(".", ","); }
 function invDate(iso) { if (!iso) return ""; const p = iso.split("-"); return +p[2] + ". " + +p[1] + ". " + p[0]; }
@@ -242,28 +252,77 @@ function invHours() {
 }
 
 // ── Výpočet faktury ────────────────────────────────────────
-function invCalc(hours, rate, sup, vatMode) {
+function invCalc(hours, rate, sup, vatMode, currency) {
   const base = invRound2(hours * rate);
   const payer = sup.vatPayer;
-  const mode = !payer ? "none" : vatMode;
+  const mode = !payer ? "none" : (vatMode || "pdp");
   const vat = mode === "dph" ? invRound2(base * INV_VAT_RATE / 100) : 0;
   let total = invRound2(base + vat), rounding = 0;
-  if (sup.roundTotal) { const t = Math.round(total); rounding = invRound2(t - total); total = t; }
+  // Na celé koruny zaokrouhlujeme jen v Kč; eura zůstávají na centy
+  if (sup.roundTotal && currency !== "EUR") { const t = Math.round(total); rounding = invRound2(t - total); total = t; }
   return { base, vat, rounding, total, mode };
+}
+
+// ── Texty faktury: česky / německy / dvojjazyčně ───────────
+const INV_T = {
+  titleTax: ["FAKTURA – DAŇOVÝ DOKLAD", "RECHNUNG"],
+  title: ["FAKTURA", "RECHNUNG"],
+  no: ["číslo", "Nr."],
+  supplier: ["DODAVATEL", "RECHNUNGSSTELLER"],
+  customer: ["ODBĚRATEL", "RECHNUNGSEMPFÄNGER"],
+  ico: ["IČO", "Id.-Nr."],
+  dic: ["DIČ", "USt-IdNr."],
+  issue: ["DATUM VYSTAVENÍ", "RECHNUNGSDATUM"],
+  duzp: ["DATUM USKUTEČNĚNÍ PLNĚNÍ", "LEISTUNGSDATUM"],
+  duzpNo: ["DATUM PLNĚNÍ", "LEISTUNGSDATUM"],
+  due: ["DATUM SPLATNOSTI", "FÄLLIG AM"],
+  pay: ["FORMA ÚHRADY", "ZAHLUNGSART"],
+  payVal: ["Bankovní převod", "Überweisung"],
+  vs: ["VARIABILNÍ SYMBOL", "VERWENDUNGSZWECK"],
+  account: ["BANKOVNÍ ÚČET", "KONTO"],
+  bank: ["BANKA", "BANK"],
+  item: ["OZNAČENÍ DODÁVKY", "LEISTUNG"],
+  price: ["CENA", "BETRAG"],
+  priceNet: ["CENA BEZ DPH", "NETTOBETRAG"],
+  base: ["Základ daně", "Nettobetrag"],
+  vat: ["DPH", "USt."],
+  rc: ["daň odvede zákazník", "Steuerschuldnerschaft des Leistungsempfängers"],
+  sum: ["Celkem", "Summe"],
+  rounding: ["Zaokrouhlení", "Rundung"],
+  total: ["CELKEM K ÚHRADĚ", "ZU ZAHLEN"],
+  thanks: ["Děkujeme za spolupráci.", "Vielen Dank für die gute Zusammenarbeit."],
+  issuer: ["Vystavil", "Erstellt von"],
+  page: ["Strana", "Seite"],
+  supCountry: ["Česká republika", "Tschechische Republik"],
+};
+// t(lang,key): text v daném jazyce; dvojjazyčně „cs / de“ (sep = oddělovač)
+function invT(lang, key, sep) {
+  const v = INV_T[key];
+  if (lang === "de") return v[1];
+  if (lang === "cs-de") return v[0] === v[1] ? v[0] : v[0] + (sep == null ? " / " : sep) + v[1];
+  return v[0];
+}
+function invWorkLines(i) {
+  const cs = INV_WORK[i.workType] || i.workText, de = INV_WORK_DE[i.workType] || "";
+  if (i.lang === "de") return [de];
+  if (i.lang === "cs-de") return [cs, de];
+  return [cs];
 }
 
 // ── PDF ────────────────────────────────────────────────────
 const INV_C = { ink: "#0F172A", dim: "#64748B", line: "#E2E8F0", soft: "#F8FAFC", accent: "#D97706", accentSoft: "#FEF3C7" };
 
-function invPartyBlock(label, p, filled) {
+function invPartyBlock(label, p, filled, lang, foreignIds) {
   const lines = [
     { text: label, fontSize: 7.5, bold: true, color: INV_C.accent, characterSpacing: 1.2, margin: [0, 0, 0, 6] },
     { text: p.name || "", bold: true, fontSize: 11.5, color: INV_C.ink, margin: [0, 0, 0, 3] },
   ];
-  String(p.street || "").split(/\n/).concat(String(p.city || "").split(/\n/)).filter(Boolean).forEach(l => lines.push({ text: l, fontSize: 9.5, color: INV_C.ink }));
+  String(p.street || "").split(/\n/).concat(String(p.city || "").split(/\n/), p.countryLine ? [p.countryLine] : []).filter(Boolean)
+    .forEach(l => lines.push({ text: l, fontSize: 9.5, color: INV_C.ink }));
   const ids = [];
-  if (p.ico) ids.push({ text: [{ text: "IČO  ", color: INV_C.dim }, p.ico] });
-  if (p.dic) ids.push({ text: [{ text: "DIČ  ", color: INV_C.dim }, p.dic] });
+  // Zahraniční odběratel: IČO = registrační číslo (např. HRB), DIČ = USt-IdNr.
+  if (p.ico) ids.push({ text: [{ text: (foreignIds ? (lang === "cs" ? "Reg. č." : "Reg.-Nr.") : invT(lang, "ico")) + "  ", color: INV_C.dim }, p.ico] });
+  if (p.dic) ids.push({ text: [{ text: (foreignIds ? (lang === "cs" ? "DIČ" : "USt-IdNr.") : invT(lang, "dic")) + "  ", color: INV_C.dim }, p.dic] });
   if (ids.length) lines.push({ stack: ids, fontSize: 9.5, margin: [0, 6, 0, 0] });
   return {
     table: { widths: ["*"], body: [[{ stack: lines, margin: [12, 10, 12, 12] }]] },
@@ -271,44 +330,82 @@ function invPartyBlock(label, p, filled) {
   };
 }
 
+// Údaje pro platbu podle měny: CZK = český účet + QR Platba, EUR = IBAN/BIC + GiroCode (EPC QR)
+function invPayment(s, cur) {
+  if (cur === "EUR") {
+    const iban = (s.ibanEur || "").replace(/\s/g, "").toUpperCase() || invIbanOf(s);
+    return { iban, bic: (s.bic || "").replace(/\s/g, "").toUpperCase(), bank: s.bankEur || s.bank, account: "" };
+  }
+  return { iban: invIbanOf(s), bic: (s.bic || "").replace(/\s/g, "").toUpperCase(), bank: s.bank, account: s.account };
+}
+function invQr(i, pay) {
+  if (!pay.iban) return null;
+  const vs = String(i.number).replace(/\D/g, "").slice(0, 10);
+  if (i.currency === "EUR") {
+    // EPC QR (GiroCode) – načte ho každá německá bankovní aplikace
+    const name = String(i.supplier.name || "").slice(0, 70);
+    return ["BCD", "002", "1", "SCT", pay.bic, name, pay.iban, "EUR" + i.total.toFixed(2), "", "", ("Rechnung " + i.number).slice(0, 140)].join("\n");
+  }
+  return "SPD*1.0*ACC:" + pay.iban + "*AM:" + i.total.toFixed(2) + "*CC:CZK*X-VS:" + vs + "*MSG:FAKTURA " + String(i.number).replace(/\*/g, "");
+}
+
 function invDocDefinition(i) {
   const s = i.supplier, c = i.client;
-  const iban = invIbanOf(s);
+  const lang = i.lang || "cs", cur = i.currency || "CZK";
+  const T = (k, sep) => invT(lang, k, sep);
+  const L = k => invT(lang, k, "\n"); // popisky: dvojjazyčně na dva řádky
+  const M = n => invMoney(n, cur);
+  const pay = invPayment(s, cur);
   const payer = s.vatPayer;
-  const title = payer ? "FAKTURA – DAŇOVÝ DOKLAD" : "FAKTURA";
-  const info = (l, v) => ({ stack: [{ text: l, fontSize: 7.5, color: INV_C.dim, characterSpacing: 0.6, margin: [0, 0, 0, 2] }, Object.assign({ text: "–", fontSize: 10, bold: true, color: INV_C.ink }, typeof v === "object" ? v : { text: v || "–" })], margin: [0, 0, 0, 10] });
+  const foreign = c.country && c.country !== "CZ";
+  const info = (l, v) => ({ stack: [{ text: l, fontSize: 7.5, color: INV_C.dim, characterSpacing: 0.6, lineHeight: 1.05, margin: [0, 0, 0, 2] }, Object.assign({ text: "–", fontSize: 10, bold: true, color: INV_C.ink }, typeof v === "object" ? v : { text: v || "–" })], margin: [0, 0, 0, lang === "cs-de" ? 8 : 10] });
 
   const sumRows = [];
   const sumRow = (l, v, o) => sumRows.push([{ text: l, color: INV_C.dim, fontSize: 9.5, alignment: "right" }, Object.assign({ text: v, fontSize: 9.5, alignment: "right", color: INV_C.ink }, o || {})]);
   if (i.mode === "dph") {
-    sumRow("Základ daně " + INV_VAT_RATE + " %", invMoney(i.base));
-    sumRow("DPH " + INV_VAT_RATE + " %", invMoney(i.vat));
-  } else if (i.mode === "pdp") {
-    sumRow("Základ daně " + INV_VAT_RATE + " %", invMoney(i.base));
-    sumRow("DPH", "daň odvede zákazník");
+    sumRow(T("base") + " " + INV_VAT_RATE + " %", M(i.base));
+    sumRow(T("vat") + " " + INV_VAT_RATE + " %", M(i.vat));
+  } else if (i.mode === "pdp" || i.mode === "eu") {
+    sumRow(i.mode === "pdp" ? T("base") + " " + INV_VAT_RATE + " %" : T("base"), M(i.base));
+    sumRow(T("vat"), { text: lang === "cs-de" ? "daň odvede zákazník / Reverse Charge" : T("rc"), fontSize: 8.5, noWrap: true });
   } else {
-    sumRow("Celkem", invMoney(i.base));
+    sumRow(T("sum"), M(i.base));
   }
-  if (i.rounding) sumRow("Zaokrouhlení", invMoney(i.rounding));
+  if (i.rounding) sumRow(T("rounding"), M(i.rounding));
 
   const legal = [];
   if (i.mode === "pdp") legal.push("Daň odvede zákazník. Režim přenesení daňové povinnosti podle § 92e zákona č. 235/2004 Sb., o dani z přidané hodnoty.");
-  if (!payer) legal.push("Dodavatel není plátcem DPH.");
+  if (i.mode === "eu") {
+    if (lang !== "de") legal.push("Daň odvede zákazník. Plnění s místem plnění v jiném členském státě EU, daň přiznává příjemce plnění.");
+    if (lang !== "cs") legal.push("Steuerschuldnerschaft des Leistungsempfängers (Reverse Charge, § 13b UStG). Die Umsatzsteuer schuldet der Leistungsempfänger.");
+    else legal.push("Reverse charge – Steuerschuldnerschaft des Leistungsempfängers.");
+  }
+  if (c.country === "DE" && s.freistellung) legal.push("Freistellungsbescheinigung nach § 48b EStG: " + s.freistellung);
+  if (!payer) legal.push(lang === "de" ? "Der Rechnungssteller ist nicht umsatzsteuerpflichtig." : lang === "cs-de" ? "Dodavatel není plátcem DPH. / Der Rechnungssteller ist nicht umsatzsteuerpflichtig." : "Dodavatel není plátcem DPH.");
 
-  const qr = iban ? "SPD*1.0*ACC:" + iban + "*AM:" + i.total.toFixed(2) + "*CC:CZK*X-VS:" + String(i.number).replace(/\D/g, "").slice(0, 10) + "*MSG:FAKTURA " + String(i.number).replace(/\*/g, "") : null;
-
+  const qr = invQr(i, pay);
   const contactBits = [s.phone, s.email, s.web].filter(Boolean).join("   •   ");
+  const title = payer && lang !== "cs-de" ? T("titleTax") : T("title");
+  const subTitle = payer && lang === "cs-de" ? "daňový doklad" : "";
+  const sup = Object.assign({}, s, { countryLine: foreign ? T("supCountry") : "" });
+  const cli = Object.assign({}, c, { countryLine: foreign ? (INV_COUNTRIES[c.country] || [, c.country])[1] || c.country : "" });
+  const vsText = String(i.number).replace(/\D/g, "");
+
+  // Platební sloupec: CZK = číslo účtu + IBAN, EUR = IBAN + BIC
+  const payCols = cur === "EUR"
+    ? [info(L("bank"), pay.bank || ""), info("IBAN", pay.iban ? { text: invIbanPretty(pay.iban), fontSize: 9.5, noWrap: true } : ""), info("BIC / SWIFT", pay.bic || "")]
+    : [info(L("bank"), pay.bank || ""), info("IBAN", pay.iban ? { text: invIbanPretty(pay.iban), fontSize: 9.5, noWrap: true } : "")];
 
   return {
     pageSize: "A4",
     pageMargins: [42, 40, 42, 62],
-    info: { title: "Faktura " + i.number, author: s.name, subject: i.workText },
+    info: { title: (lang === "de" ? "Rechnung " : "Faktura ") + i.number, author: s.name, subject: invWorkLines(i).join(" / ") },
     defaultStyle: { font: "Roboto", fontSize: 10, color: INV_C.ink, lineHeight: 1.15 },
     footer: (page, pages) => ({
       margin: [42, 18, 42, 0],
       columns: [
         { text: [s.name, s.register ? " • " + s.register : ""].join(""), fontSize: 7.5, color: INV_C.dim, width: "*" },
-        { text: pages > 1 ? "Strana " + page + " / " + pages : "", fontSize: 7.5, color: INV_C.dim, alignment: "right", width: 70 },
+        { text: pages > 1 ? T("page") + " " + page + " / " + pages : "", fontSize: 7.5, color: INV_C.dim, alignment: "right", width: 90 },
       ],
     }),
     background: () => ({ canvas: [{ type: "rect", x: 0, y: 0, w: 595.28, h: 6, color: INV_C.accent }] }),
@@ -320,28 +417,29 @@ function invDocDefinition(i) {
             width: "*",
             columns: [
               { width: 38, table: { widths: [38], heights: [38], body: [[{ text: "IS", bold: true, fontSize: 15, color: "#FFFFFF", alignment: "center", margin: [0, 9, 0, 0] }]] }, layout: { hLineWidth: () => 0, vLineWidth: () => 0, fillColor: () => INV_C.accent } },
-              { width: "*", margin: [10, 3, 0, 0], stack: [{ text: s.name, bold: true, fontSize: 14 }, { text: "HVAC  •  MaR  •  Montáže", fontSize: 8.5, color: INV_C.dim, characterSpacing: 0.8 }] },
+              { width: "*", margin: [10, 3, 0, 0], stack: [{ text: s.name, bold: true, fontSize: 14 }, { text: "HVAC  •  MaR  •  " + (lang === "de" ? "Montage" : "Montáže"), fontSize: 8.5, color: INV_C.dim, characterSpacing: 0.8 }] },
             ],
           },
           {
             width: "auto", alignment: "right",
             stack: [
-              { text: title, bold: true, fontSize: payer ? 15 : 20, color: INV_C.ink, characterSpacing: 0.5 },
-              { text: [{ text: "číslo  ", color: INV_C.dim, bold: false, fontSize: 10 }, { text: String(i.number), color: INV_C.accent }], bold: true, fontSize: 14, margin: [0, 3, 0, 0] },
-            ],
+              { text: title, bold: true, noWrap: true, fontSize: lang === "cs" && payer ? 15 : 18, color: INV_C.ink, characterSpacing: 0.5 },
+              subTitle ? { text: subTitle, fontSize: 8.5, color: INV_C.dim } : null,
+              { text: [{ text: T("no") + "  ", color: INV_C.dim, bold: false, fontSize: 10 }, { text: String(i.number), color: INV_C.accent }], bold: true, fontSize: 14, margin: [0, 3, 0, 0] },
+            ].filter(Boolean),
           },
         ],
-        margin: [0, 6, 0, 22],
+        margin: [0, 6, 0, lang === "cs-de" ? 16 : 22],
       },
       // Dodavatel / Odběratel
-      { columns: [invPartyBlock("DODAVATEL", s, false), invPartyBlock("ODBĚRATEL", c, true)], columnGap: 14, margin: [0, 0, 0, 20] },
+      { columns: [invPartyBlock(T("supplier"), sup, false, lang, false), invPartyBlock(T("customer"), cli, true, lang, foreign)], columnGap: 14, margin: [0, 0, 0, lang === "cs-de" ? 14 : 20] },
       // Údaje o platbě
       {
         columns: [
-          { width: 88, stack: [info("DATUM VYSTAVENÍ", invDate(i.issue)), info("FORMA ÚHRADY", "Bankovní převod")] },
-          { width: 122, stack: [info(payer ? "DATUM USKUTEČNĚNÍ PLNĚNÍ" : "DATUM PLNĚNÍ", invDate(i.duzp)), info("VARIABILNÍ SYMBOL", String(i.number).replace(/\D/g, ""))] },
-          { width: 104, stack: [info("DATUM SPLATNOSTI", invDate(i.due)), info("BANKOVNÍ ÚČET", s.account || "")] },
-          { width: "*", stack: [info("BANKA", s.bank || ""), info("IBAN", iban ? { text: invIbanPretty(iban), fontSize: 9.5, noWrap: true } : "")] },
+          { width: 92, stack: [info(L("issue"), invDate(i.issue)), info(L("pay"), T("payVal", "\n"))] },
+          { width: 122, stack: [info(L(payer ? "duzp" : "duzpNo"), invDate(i.duzp)), info(L("vs"), vsText)] },
+          { width: 100, stack: [info(L("due"), invDate(i.due)), cur === "EUR" ? payCols[2] : info(L("account"), pay.account || "")] },
+          { width: "*", stack: [payCols[0], payCols[1]] },
         ],
         columnGap: 10, margin: [0, 0, 0, 12],
       },
@@ -350,10 +448,11 @@ function invDocDefinition(i) {
         table: {
           headerRows: 1, widths: ["*", 130],
           body: [
-            [{ text: "OZNAČENÍ DODÁVKY", style: "th" }, { text: i.mode === "none" ? "CENA" : "CENA BEZ DPH", style: "th", alignment: "right" }],
+            [{ text: T("item"), style: "th" }, { text: L(i.mode === "none" ? "price" : "priceNet"), style: "th", alignment: "right" }],
             [
-              { stack: [{ text: i.workText, bold: true, fontSize: 11 }].concat(i.note ? [{ text: i.note, fontSize: 9, color: INV_C.dim, margin: [0, 3, 0, 0] }] : []), margin: [10, 10, 0, 10] },
-              { text: invMoney(i.base), alignment: "right", fontSize: 11, bold: true, margin: [0, 10, 10, 10] },
+              { stack: invWorkLines(i).map((t, k) => ({ text: t, bold: k === 0, fontSize: k === 0 ? 11 : 10, color: k === 0 ? INV_C.ink : "#334155", margin: [0, k ? 2 : 0, 0, 0] }))
+                  .concat(i.note ? [{ text: i.note, fontSize: 9, color: INV_C.dim, margin: [0, 3, 0, 0] }] : []), margin: [10, 10, 0, 10] },
+              { text: M(i.base), alignment: "right", fontSize: 11, bold: true, margin: [0, 10, 10, 10] },
             ],
           ],
         },
@@ -375,8 +474,10 @@ function invDocDefinition(i) {
               {
                 margin: [0, 8, 0, 0],
                 table: { widths: ["*", "auto"], body: [[
-                  { text: "CELKEM K ÚHRADĚ", bold: true, fontSize: 9.5, color: INV_C.ink, characterSpacing: 0.6, noWrap: true, margin: [12, 11, 0, 9] },
-                  { text: invMoney(i.total), bold: true, fontSize: 16, color: INV_C.ink, alignment: "right", noWrap: true, margin: [10, 7, 12, 7] },
+                  lang === "cs-de"
+                    ? { stack: INV_T.total.map(t => ({ text: t, noWrap: true })), bold: true, fontSize: 8.5, color: INV_C.ink, characterSpacing: 0.6, margin: [12, 6, 0, 5] }
+                    : { text: T("total"), bold: true, fontSize: 9.5, color: INV_C.ink, characterSpacing: 0.6, noWrap: true, margin: [12, 11, 0, 9] },
+                  { text: M(i.total), bold: true, fontSize: 16, color: INV_C.ink, alignment: "right", noWrap: true, margin: [10, 7, 12, 7] },
                 ]] },
                 layout: { hLineWidth: () => 0, vLineWidth: (k) => (k === 0 ? 3 : 0), vLineColor: () => INV_C.accent, fillColor: () => INV_C.accentSoft },
               },
@@ -391,14 +492,14 @@ function invDocDefinition(i) {
         columns: [
           qr ? {
             width: "auto",
-            table: { body: [[{ stack: [{ qr: qr, fit: 92, eccLevel: "M", margin: [0, 0, 0, 4] }, { text: "QR Platba", fontSize: 8, bold: true, alignment: "center", color: INV_C.dim }], margin: [8, 8, 8, 6] }]] },
+            table: { body: [[{ stack: [{ qr: qr, fit: 92, eccLevel: "M", margin: [0, 0, 0, 4] }, { text: cur === "EUR" ? "GiroCode" : "QR Platba", fontSize: 8, bold: true, alignment: "center", color: INV_C.dim }], margin: [8, 8, 8, 6] }]] },
             layout: { hLineWidth: () => 0.8, vLineWidth: () => 0.8, hLineColor: () => INV_C.line, vLineColor: () => INV_C.line },
           } : { width: "auto", text: "" },
           {
             width: "*", margin: [18, 4, 0, 0],
             stack: [
-              { text: "Děkujeme za spolupráci.", bold: true, fontSize: 10.5, margin: [0, 0, 0, 6] },
-              s.issuer ? { text: [{ text: "Vystavil: ", color: INV_C.dim }, s.issuer], fontSize: 9 } : null,
+              { text: T("thanks", "\n"), bold: true, fontSize: 10.5, margin: [0, 0, 0, 6] },
+              s.issuer ? { text: [{ text: T("issuer") + ": ", color: INV_C.dim }, s.issuer], fontSize: 9 } : null,
               contactBits ? { text: contactBits, fontSize: 9, color: INV_C.dim, margin: [0, 2, 0, 0] } : null,
             ].filter(Boolean),
           },
@@ -410,7 +511,7 @@ function invDocDefinition(i) {
   };
 }
 
-function invFileName(i) { return "Faktura_" + i.number + "_" + safeName(i.client.name) + ".pdf"; }
+function invFileName(i) { return (i.lang === "de" ? "Rechnung_" : "Faktura_") + i.number + "_" + safeName(i.client.name) + ".pdf"; }
 
 async function invSavePdf(i) {
   await invLoadPdf();
@@ -452,14 +553,16 @@ function invBuild() {
   const hours = invHours();
   if (!(hours > 0)) return { error: "Nahrajte výkaz hodin nebo zadejte hodiny ručně." };
   const workType = inv.workType || c.workType || "klima";
-  const calc = invCalc(hours, rate, sup, c.vatMode || "pdp");
+  const currency = c.currency || "CZK", lang = c.lang || "cs";
+  const calc = invCalc(hours, rate, sup, c.vatMode || "pdp", currency);
   const number = (inv.number || invNextNumber(inv.issue)).trim();
   return {
     id: invId(), number, issue: inv.issue, duzp: inv.duzp || inv.issue,
     due: inv.due || invAddDays(inv.issue, c.dueDays || 14),
     supplier: Object.assign({}, sup),
-    client: { name: c.name, street: c.street, city: c.city, ico: c.ico, dic: c.dic, email: c.email },
-    clientId: c.id, workType, workText: INV_WORK[workType], note: (inv.note || "").trim(),
+    client: { name: c.name, street: c.street, city: c.city, ico: c.ico, dic: c.dic, email: c.email, country: c.country || "CZ" },
+    clientId: c.id, workType, workText: INV_WORK[workType], workTextDe: INV_WORK_DE[workType], lang, currency,
+    note: (inv.note || "").trim(),
     hours: Math.round(hours * 100) / 100, rate, // jen pro vnitřní evidenci, do PDF se nepíše
     base: calc.base, vat: calc.vat, rounding: calc.rounding, total: calc.total, mode: calc.mode,
     source: inv.fileName || "ručně zadané hodiny", createdAt: new Date().toISOString(), paid: false,
@@ -569,8 +672,11 @@ function invRenderNew(c) {
     if (!invClient()) inv.clientId = state.invClients[0].id;
     c1.append(invSelect("Firma", inv.clientId, state.invClients.map(x => [x.id, x.name]), v => { inv.clientId = v; inv.workType = ""; inv.due = ""; invPickFirma(); render(); }));
     const cl = invClient();
-    c1.append(invNote(["Sazba ", h("strong", { style: { color: "var(--text)" } }, invMoney(parseFloat(String(cl.rate).replace(",", ".")) || 0) + "/h"), " · ",
-      sup.vatPayer ? (cl.vatMode === "dph" ? "s DPH 21 %" : "přenesená daňová povinnost") : "bez DPH (neplátce)", " · splatnost " + (cl.dueDays || 14) + " dní"]));
+    c1.append(invNote(["Sazba ", h("strong", { style: { color: "var(--text)" } }, invMoney(parseFloat(String(cl.rate).replace(",", ".")) || 0, cl.currency) + "/h"), " · ",
+      invVatLabel(cl, sup), " · faktura: " + (INV_LANGS[cl.lang || "cs"] || "").toLowerCase().split(" (")[0], " · splatnost " + (cl.dueDays || 14) + " dní"]));
+    if (cl.vatMode === "eu" && !cl.dic) c1.append(invNote("⚠️ Chybí USt-IdNr. odběratele – pro reverse charge je na faktuře povinné.", "var(--red)"));
+    if (cl.currency === "EUR" && !(sup.ibanEur || invIbanOf(sup))) c1.append(invNote("⚠️ Pro platby v eurech doplňte v ⚙️ Dodavatel IBAN (ideálně eurový účet) a BIC.", "var(--accent)"));
+    if (cl.country === "DE" && !sup.freistellung) c1.append(invNote("ℹ️ Bez Freistellungsbescheinigung (§ 48b EStG) může německý odběratel ze stavebních prací strhnout 15 % (Bauabzugsteuer). Pokud ji máte, zadejte ji v ⚙️ Dodavatel – vytiskne se na faktury do Německa.", "var(--dim)"));
   }
   c.append(c1);
 
@@ -582,6 +688,7 @@ function invRenderNew(c) {
     h("div", { style: { display: "flex", gap: "6px", flexWrap: "wrap" } },
       Object.entries(INV_WORK).map(([k, l]) => h("button", { className: "btn btn-ghost btn-sm" + (wt === k ? " active" : ""), onClick: () => { inv.workType = k; render(); } }, (k === "klima" ? "❄️ " : "🚰 ") + l))),
     h("div", { style: { marginTop: "10px" } }, invInput("Doplňující text pod položkou (nepovinné)", inv, "note", { ph: "např. Stavba BD Líšeň, období 11/2026" })),
+    cl && cl.lang && cl.lang !== "cs" ? invNote("🇩🇪 Německy: „" + INV_WORK_DE[wt] + "“") : null,
     invNote("Na faktuře bude jen tento text a celková částka. Hodiny ani sazba se na ni nevypisují.")));
 
   // 3) Výkaz
@@ -630,7 +737,7 @@ function invRenderNew(c) {
   if (!inv.number) inv.number = invNextNumber(inv.issue);
   const c4 = h("div", { className: "card" });
   c4.append(h("div", { className: "card-title" }, "4 · Údaje faktury"));
-  const g = h("div", { className: "grid2" });
+  const g = h("div", { className: "grid2", style: { gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)" } });
   g.append(invInput("Číslo faktury (= VS)", inv, "number", { mode: "numeric", live: true }));
   g.append(invInput("Datum vystavení", inv, "issue", { type: "date", live: true }));
   g.append(invInput(sup.vatPayer ? "DUZP" : "Datum plnění", inv, "duzp", { type: "date" }));
@@ -647,12 +754,14 @@ function invRenderNew(c) {
   if (res.error) sc.append(invNote(res.error));
   else {
     const line = (l, v, strong) => h("div", { style: { display: "flex", justifyContent: "space-between", padding: "4px 0", fontSize: strong ? "15px" : "12px", fontWeight: strong ? 800 : 400, borderTop: strong ? "1px solid var(--border)" : "none", marginTop: strong ? "6px" : "0", paddingTop: strong ? "8px" : "4px" } }, h("span", { style: { color: strong ? "var(--text)" : "var(--dim)" } }, l), h("span", { style: { fontFamily: "monospace", color: strong ? "var(--accent)" : "var(--text)" } }, v));
-    sc.append(line(invNum(res.hours) + " h × " + invMoney(res.rate), invMoney(res.base)));
-    if (res.mode === "dph") sc.append(line("DPH 21 %", invMoney(res.vat)));
+    const M = n => invMoney(n, res.currency);
+    sc.append(line(invNum(res.hours) + " h × " + M(res.rate), M(res.base)));
+    if (res.mode === "dph") sc.append(line("DPH 21 %", M(res.vat)));
     if (res.mode === "pdp") sc.append(line("DPH", "odvede zákazník"));
-    if (res.rounding) sc.append(line("Zaokrouhlení", invMoney(res.rounding)));
-    sc.append(line("K úhradě", invMoney(res.total), true));
-    sc.append(invNote("Tento výpočet vidíte jen vy. Na faktuře bude: „" + res.workText + "“ a částka " + invMoney(res.total) + "."));
+    if (res.mode === "eu") sc.append(line("DPH", "reverse charge – odvede zákazník"));
+    if (res.rounding) sc.append(line("Zaokrouhlení", M(res.rounding)));
+    sc.append(line("K úhradě", M(res.total), true));
+    sc.append(invNote("Tento výpočet vidíte jen vy. Na faktuře bude: „" + invWorkLines(res).join(" / ") + "“ a částka " + M(res.total) + "."));
     sc.append(h("div", { style: { display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "12px" } },
       h("button", { className: "btn btn-ghost btn-sm", onClick: () => invPreview(invBuild()).catch(e => alert(e.message)) }, "👁️ Náhled"),
       h("button", { className: "btn btn-primary", onClick: () => invIssue() }, "📄 Vystavit fakturu (PDF)")));
@@ -676,7 +785,11 @@ async function invIssue() {
   render();
 }
 
-function invEmptyClient() { return { id: "", name: "", street: "", city: "", ico: "", dic: "", email: "", rate: "", workType: "klima", vatMode: "pdp", dueDays: 14 }; }
+function invEmptyClient() { return { id: "", name: "", street: "", city: "", country: "CZ", ico: "", dic: "", email: "", rate: "", currency: "CZK", lang: "cs", workType: "klima", vatMode: "pdp", dueDays: 14 }; }
+function invVatLabel(cl, sup) {
+  if (!sup.vatPayer) return "bez DPH (neplátce)";
+  return cl.vatMode === "dph" ? "s DPH 21 %" : cl.vatMode === "eu" ? "reverse charge EU" : "přenesená daňová povinnost";
+}
 
 function invRenderClients(c) {
   const inv = state.inv;
@@ -684,24 +797,42 @@ function invRenderClients(c) {
     const f = inv.form;
     const card = h("div", { className: "card", style: { borderColor: "rgba(245,158,11,.5)" } });
     card.append(h("div", { className: "card-title" }, f.id ? "✏️ Upravit firmu" : "➕ Nová firma"));
-    const g = h("div", { className: "grid2" });
-    g.append(invInput("IČO", f, "ico", { mode: "numeric" }));
-    g.append(h("div", { className: "field", style: { display: "flex", alignItems: "flex-end" } }, h("button", { className: "btn btn-ghost btn-sm", style: { width: "100%", padding: "9px" }, onClick: () => invAres(f.ico, f) }, "🔎 Doplnit z ARES (online)")));
+    const foreign = f.country && f.country !== "CZ";
+    const g = h("div", { className: "grid2", style: { gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)" } });
+    g.append(invSelect("Země odběratele", f.country || "CZ", Object.entries(INV_COUNTRIES).map(([k, v]) => [k, v[0]]), v => {
+      f.country = v;
+      // Rozumné výchozí hodnoty pro zahraničí – lze změnit
+      if (v === "CZ") { f.currency = "CZK"; f.lang = "cs"; if (f.vatMode === "eu") f.vatMode = "pdp"; }
+      else { f.currency = v === "PL" ? f.currency || "EUR" : "EUR"; f.lang = (v === "DE" || v === "AT") ? "cs-de" : "cs"; f.vatMode = "eu"; }
+      render();
+    }));
+    if (!foreign) {
+      g.append(invInput("IČO", f, "ico", { mode: "numeric" }));
+      g.append(h("div", { className: "field", style: { display: "flex", alignItems: "flex-end", gridColumn: "1/3" } }, h("button", { className: "btn btn-ghost btn-sm", style: { width: "100%", padding: "9px" }, onClick: () => invAres(f.ico, f) }, "🔎 Doplnit údaje z ARES podle IČO (online)")));
+    } else {
+      g.append(invInput("Registrační číslo (nepovinné)", f, "ico", { ph: "např. HRB 12345, AG München" }));
+    }
     g.append(invInput("Název firmy *", f, "name", { span: "1/3" }));
-    g.append(invInput("Ulice a číslo", f, "street"));
-    g.append(invInput("PSČ a město", f, "city"));
-    g.append(invInput("DIČ", f, "dic", { ph: "CZ12345678" }));
+    g.append(invInput(foreign ? "Ulice a číslo (Straße)" : "Ulice a číslo", f, "street"));
+    g.append(invInput(foreign ? "PSČ a město (PLZ Ort)" : "PSČ a město", f, "city", { ph: foreign ? "80331 München" : "" }));
+    g.append(invInput(foreign ? "DIČ / USt-IdNr. *" : "DIČ", f, "dic", { ph: foreign ? (f.country === "DE" ? "DE123456789" : f.country + "…") : "CZ12345678" }));
     g.append(invInput("E-mail", f, "email", { type: "email" }));
-    g.append(invInput("Hodinová sazba (Kč/h, bez DPH) *", f, "rate", { mode: "decimal", ph: "např. 450" }));
+    g.append(invSelect("Měna", f.currency || "CZK", Object.entries(INV_CUR), v => { f.currency = v; render(); }));
+    g.append(invInput("Hodinová sazba (" + (f.currency === "EUR" ? "€" : "Kč") + "/h, bez DPH) *", f, "rate", { mode: "decimal", ph: f.currency === "EUR" ? "např. 32" : "např. 450" }));
+    g.append(invSelect("Jazyk faktury", f.lang || "cs", Object.entries(INV_LANGS), v => { f.lang = v; }));
     g.append(invInput("Splatnost (dní)", f, "dueDays", { mode: "numeric" }));
     g.append(invSelect("Výchozí druh práce", f.workType, Object.entries(INV_WORK), v => { f.workType = v; }));
-    g.append(invSelect("DPH", f.vatMode, Object.entries(INV_VAT), v => { f.vatMode = v; }));
+    g.append(invSelect("DPH", f.vatMode, Object.entries(INV_VAT), v => { f.vatMode = v; render(); }));
     card.append(g);
-    card.append(invNote("Montáž potrubí je stavebně-montážní práce: pokud jste vy i odběratel plátci DPH, fakturuje se obvykle v režimu přenesené daňové povinnosti. V nejasných případech se poraďte s účetní."));
+    if (foreign && f.dic) card.append(h("a", { href: "https://ec.europa.eu/taxation_customs/vies/#/vat-validation", target: "_blank", rel: "noopener", style: { fontSize: "11px", color: "var(--accent)" } }, "🔎 Ověřit USt-IdNr. ve VIES (EU)"));
+    card.append(invNote(foreign
+      ? "Montáž v Německu pro německou firmu: místo plnění je v Německu, fakturuje se bez DPH v režimu reverse charge (§ 13b UStG) a na faktuře musí být USt-IdNr. odběratele. Pokud byste montovali v ČR, platí české DPH. V nejasných případech se poraďte s daňovým poradcem."
+      : "Montáž potrubí je stavebně-montážní práce: pokud jste vy i odběratel plátci DPH, fakturuje se obvykle v režimu přenesené daňové povinnosti. V nejasných případech se poraďte s účetní."));
     card.append(h("div", { style: { display: "flex", gap: "8px", marginTop: "12px" } },
       h("button", { className: "btn btn-primary btn-sm", onClick: () => {
         if (!f.name.trim()) return alert("Vyplňte název firmy.");
         if (!(parseFloat(String(f.rate).replace(",", ".")) > 0)) return alert("Vyplňte hodinovou sazbu.");
+        if (f.vatMode === "eu" && !String(f.dic || "").trim() && !confirm("Pro reverse charge musí být na faktuře USt-IdNr. (DIČ) odběratele. Uložit i bez něj?")) return;
         if (f.id) state.invClients = state.invClients.map(x => x.id === f.id ? Object.assign({}, f) : x);
         else { f.id = invId(); state.invClients.push(Object.assign({}, f)); }
         state.invClients.sort((a, b) => a.name.localeCompare(b.name, "cs"));
@@ -719,7 +850,7 @@ function invRenderClients(c) {
       h("div", { style: { display: "flex", justifyContent: "space-between", gap: "10px", alignItems: "center" } },
         h("div", null,
           h("div", { style: { fontWeight: 700, fontSize: "13px" } }, x.name),
-          h("div", { style: { fontSize: "11px", color: "var(--dim)", marginTop: "3px" } }, [x.ico ? "IČO " + x.ico : "", invMoney(parseFloat(String(x.rate).replace(",", ".")) || 0) + "/h", x.vatMode === "dph" ? "DPH 21 %" : "PDP", n + " faktur"].filter(Boolean).join(" · "))),
+          h("div", { style: { fontSize: "11px", color: "var(--dim)", marginTop: "3px" } }, [(x.country && x.country !== "CZ") ? "🇪🇺 " + (INV_COUNTRIES[x.country] || [x.country])[0] : "", x.ico ? (x.country && x.country !== "CZ" ? x.ico : "IČO " + x.ico) : "", invMoney(parseFloat(String(x.rate).replace(",", ".")) || 0, x.currency) + "/h", x.vatMode === "dph" ? "DPH 21 %" : x.vatMode === "eu" ? "reverse charge" : "PDP", (INV_LANGS[x.lang || "cs"] || "").split(" (")[0], n + " faktur"].filter(Boolean).join(" · "))),
         h("div", { style: { display: "flex", gap: "6px" } },
           h("button", { className: "btn btn-ghost btn-sm", onClick: () => { inv.form = Object.assign(invEmptyClient(), x); render(); window.scrollTo(0, 0); } }, "✏️"),
           h("button", { className: "btn btn-ghost btn-sm", onClick: () => {
@@ -731,16 +862,18 @@ function invRenderClients(c) {
 
 function invRenderArchive(c) {
   if (!state.invoices.length) return c.append(invNote("Zatím jste nevystavili žádnou fakturu."));
-  const unpaid = state.invoices.filter(i => !i.paid).reduce((s, i) => s + i.total, 0);
-  c.append(invNote(["Nezaplaceno celkem: ", h("strong", { style: { color: unpaid ? "var(--red)" : "var(--green)" } }, invMoney(unpaid))]));
+  const unpaid = {};
+  state.invoices.filter(i => !i.paid).forEach(i => { const k = i.currency || "CZK"; unpaid[k] = (unpaid[k] || 0) + i.total; });
+  const parts = Object.keys(unpaid).map(k => invMoney(unpaid[k], k));
+  c.append(invNote(["Nezaplaceno celkem: ", h("strong", { style: { color: parts.length ? "var(--red)" : "var(--green)" } }, parts.length ? parts.join(" + ") : invMoney(0))]));
   state.invoices.forEach(i => {
     const overdue = !i.paid && i.due < today();
     c.append(h("div", { className: "card", style: { padding: "12px 14px", marginTop: "8px", borderColor: overdue ? "rgba(239,68,68,.4)" : "var(--border)" } },
       h("div", { style: { display: "flex", justifyContent: "space-between", gap: "10px", alignItems: "center", flexWrap: "wrap" } },
         h("div", null,
           h("div", { style: { fontWeight: 700, fontSize: "13px" } }, "č. " + i.number + " · " + i.client.name),
-          h("div", { style: { fontSize: "11px", color: "var(--dim)", marginTop: "3px" } }, invDate(i.issue) + " · " + (i.workType === "voda" ? "instalatérské" : "klima") + " · " + invNum(i.hours) + " h × " + invMoney(i.rate) + " · splatnost " + invDate(i.due)),
-          h("div", { style: { fontSize: "14px", fontWeight: 800, fontFamily: "monospace", color: "var(--accent)", marginTop: "4px" } }, invMoney(i.total),
+          h("div", { style: { fontSize: "11px", color: "var(--dim)", marginTop: "3px" } }, invDate(i.issue) + " · " + (i.workType === "voda" ? "instalatérské" : "klima") + " · " + invNum(i.hours) + " h × " + invMoney(i.rate, i.currency) + (i.lang && i.lang !== "cs" ? " · 🇩🇪" : "") + " · splatnost " + invDate(i.due)),
+          h("div", { style: { fontSize: "14px", fontWeight: 800, fontFamily: "monospace", color: "var(--accent)", marginTop: "4px" } }, invMoney(i.total, i.currency),
             h("span", { style: { fontSize: "10px", marginLeft: "8px", color: i.paid ? "var(--green)" : overdue ? "var(--red)" : "var(--dim)" } }, i.paid ? "✓ zaplaceno" : overdue ? "po splatnosti" : "čeká na platbu"))),
         h("div", { style: { display: "flex", gap: "6px", flexWrap: "wrap" } },
           h("button", { className: "btn btn-ghost btn-sm", onClick: () => invSavePdf(i).catch(e => alert(e.message)) }, "📄 PDF"),
@@ -756,7 +889,7 @@ function invRenderSupplier(c) {
   const s = state.invSupplier;
   const card = h("div", { className: "card" });
   card.append(h("div", { className: "card-title" }, "🏢 Údaje dodavatele na faktuře"));
-  const g = h("div", { className: "grid2" });
+  const g = h("div", { className: "grid2", style: { gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)" } });
   g.append(invInput("IČO", s, "ico", { mode: "numeric" }));
   g.append(h("div", { className: "field", style: { display: "flex", alignItems: "flex-end" } }, h("button", { className: "btn btn-ghost btn-sm", style: { width: "100%", padding: "9px" }, onClick: () => invAres(s.ico, s) }, "🔎 Doplnit z ARES (online)")));
   g.append(invInput("Název", s, "name", { span: "1/3" }));
@@ -768,11 +901,17 @@ function invRenderSupplier(c) {
   g.append(invInput("Číslo účtu", s, "account", { ph: "123456789/0100", live: true }));
   g.append(invInput("Banka", s, "bank", { ph: "Komerční banka" }));
   g.append(invInput("IBAN (doplní se sám z čísla účtu)", s, "iban", { span: "1/3", ph: invIban(s.account) ? invIbanPretty(invIban(s.account)) : "CZ…" }));
+  g.append(h("div", { className: "card-title", style: { gridColumn: "1/3", marginTop: "8px" } }, "💶 Platby v eurech (Německo)"));
+  g.append(invInput("IBAN eurového účtu", s, "ibanEur", { span: "1/3", ph: "CZ… (prázdné = použije se IBAN výše)" }));
+  g.append(invInput("BIC / SWIFT", s, "bic", { ph: "KOMBCZPP" }));
+  g.append(invInput("Banka eurového účtu", s, "bankEur", { ph: "nepovinné" }));
+  g.append(invInput("Freistellungsbescheinigung § 48b EStG", s, "freistellung", { span: "1/3", ph: "např. Nr. 123/456/78901, gültig bis 31.12.2027 (FA Chemnitz-Süd)" }));
+  g.append(h("div", { className: "card-title", style: { gridColumn: "1/3", marginTop: "8px" } }, "👤 Kontakt"));
   g.append(invInput("Vystavil (jméno)", s, "issuer"));
   g.append(invInput("Telefon", s, "phone", { type: "tel" }));
   g.append(invInput("E-mail", s, "email", { type: "email" }));
   g.append(invInput("Web", s, "web"));
-  g.append(invSelect("Celkovou částku", s.roundTotal ? "1" : "0", [["1", "zaokrouhlit na celé Kč"], ["0", "nezaokrouhlovat"]], v => { s.roundTotal = v === "1"; }));
+  g.append(invSelect("Celkovou částku", s.roundTotal ? "1" : "0", [["1", "zaokrouhlit na celé Kč (eura vždy na centy)"], ["0", "nezaokrouhlovat"]], v => { s.roundTotal = v === "1"; }));
   card.append(g);
   if (s.account && !invIban(s.account) && !s.iban) card.append(invNote("⚠️ Číslo účtu zadejte ve tvaru 123456789/0100 (nebo 19-123456789/0100), aby šlo vytvořit IBAN a QR platbu.", "var(--accent)"));
   card.append(h("button", { className: "btn btn-primary btn-sm", style: { marginTop: "10px" }, onClick: () => { invSaveSupplier(); toast("✅ Uloženo"); render(); } }, "💾 Uložit"));

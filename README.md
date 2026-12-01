@@ -15,7 +15,7 @@ Jedna aplikace, více podob:
 
 Funguje **offline** – po prvním načtení se vše uloží v zařízení.
 
-## Fakturace z výkazu hodin (v4.1) – záložka 🧾 Faktury
+## Fakturace z výkazu hodin (v4.1+) – záložka 🧾 Faktury
 
 1. **⚙️ Dodavatel** – jednou vyplnit údaje INNTEO (IČO, DIČ, adresa, účet, zápis v OR). IBAN a QR platba se dopočítají.
 2. **🏢 Firmy a sazby** – odběratelé s hodinovou sazbou, výchozím druhem práce, režimem DPH a splatností (IČO lze doplnit z ARES).
@@ -24,6 +24,7 @@ Funguje **offline** – po prvním načtení se vše uloží v zařízení.
 - Na faktuře je **jen text „Za montáž klima potrubí“ / „Za montáž instalatérského potrubí“ a celková částka** – hodiny ani sazba se nevypisují (zůstávají jen ve vnitřní evidenci).
 - Výkaz: sloupec *Hodiny* / *Počet hodin* (8 · 8,5 · 8:30), nebo *Od* + *Do* (+ *Pauza*). Řádek *Celkem* se nepočítá, jen se s ním porovná součet. Se sloupcem *Firma* se vyberou řádky zvolené firmy. Vzor výkazu ke stažení přímo v aplikaci.
 - DPH: přenesená daňová povinnost (§ 92e), 21 % DPH, nebo neplátce. Číslování RRRRNNN (= variabilní symbol).
+- **Německo / EU (v4.2):** u firmy zvolit zemi, měnu (Kč / EUR) a jazyk faktury (česky, německy, dvojjazyčně). Režim *reverse charge* (§ 13b UStG) s povinnými texty a USt-IdNr. odběratele, platba v eurech přes IBAN/BIC s **GiroCode** (QR pro německé banky), volitelně tisk **Freistellungsbescheinigung § 48b EStG**. Eura se nezaokrouhlují na celé.
 - **📁 Vydané** – archiv faktur, opětovné stažení PDF, označení zaplaceno / po splatnosti. Firmy a faktury jsou součástí zálohy.
 - Knihovny `www/lib/` (pdfmake, SheetJS) se načítají až při použití a fungují offline.
 

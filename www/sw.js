@@ -1,6 +1,6 @@
 // INNTEO Sulas – service worker (offline režim)
 // Při každém vydání zvyšte VERSION, aby se stáhla nová verze aplikace.
-const VERSION = 'innteo-v4.1.0';
+const VERSION = 'innteo-v4.2.0';
 const ASSETS = [
   './',
   './index.html',
