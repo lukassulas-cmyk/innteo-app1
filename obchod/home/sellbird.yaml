@@ -1,0 +1,131 @@
+# Sellbird pro INNTEO Sulas s.r.o.: hledání zakázek MaR v Česku.
+#
+# Co je potřeba doplnit, než Sellbird pustíte (viz obchod/README.md):
+#   persona.name a persona.email, compliance.postal_address,
+#   icp.geography a icp.geo_coordinates (váš region), channels.email.provider.
+# Nabídku (product.offer.entry) si zkontrolujte: je to návrh, ne slib.
+
+persona:
+  name: "Jméno Příjmení"            # DOPLNIT: kdo podepisuje e-maily
+  company: "INNTEO Sulas s.r.o."
+  role: "jednatel"
+  email: "info@innteo.cz"           # DOPLNIT: schránka, ze které se posílá
+  linkedin: ""
+  tone: "věcný, přátelský, technik mluví s technikem, bez obchodních frází"
+
+product:
+  name: "Servis a modernizace MaR"
+  description: >-
+    Servis, nastavení a modernizace měření a regulace (MaR) pro vytápění, vzduchotechniku
+    a chlazení v budovách. INNTEO je firma z oboru HVAC, takže rozumí technologii, kterou
+    regulace řídí, a umí obojí z jedné ruky.
+  pricing: "Podle rozsahu. Prohlídka a návrh úprav předem, cena až podle skutečné práce."
+  key_benefits:
+    - "Jeden dodavatel pro vytápění, vzduchotechniku, chlazení i jejich regulaci"
+    - "Úspory energie nastavením regulace a časových programů, často bez investice"
+    - "Servis a úpravy systémů různých výrobců, nové i starší instalace"
+  objection_responses:
+    "máme servisní firmu": "Rozumím. Kdy naposledy někdo kontroloval časové programy a žádané teploty? Často tam jsou nastavení z doby předání stavby."
+    "nemáme rozpočet": "Prohlídka nic nestojí a první úpravy nastavení bývají bez investice. Rozpočet řešíme, až bude jasné, co se vyplatí."
+    "nemám čas": "Chápu. Prohlídka zabere asi hodinu s vaším technikem nebo správcem. Kdo by u toho mohl být?"
+  offer:
+    primary: "Servisní smlouva na MaR, úpravy a modernizace regulace"
+    # NÁVRH, ověřte, že to chcete dělat zdarma:
+    entry: "prohlídka regulace a časových programů s písemným seznamem úprav, zdarma"
+    goal: "book_call"
+    booking_method: "suggest_times"
+    booking_url: ""
+    meeting_duration: "60 minut na místě"
+    meeting_owner: "jednatel INNTEO"
+
+icp:
+  # České výrazy, rozšíření je převede na kategorie OpenStreetMap.
+  # Stavební a vzduchotechnické firmy bez vlastního MaR jsou partneři pro subdodávky.
+  industries:
+    - "správa nemovitostí"
+    - "hotel"
+    - "škola"
+    - "domov pro seniory"
+    - "sportovní hala"
+    - "aquapark"
+    - "výrobní závod"
+    - "obchodní centrum"
+    - "stavební firma"
+    - "vzduchotechnika"
+  company_size: "10-500 zaměstnanců"
+  titles:
+    - "jednatel"
+    - "ředitel"
+    - "technický ředitel"
+    - "provozní ředitel"
+    - "facility manager"
+    - "správce budovy"
+    - "vedoucí údržby"
+    - "energetik"
+    - "majitel"
+  # DOPLNIT: váš region. Formát "šířka,délka,poloměr_km". Ukázkově velká města.
+  geography:
+    - "Praha"
+    - "Brno"
+    - "Ostrava"
+    - "Plzeň"
+    - "Olomouc"
+  geo_coordinates:
+    "Praha": "50.0755,14.4378,20"
+    "Brno": "49.1951,16.6068,20"
+    "Ostrava": "49.8209,18.2625,20"
+    "Plzeň": "49.7384,13.3736,15"
+    "Olomouc": "49.5938,17.2509,15"
+  # Role, podle kterých se pozná, že firma potřebuje pomoc s technikou právě teď.
+  hiring_signals:
+    - "technik MaR"
+    - "technik údržby"
+    - "údržbář"
+    - "energetik"
+    - "správce budovy"
+    - "facility manager"
+    - "servisní technik"
+
+channels:
+  email:
+    enabled: true
+    provider: "smtp"              # DOPLNIT: gmail | microsoft | smtp (údaje do .env)
+    max_daily_sends: 20
+    require_approval: true        # každý e-mail čeká na vaše schválení
+    follow_ups: false             # žádné automatické připomínky
+    send_to_risky: false
+    max_bounce_rate: 0.05
+    link_domains: ["innteo.cz"]
+    send_window:
+      start: "08:00"
+      end: "16:00"
+      weekdays_only: true
+      recipient_timezone: false   # všichni v Česku, platí quiet_hours.timezone
+  linkedin:
+    enabled: false                # automatizace LinkedInu porušuje jeho podmínky
+
+usage:
+  max_daily_claude_percent: 60
+  heartbeat_interval_minutes: 30
+  quiet_hours:
+    start: "20:00"
+    end: "07:00"
+    timezone: "Europe/Prague"
+
+compliance:
+  # Obchodní sdělení musí jasně uvést odesílatele (zákon 480/2004 Sb., § 7).
+  postal_address: ""              # DOPLNIT: "INNTEO Sulas s.r.o., ulice č., PSČ Město, IČO …"
+  # Sellbird české odhlašovací věty nezná, větu "stačí odepsat" proto píše
+  # Writer přímo do textu (skills/email_rules.md).
+  opt_out_line: ""
+  do_not_contact: []              # stávající zákazníci, konkurence: doména nebo adresa
+  precleared:
+    enabled: false                # Precleared Česko nepokrývá; hlídá to pravidlo innteo.souhlas
+
+writer:
+  email_rules: "skills/email_rules.md"
+  site_facts: true
+  require_tip: true
+
+brain:
+  provider: claude

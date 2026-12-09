@@ -1,0 +1,5 @@
+data/
+.env
+sellbird.local.yaml
+# souhlasy.txt obsahuje adresy skutečných lidí: do veřejného repozitáře nepatří
+souhlasy.txt

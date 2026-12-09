@@ -1,0 +1,11 @@
+# Adresy a domény, které souhlasily se zasíláním e-mailů od INNTEO.
+#
+# Zákon č. 480/2004 Sb. (§ 7): obchodní e-mail jen se souhlasem adresáta,
+# i když je to firma. Výjimka: vlastní zákazníci a podobné služby.
+# Sellbird podrží každý první e-mail (i navazující z kampaně), dokud tu
+# adresa nebo doména není. Odpovědi lidem, kteří napsali sami, se nedrží.
+#
+# Jeden řádek = jedna adresa (jan@firma.cz) nebo celá doména (firma.cz).
+# Za # si napište, kdy a jak souhlas padl (kvůli doložení).
+# Nejjednodušší je přidávat příkazem:
+#   sellbird innteo-souhlas jan@firma.cz --poznamka "telefon, p. Novák"
