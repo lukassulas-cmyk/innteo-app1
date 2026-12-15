@@ -4,3 +4,6 @@ ios/
 *.apk
 *.aab
 .DS_Store
+
+# soukromý klíč pro vydávání licencí – NIKDY necommitovat
+TAJNE-*.txt

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>Vydání licence – Kalkulačka TČ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:light-dark(#fff,#141110);color:light-dark(#16130f,#f4efe9)}
+main{max-width:720px;margin:0 auto;padding:24px 16px}
+h1{color:#c8361b;font-size:28px;margin:0 0 8px}
+label{display:block;font-weight:600;margin:14px 0 4px}
+input,select,textarea,button{font:inherit;font-size:16px;width:100%;min-height:44px;padding:9px 11px;border:1.5px solid #ccc;border-radius:10px;background:transparent;color:inherit}
+button{background:#c8361b;color:#fff;border:0;font-weight:700;cursor:pointer;margin-top:16px}
+.note{font-size:14px;opacity:.75}
+textarea{font-family:ui-monospace,monospace;font-size:14px}
+</style>
+</head>
+<body><main>
+<h1>Vydání licenčního klíče</h1>
+<p class="note">Interní nástroj provozovatele. Soukromý klíč se uloží jen v tomto prohlížeči a nikam se neodesílá. Bez něj stránka nic nevydá, takže může být veřejná.</p>
+<label for="pk">Soukromý klíč (JSON, začíná {"kty":"EC")</label>
+<textarea id="pk" rows="3" spellcheck="false"></textarea>
+<label for="n">Zákazník (jméno nebo e-mail)</label><input id="n">
+<label for="p">Plán</label><select id="p"><option value="home">PRO Domácnost (bez omezení)</option><option value="firma">PRO Firma</option></select>
+<label for="m">Platnost</label><select id="m"><option value="0">Bez omezení</option><option value="1">1 měsíc</option><option value="12">1 rok</option></select>
+<button id="go">Vydat klíč</button>
+<label for="out">Licenční klíč a text e-mailu</label>
+<textarea id="out" rows="10" readonly></textarea>
+<p class="note" id="msg"></p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+try{$('pk').value=localStorage.getItem('tc.prv')||''}catch{}
+$('p').addEventListener('change',()=>{$('m').value=$('p').value==='firma'?'1':'0'});
+$('go').addEventListener('click',async()=>{
+  try{
+    const jwk=JSON.parse($('pk').value.trim());
+    const key=await crypto.subtle.importKey('jwk',jwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+    try{localStorage.setItem('tc.prv',$('pk').value.trim())}catch{}
+    const months=+$('m').value,payload={n:$('n').value.trim()||'zákazník',p:$('p').value,i:new Date().toISOString().slice(0,10)};
+    if(months){const d=new Date();d.setMonth(d.getMonth()+months);d.setDate(d.getDate()+3);
+      payload.x=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+    const body=b64u(new TextEncoder().encode(JSON.stringify(payload)));
+    const sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(body));
+    const code='TCP1-'+body+'.'+b64u(sig);
+    $('out').value=`${code}\n\n---\nDobrý den,\n\nděkujeme za zakoupení ${payload.p==='firma'?'PRO Firma':'PRO Domácnost'} pro Kalkulačku tepelného čerpadla.\n\nVáš licenční klíč:\n${code}\n\nAktivace: otevřete kalkulačku, dole v Ceníku klikněte na „Mám licenční klíč“ a klíč vložte.${payload.x?'\nPlatnost do: '+payload.x:''}\n\nS pozdravem\nINNTEO Sulas s.r.o.`;
+    $('msg').textContent='Hotovo. Text zkopírujte do e-mailu zákazníkovi.';
+  }catch(e){$('msg').textContent='Chyba: soukromý klíč není platný ('+e.message+').'}
+});
+}
+</script>
+</body>
+</html>

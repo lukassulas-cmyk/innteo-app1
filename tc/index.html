@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>Kalkulačka tepelného čerpadla 2026</title>
+<meta name="claude:search" content="Kalkulačka tepelného čerpadla v češtině: zadáte dům, izolaci, lokalitu a současné topení a hned vidíte doporučený výkon čerpadla, roční náklady, úsporu, návratnost a splátku bezúročného úvěru. Červený pás s ilustrací domu a venkovní jednotky, sloupcové srovnání zdrojů tepla a graf na dvacet let. Placená PRO verze přidává výpočet tepelných ztrát po místnostech, citlivostní analýzu a report pro klienta.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Vyplatí se vám tepelné čerpadlo? Spočítejte za 1 minutu výkon, roční úsporu, návratnost a splátku bezúročného úvěru Nová zelená úsporám 2026. Zdarma, bez registrace.">
+<meta property="og:title" content="Vyplatí se vám tepelné čerpadlo? Kalkulačka 2026">
+<meta property="og:description" content="Výkon, úspora, návratnost a dotace NZÚ za 1 minutu. Zdarma.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#c8361b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8361b'/%3E%3Cpath d='M6 17 16 8l10 9v9H6z' fill='%23fff'/%3E%3Crect x='19' y='19' width='5' height='5' fill='%23c8361b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kalkulačka tepelného čerpadla","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"cs","offers":[{"@type":"Offer","price":"0","priceCurrency":"CZK","name":"Zdarma"},{"@type":"Offer","price":"199","priceCurrency":"CZK","name":"PRO Domácnost"},{"@type":"Offer","price":"490","priceCurrency":"CZK","name":"PRO Firma (měsíčně)"}],"provider":{"@type":"Organization","name":"INNTEO Sulas s.r.o.","email":"info@innteo.cz"}}</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141110);--ink:light-dark(#16130f,#f4efe9);--dim:light-dark(#5d564e,#b3aaa0);
+--line:light-dark(#e7e1da,#332d28);--card:light-dark(#faf7f4,#1d1916);--inp:light-dark(#fff,#0f0d0c);
+--heat:#c8361b;--heat2:light-dark(#a82a12,#e0543a);--ice:light-dark(#1764d6,#6aa7ff);--sun:#ffcf3f;--ok:light-dark(#0b7a4b,#3ccf8e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,5.4vw,52px);font-weight:800}h2{font-size:clamp(26px,3.6vw,38px);font-weight:800}h3{font-size:19px;font-weight:700;line-height:1.2}
+a{color:inherit}p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--heat);color:#fff}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:58px;flex-wrap:wrap}
+.brand{font:800 18px Archivo,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand small{font:500 13px Figtree,sans-serif;opacity:.85}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:600;font-size:15px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.16)}
+@media(max-width:640px){nav{display:none}#planBadge{margin-left:auto}}
+#planBadge{cursor:pointer;background:#fff;color:var(--heat);border-radius:999px;padding:4px 10px;font-weight:700;font-size:13px;white-space:nowrap}
+/* hero */
+.hero{background:var(--heat);color:#fff;padding:28px 0 40px}
+.hero .lead{font-size:18px;max-width:640px;opacity:.95}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--bg);color:var(--ink);border-radius:16px;padding:20px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.fields .full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:14px}
+label span{display:block;margin-bottom:4px}
+input,select,button,textarea{font:inherit;font-size:16px}
+input,select,textarea{width:100%;min-height:44px;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--inp);color:var(--ink)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--heat);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--heat2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.light{background:#fff;color:var(--heat)}
+.btn.ice{background:var(--ice)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;min-height:44px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--inp);color:var(--ink);cursor:pointer;font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{border-color:var(--heat);background:var(--heat);color:#fff}
+/* picture */
+.pic{background:rgba(0,0,0,.14);border-radius:16px;padding:14px}
+.pic svg{width:100%;height:auto;display:block}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:#fff;color:#16130f;border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font:800 clamp(20px,2.6vw,28px)/1.1 Archivo,sans-serif}
+.kpi small{font-size:13px;color:#5d564e}
+.kpi.hot{background:var(--sun)}
+/* sections */
+section{padding:48px 0}
+section.alt{background:var(--card)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.bars .row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 7.5em;gap:10px;align-items:center;padding:6px 0;font-size:15px}
+@media(max-width:600px){.bars .row{grid-template-columns:minmax(0,1fr) 6.5em}.bars .track{grid-column:1/-1;order:3}}
+.track{height:22px;background:var(--line);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--dim);border-radius:6px;transition:width .4s}
+.row.cur .track i{background:var(--heat)}.row.tc .track i{background:var(--ice)}
+.row .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--dim)}
+#chart{width:100%;height:280px;display:block}
+.box{border:1.5px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.big{font:800 clamp(28px,4vw,44px)/1.05 Archivo,sans-serif}
+.good{color:var(--ok)}.bad{color:var(--heat2)}
+details.adv{margin-top:14px;border:1.5px solid var(--line);border-radius:12px;padding:4px 14px}
+details.adv summary,.faq summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.faq details{border-bottom:1.5px solid var(--line);padding:4px 0}
+.faq p{color:var(--dim);max-width:70ch}
+/* pro */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.locked{position:relative}
+.locked .inner{filter:blur(3px);pointer-events:none;user-select:none;opacity:.6}
+.lockmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px}
+.lockmsg>div{background:var(--bg);border:2px solid var(--heat);border-radius:16px;padding:20px;max-width:440px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--dim);font-weight:600}
+td input{min-height:38px;padding:6px 8px}
+.num{text-align:right}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{border:2px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.plan.star{border-color:var(--heat)}
+.plan .price{font:800 34px Archivo,sans-serif}.plan .price small{font:500 15px Figtree,sans-serif;color:var(--dim)}
+.plan ul{margin:0;padding-left:20px;flex:1}.plan li{margin:4px 0}
+footer{background:#16130f;color:#e9e3dc;padding:32px 0;font-size:14px}
+footer a{color:#fff}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(520px,94vw);width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog .in{padding:22px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;z-index:50;max-width:92vw}
+.report{background:#fff;color:#111;border:1px solid #ddd;border-radius:12px;padding:24px}
+.report h2{color:#c8361b}
+.report table td,.report table th{border-color:#e5e5e5;color:#111}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--dim)}.stack td:empty{display:none}}
+@media print{header,nav,.hero,section:not(#pro),footer,.tabs,.noprint,dialog{display:none!important}#pro{padding:0}.report{border:0}body{background:#fff}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#kalkulacka">Kalkulačka TČ <small>od INNTEO</small></a>
+  <nav aria-label="Hlavní"><a href="#vysledky">Výsledky</a><a href="#nabidka">Nabídka</a><a href="#pro">PRO nástroje</a><a href="#cenik">Ceník</a><a href="#faq">Otázky</a></nav>
+  <span id="planBadge">Zdarma</span>
+</div></header>
+
+<div class="hero" id="kalkulacka"><div class="wrap">
+  <h1>Vyplatí se vám tepelné čerpadlo?</h1>
+  <p class="lead">Zadejte dům a současné topení. Hned uvidíte potřebný výkon, kolik ročně ušetříte, za jak dlouho se vám investice vrátí a jakou splátku bezúročného úvěru z Nové zelené úsporám pokryje úspora.</p>
+  <div class="grid">
+    <form class="panel" id="f" autocomplete="off">
+      <div class="fields">
+        <label><span>Vytápěná plocha (m²)</span><input id="area" type="number" min="20" max="2000" step="1" inputmode="numeric"></label>
+        <label><span>Výška stropu (m)</span><input id="height" type="number" min="2" max="6" step="0.1" inputmode="decimal"></label>
+        <label class="full"><span>Jak je dům zateplený?</span><select id="ins"></select></label>
+        <label class="full"><span>Kde dům stojí?</span><select id="region"></select></label>
+        <label class="full"><span>Čím teď topíte?</span><select id="src"></select></label>
+        <label><span>Počet osob (teplá voda)</span><input id="persons" type="number" min="0" max="20" step="1" inputmode="numeric"></label>
+        <label><span>Roční náklad na topení (Kč, nepovinné)</span><input id="known" type="number" min="0" step="1000" inputmode="numeric" placeholder="např. 48000"></label>
+        <div class="full"><span style="font-weight:600;font-size:14px;display:block;margin-bottom:4px">Otopná soustava</span><div class="seg" id="emitter" role="group" aria-label="Otopná soustava"></div></div>
+        <div class="full"><span style="font-weight:600;font-size:14px;display:block;margin-bottom:4px">Podpora z Nové zelené úsporám</span><div class="seg" id="support" role="group" aria-label="Podpora"></div></div>
+      </div>
+      <details class="adv"><summary>Ceny energií a investice (upravit)</summary>
+        <div class="fields" id="advFields" style="padding:6px 0 14px"></div>
+        <p class="note">Výchozí hodnoty jsou orientační ceny pro rok 2026 včetně DPH. Pro přesný výpočet zadejte ceny ze svého vyúčtování.</p>
+      </details>
+    </form>
+    <div>
+      <div class="pic" aria-label="Ilustrace domu s tepelným čerpadlem a výsledky">
+        <svg id="house" viewBox="0 0 600 340" role="img" aria-labelledby="houseT"><title id="houseT">Dům s venkovní jednotkou tepelného čerpadla</title></svg>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><small>Tepelná ztráta</small><b id="kLoss">–</b></div>
+        <div class="kpi"><small>Doporučené TČ</small><b id="kSize">–</b></div>
+        <div class="kpi hot"><small>Úspora za rok</small><b id="kSave">–</b></div>
+        <div class="kpi"><small>Návratnost</small><b id="kPay">–</b></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<section id="vysledky"><div class="wrap">
+  <h2 id="verdict">Výsledek</h2>
+  <p id="verdictTxt" class="lead" style="max-width:760px"></p>
+  <div class="two">
+    <div>
+      <h3>Roční náklady na teplo a teplou vodu</h3>
+      <div class="bars" id="bars"></div>
+      <p class="note">Včetně stálých plateb a servisu. Plná tabulka 9 zdrojů tepla s emisemi je v PRO.</p>
+    </div>
+    <div>
+      <h3>Kumulované náklady za 20 let</h3>
+      <svg id="chart" role="img" aria-label="Graf kumulovaných nákladů"></svg>
+      <p class="note" id="chartNote"></p>
+    </div>
+  </div>
+  <div class="two" style="margin-top:24px">
+    <div class="box"><h3>Bezúročný úvěr NZÚ vs. úspora</h3><div id="loanBox"></div></div>
+    <div class="box"><h3>Dopad na klima</h3><div id="co2Box"></div></div>
+  </div>
+</div></section>
+
+<section class="alt" id="nabidka"><div class="wrap two">
+  <div>
+    <h2>Chcete přesnou nabídku na míru?</h2>
+    <p>Kalkulačka dává orientační čísla. Přesný návrh udělá technik podle skutečných tepelných ztrát a stavu otopné soustavy. Prohlídka a nabídka jsou nezávazné, pomůžeme i s žádostí o bezúročný úvěr nebo dotaci.</p>
+    <p><b>INNTEO Sulas s.r.o.</b> – tepelná čerpadla, chlazení, vzduchotechnika, měření a regulace.<br>E-mail: <a id="mailLink" href="mailto:info@innteo.cz">info@innteo.cz</a></p>
+  </div>
+  <form class="panel box" id="lead">
+    <div class="fields">
+      <label><span>Jméno</span><input id="lName" required autocomplete="name"></label>
+      <label><span>Telefon</span><input id="lPhone" type="tel" autocomplete="tel"></label>
+      <label class="full"><span>E-mail</span><input id="lMail" type="email" required autocomplete="email"></label>
+      <label class="full"><span>Obec</span><input id="lCity" autocomplete="address-level2"></label>
+      <label class="full"><span>Poznámka</span><textarea id="lNote" rows="2"></textarea></label>
+      <label class="full" style="font-weight:500;display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="lGdpr" required style="width:22px;min-height:22px;margin-top:2px"> <span>Souhlasím se zpracováním údajů pro účely vypracování nabídky.</span></label>
+      <div class="full"><button class="btn" type="submit">Poslat poptávku s výpočtem</button></div>
+    </div>
+    <p class="note" id="leadMsg" style="margin-top:10px"></p>
+  </form>
+</div></section>
+
+<section id="pro"><div class="wrap">
+  <h2>PRO nástroje</h2>
+  <p class="noprint" style="max-width:760px">Pro náročné majitele domů a pro montážní firmy: výpočet tepelných ztrát po místnostech, citlivost na ceny energií, srovnání všech zdrojů tepla, uložené projekty a report pro klienta s vaší firmou.</p>
+  <div class="tabs noprint" role="tablist" id="tabs"></div>
+  <div id="proWrap"></div>
+</div></section>
+
+<section class="alt" id="cenik"><div class="wrap">
+  <h2>Ceník</h2>
+  <p>Základní kalkulačka je a zůstane zdarma. PRO odemknete licenčním klíčem, který vám přijde e-mailem po zaplacení.</p>
+  <div class="plans" id="plans"></div>
+  <p class="noprint" style="margin-top:16px"><button class="btn ghost" type="button" id="haveKey">Mám licenční klíč</button></p>
+</div></section>
+
+<section id="faq"><div class="wrap faq">
+  <h2>Časté otázky o tepelných čerpadlech</h2>
+  <div id="faqList"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>Kalkulačka TČ</b> provozuje INNTEO Sulas s.r.o. · <a href="mailto:info@innteo.cz">info@innteo.cz</a></p>
+  <p>Výsledky jsou orientační a nenahrazují výpočet tepelných ztrát podle ČSN EN 12831 ani projekt. Podmínky Nové zelené úsporám se mění, aktuální znění ověřte na novazelenausporam.cz. Zadané údaje zůstávají ve vašem prohlížeči; poptávku odesíláte jen vy sami.</p>
+</div></footer>
+
+<dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
+
+<script>
+{
+/* ====== NASTAVENÍ PROVOZOVATELE ======
+   payLinks: odkazy na platební stránky (Stripe Payment Links / GoPay / Comgate).
+   Prázdné = objednávka e-mailem a platba na fakturu.
+   leadEndpoint: URL formuláře (např. https://formspree.io/f/xxxx). Prázdné = e-mail. */
+const CONFIG={
+  company:'INNTEO Sulas s.r.o.',email:'info@innteo.cz',
+  payLinks:{home:'',firmM:'',firmY:''},
+  leadEndpoint:'',
+  pubKey:{kty:'EC',crv:'P-256',x:'LJzDUF1r2SmdDubRrUDP5eIcuXDaM-GWZJLkGFHeYtQ',y:'GBzFs84dJvyTbgKWDofKhGCMdDegCSni4JJTncqmOis'}
+};
+
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('cs-CZ');
+const kc=n=>fmt(n)+' Kč';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),3200)}
+
+/* ====== DATA ====== */
+const INS=[ // měrná tepelná ztráta W/(m³·K)
+  {id:'pas',n:'Pasivní / nízkoenergetický dům',q:.17},
+  {id:'new',n:'Novostavba po roce 2010',q:.3},
+  {id:'zat',n:'Starší dům, zateplený a nová okna',q:.4},
+  {id:'cast',n:'Částečně zateplený (okna nebo střecha)',q:.55},
+  {id:'old',n:'Nezateplený dům z let 1960–1995',q:.75},
+  {id:'vold',n:'Starý nezateplený dům (před 1960)',q:.95}];
+const REG=[ // výpočtová venkovní teplota, denostupně (ti=20 °C)
+  {id:'niz',n:'Nížina do 300 m n. m. (Praha, Brno, Ostrava)',te:-12,D:3400},
+  {id:'str',n:'Pahorkatina 300–500 m (většina ČR)',te:-15,D:3700},
+  {id:'vys',n:'Vysočina 500–700 m',te:-17,D:4050},
+  {id:'hor',n:'Horská oblast nad 700 m',te:-19,D:4500}];
+const FUEL={plyn:{n:'Zemní plyn',p:2.3,u:'Kč/kWh'},el:{n:'Elektřina – přímotop (D45d)',p:4.2,u:'Kč/kWh'},tc:{n:'Elektřina pro TČ (D56d/D57d)',p:3.9,u:'Kč/kWh'},uhli:{n:'Hnědé uhlí',p:1.4,u:'Kč/kWh'},drevo:{n:'Palivové dřevo',p:1.1,u:'Kč/kWh'},pelety:{n:'Pelety',p:1.5,u:'Kč/kWh'},propan:{n:'Propan',p:2.7,u:'Kč/kWh'}};
+const SRC=[
+  {id:'plynk',n:'Plyn – kondenzační kotel',f:'plyn',eta:.95,fix:2600,co2:.2},
+  {id:'plyns',n:'Plyn – starší kotel',f:'plyn',eta:.8,fix:2600,co2:.2},
+  {id:'el',n:'Elektřina – přímotopy / el. kotel',f:'el',eta:1,fix:0,co2:.45},
+  {id:'uhli',n:'Uhlí',f:'uhli',eta:.65,fix:1200,co2:.36},
+  {id:'drevo',n:'Dřevo',f:'drevo',eta:.75,fix:1000,co2:.02},
+  {id:'pelety',n:'Pelety',f:'pelety',eta:.88,fix:1500,co2:.03},
+  {id:'propan',n:'Propan',f:'propan',eta:.92,fix:2500,co2:.23}];
+const EMIT=[{id:'flo',n:'Podlahové topení',air:4.1,gr:5.0},{id:'lt',n:'Nízkoteplotní radiátory',air:3.5,gr:4.4},{id:'rad',n:'Klasické radiátory',air:2.9,gr:3.7}];
+const SUP=[{id:'loan',n:'Bezúročný úvěr'},{id:'light',n:'NZÚ Light (dotace)'},{id:'none',n:'Bez podpory'}];
+const SIZES=[4,5,6,8,10,12,14,16,20,25,30];
+const DEF={area:140,height:2.6,ins:'cast',region:'str',src:'plynk',persons:4,known:'',emitter:'lt',support:'loan',
+  price:Object.fromEntries(Object.entries(FUEL).map(([k,v])=>[k,v.p])),
+  airBase:150000,airKw:14000,grBase:260000,grKw:32000,subAir:150000,subGr:150000,loanMax:350000,loanYears:15,growth:3,
+  rooms:[{n:'Obývací pokoj',a:32,h:2.6,t:21,w:28,o:8,fl:1,cl:0},{n:'Kuchyň',a:14,h:2.6,t:20,w:12,o:3,fl:1,cl:0},{n:'Ložnice',a:16,h:2.6,t:19,w:14,o:3,fl:0,cl:1},{n:'Koupelna',a:8,h:2.6,t:24,w:7,o:1,fl:0,cl:1}],
+  brand:{name:'',contact:'',offer:''}};
+let S=Object.assign(structuredClone(DEF),store.get('tc.state',{}));
+S.price=Object.assign({},DEF.price,S.price||{});S.brand=Object.assign({},DEF.brand,S.brand||{});
+
+/* ====== VÝPOČET ====== */
+function calc(s){
+  const ins=INS.find(x=>x.id===s.ins)||INS[3],reg=REG.find(x=>x.id===s.region)||REG[1];
+  const em=EMIT.find(x=>x.id===s.emitter)||EMIT[1],src=SRC.find(x=>x.id===s.src)||SRC[0];
+  const V=Math.max(20,+s.area||0)*Math.max(2,+s.height||2.6),dT=20-reg.te;
+  let loss=V*ins.q*dT/1000; // kW
+  if(s.useRooms&&s.roomLoss) loss=s.roomLoss;
+  const Qh=loss*24*reg.D/dT*.8, Qw=(+s.persons||0)*1100, Q=Qh+Qw;
+  const pick=k=>SIZES.find(z=>z>=k*.95)||Math.ceil(k);
+  const sizeAir=pick(loss+.15*(+s.persons||0)), sizeGr=pick(loss*.9+.15*(+s.persons||0));
+  const P=s.price;
+  const costOf=x=>Q/x.eta*P[x.f]+x.fix;
+  const all=SRC.map(x=>({...x,cost:costOf(x),kwh:Q/x.eta,co2t:Q/x.eta*x.co2/1000}));
+  let cur=all.find(x=>x.id===src.id);
+  if(+s.known>0) cur={...cur,cost:+s.known,known:true};
+  const tcCost=(scopH,scopW)=>{const e=Qh/scopH+Qw/Math.min(scopW,3.2);return {cost:e*P.tc+2500,kwh:e,co2t:e*.45/1000}};
+  const air={...tcCost(em.air,2.8),scop:em.air,size:sizeAir,inv:s.airBase+s.airKw*sizeAir,sub:s.subAir,n:'TČ vzduch–voda'};
+  const gr={...tcCost(em.gr,3.2),scop:em.gr,size:sizeGr,inv:s.grBase+s.grKw*sizeGr,sub:s.subGr,n:'TČ země–voda'};
+  for(const t of [air,gr]){
+    t.net=t.inv-(s.support==='light'?t.sub:0);
+    t.save=cur.cost-t.cost;
+    t.pay=t.save>0?t.net/t.save:Infinity;
+    t.loan=s.support==='loan'?Math.min(t.net,t===gr?s.loanMax+50000:s.loanMax):0;
+    t.rate=t.loan/(s.loanYears*12);
+    t.co2save=(cur.co2t??0)-t.co2t;
+  }
+  return {loss,Qh,Qw,Q,V,ins,reg,em,cur,all,air,gr};
+}
+const yrs=p=>!isFinite(p)||p>40?'nevrátí se':p<1?'do 1 roku':(Math.round(p*10)/10).toLocaleString('cs-CZ')+' let';
+
+/* ====== FORMULÁŘ ====== */
+const opts=(el,arr)=>{$(el).innerHTML=arr.map(x=>`<option value="${x.id}">${esc(x.n)}</option>`).join('')};
+opts('ins',INS);opts('region',REG);opts('src',SRC);
+const segs=(el,arr,key)=>{$(el).innerHTML=arr.map(x=>`<button type="button" data-v="${x.id}">${esc(x.n)}</button>`).join('');
+  $(el).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;update()})};
+segs('emitter',EMIT,'emitter');segs('support',SUP,'support');
+const ADV=[['price.plyn','Zemní plyn (Kč/kWh)'],['price.el','Elektřina přímotop (Kč/kWh)'],['price.tc','Elektřina pro TČ (Kč/kWh)'],['price.uhli','Uhlí (Kč/kWh)'],['price.drevo','Dřevo (Kč/kWh)'],['price.pelety','Pelety (Kč/kWh)'],['price.propan','Propan (Kč/kWh)'],['growth','Růst cen energií (% ročně)'],['airBase','TČ vzduch–voda: základ (Kč)'],['airKw','TČ vzduch–voda: za každý kW (Kč)'],['grBase','TČ země–voda vč. vrtů: základ (Kč)'],['grKw','TČ země–voda: za každý kW (Kč)'],['subAir','Dotace NZÚ Light vzduch–voda (Kč)'],['subGr','Dotace NZÚ Light země–voda (Kč)'],['loanMax','Max. bezúročný úvěr (Kč)'],['loanYears','Doba splácení úvěru (roky)']];
+$('advFields').innerHTML=ADV.map(([k,l])=>`<label><span>${l}</span><input type="number" step="any" min="0" data-k="${k}" inputmode="decimal"></label>`).join('');
+const getK=k=>k.split('.').reduce((o,p)=>o?.[p],S);
+const setK=(k,v)=>{const p=k.split('.');let o=S;while(p.length>1)o=o[p.shift()];o[p[0]]=v};
+function fillForm(){
+  for(const id of ['area','height','ins','region','src','persons','known'])$(id).value=S[id];
+  document.querySelectorAll('#advFields input').forEach(i=>i.value=getK(i.dataset.k));
+}
+$('f').addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.k){const v=parseFloat(t.value);if(!isNaN(v))setK(t.dataset.k,v)}
+  else if(t.id){S[t.id]=t.type==='number'?(t.value===''?'':+t.value):t.value}
+  update()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+
+/* ====== OBRÁZEK DOMU ====== */
+function drawHouse(r){
+  const save=r.air.save,hot='#ffcf3f';
+  $('house').innerHTML=`<title id="houseT">Dům s venkovní jednotkou tepelného čerpadla</title>
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3ff"/><stop offset="1" stop-color="#e6f1ff"/></linearGradient></defs>
+  <rect width="600" height="340" rx="12" fill="url(#sky)"/>
+  ${[[40,60],[120,30],[520,50],[470,110],[70,150]].map(([x,y])=>`<g stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"><path d="M${x-7} ${y}h14M${x} ${y-7}v14M${x-5} ${y-5}l10 10M${x+5} ${y-5}l-10 10"/></g>`).join('')}
+  <rect y="292" width="600" height="48" fill="#f4f7fb"/><path d="M0 292h600" stroke="#c9d6e6" stroke-width="3"/>
+  <path d="M150 168 290 70l140 98" fill="#7a2614"/><path d="M140 172 290 64l150 108" fill="none" stroke="#5c1c0e" stroke-width="10" stroke-linejoin="round"/>
+  <rect x="170" y="166" width="240" height="126" fill="#fff6ec" stroke="#5c1c0e" stroke-width="4"/>
+  <rect x="196" y="192" width="58" height="50" fill="${hot}" stroke="#5c1c0e" stroke-width="4"/><path d="M225 192v50M196 217h58" stroke="#5c1c0e" stroke-width="3"/>
+  <rect x="318" y="208" width="52" height="84" fill="#c8361b" stroke="#5c1c0e" stroke-width="4"/><circle cx="359" cy="252" r="3.5" fill="#fff"/>
+  <rect x="340" y="92" width="26" height="46" fill="#5c1c0e"/>
+  <g transform="translate(450 236)"><rect width="104" height="56" rx="6" fill="#e9edf2" stroke="#384454" stroke-width="3.5"/><circle cx="34" cy="28" r="20" fill="#fff" stroke="#384454" stroke-width="3"/><path d="M34 10v36M16 28h36M21 15l26 26M47 15 21 41" stroke="#384454" stroke-width="2.2"/><rect x="66" y="12" width="28" height="4" fill="#384454"/><rect x="66" y="22" width="28" height="4" fill="#384454"/><rect x="66" y="32" width="28" height="4" fill="#384454"/></g>
+  <path d="M502 236c0-40-30-48-80-40" fill="none" stroke="#c8361b" stroke-width="5" stroke-dasharray="10 8"/><path d="M412 188l14 8-12 10" fill="none" stroke="#c8361b" stroke-width="5" stroke-linejoin="round"/>
+  <g font-family="Archivo,sans-serif" fill="#16130f">
+   <text x="22" y="226" font-size="14" font-weight="700" fill="#1764d6">Venku ${r.reg.te} °C</text>
+   <text x="22" y="246" font-size="13" fill="#2b3a4d">výpočtová teplota</text>
+   <text x="290" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${(Math.round(r.loss*10)/10).toLocaleString('cs-CZ')} kW</text>
+   <text x="186" y="272" font-size="14" font-weight="700">Uvnitř 20 °C</text>
+   <text x="454" y="314" font-size="14" font-weight="800">TČ ${r.air.size} kW</text>
+   <text x="454" y="332" font-size="12" fill="#2b3a4d">SCOP ${r.air.scop.toLocaleString('cs-CZ')}</text>
+   <text x="22" y="322" font-size="15" font-weight="800" fill="${save>0?'#0b7a4b':'#a82a12'}">${save>0?'Ušetříte '+kc(save)+' ročně':'Úspora nevychází'}</text>
+  </g>`;
+}
+
+/* ====== GRAF ====== */
+let lastR=null;
+function drawChart(){
+  const r=lastR;if(!r)return;const svg=$('chart'),W=svg.clientWidth||600,H=280,pad={l:58,r:12,t:12,b:30};
+  const g=1+S.growth/100,years=20;
+  const series=[{n:r.cur.n+' (nyní)',c:'var(--heat)',start:0,y:r.cur.cost},{n:'TČ vzduch–voda',c:'var(--ice)',start:r.air.net,y:r.air.cost},{n:'TČ země–voda',c:'var(--dim)',start:r.gr.net,y:r.gr.cost}]
+   .map(s=>{let acc=s.start,pts=[[0,acc]];for(let i=1;i<=years;i++){acc+=s.y*g**(i-1);pts.push([i,acc])}return {...s,pts}});
+  const max=Math.max(...series.flatMap(s=>s.pts.map(p=>p[1])))*1.05;
+  const X=i=>pad.l+i/years*(W-pad.l-pad.r),Y=v=>H-pad.b-v/max*(H-pad.t-pad.b);
+  const ticks=[0,.25,.5,.75,1].map(f=>f*max);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=ticks.map(v=>`<line x1="${pad.l}" x2="${W-pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pad.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--dim)">${v>=1e6?(v/1e6).toLocaleString('cs-CZ',{maximumFractionDigits:1})+' mil.':fmt(v/1000)+' tis.'}</text>`).join('')
+   +[0,5,10,15,20].map(i=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--dim)">${i} let</text>`).join('')
+   +series.map(s=>`<polyline fill="none" stroke="${s.c}" stroke-width="3" points="${s.pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`).join('')
+   +(()=>{const L=series.map(s=>({s,y:Y(s.pts[years][1])-6})).sort((a,b)=>a.y-b.y);for(let i=1;i<L.length;i++)if(L[i].y-L[i-1].y<15)L[i].y=L[i-1].y+15;
+     return L.map(({s,y})=>`<text x="${X(years)-4}" y="${Math.max(14,y)}" text-anchor="end" font-size="12" font-weight="700" fill="${s.c}" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${esc(s.n.split(' (')[0])}</text>`).join('')})();
+  const d=series[0].pts[years][1]-series[1].pts[years][1];
+  $('chartNote').textContent=`Při růstu cen energií ${S.growth} % ročně ušetří TČ vzduch–voda za 20 let ${d>0?'celkem '+kc(d)+' (po odečtení investice)':'méně, než stojí investice'}.`;
+}
+const chartObs=new ResizeObserver(drawChart);chartObs.observe($('chart'));
+
+/* ====== UPDATE ====== */
+function update(){
+  document.querySelectorAll('#emitter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.emitter));
+  document.querySelectorAll('#support button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.support));
+  const r=calc(S);lastR=r;store.set('tc.state',S);
+  $('kLoss').textContent=(Math.round(r.loss*10)/10).toLocaleString('cs-CZ')+' kW';
+  $('kSize').textContent=r.air.size+' kW';
+  $('kSave').textContent=r.air.save>0?kc(r.air.save):'0 Kč';
+  $('kPay').textContent=yrs(r.air.pay);
+  drawHouse(r);
+  const p=r.air.pay;
+  $('verdict').textContent=r.air.save<=0?'Tepelné čerpadlo se vám finančně nevyplatí':p<=8?'Ano, tepelné čerpadlo se vám vyplatí':p<=15?'Vyplatí se, ale počítejte s delší návratností':'Spíš ne – návratnost je dlouhá';
+  $('verdictTxt').textContent=`Dům potřebuje ročně asi ${fmt(r.Q)} kWh tepla (${fmt(r.Qh)} kWh na vytápění a ${fmt(r.Qw)} kWh na teplou vodu). Dnes za ně platíte ${r.cur.known?'podle vás ':'odhadem '}${kc(r.cur.cost)} ročně. S tepelným čerpadlem vzduch–voda ${r.air.size} kW to bude asi ${kc(r.air.cost)}. Investice ${kc(r.air.inv)}${S.support==='light'?', po dotaci '+kc(r.air.net):''} se vrátí za ${yrs(p)}.`;
+  const rows=[{n:r.cur.n+' – nyní',c:r.cur.cost,cl:'cur'},{n:'TČ vzduch–voda',c:r.air.cost,cl:'tc'},{n:'TČ země–voda',c:r.gr.cost,cl:'tc'}];
+  const mx=Math.max(...rows.map(x=>x.c));
+  $('bars').innerHTML=rows.map(x=>`<div class="row ${x.cl}"><span>${esc(x.n)}</span><div class="track"><i style="width:${(x.c/mx*100).toFixed(1)}%"></i></div><span class="v">${kc(x.c)}</span></div>`).join('');
+  const a=r.air,mSave=a.save/12;
+  $('loanBox').innerHTML=S.support==='loan'
+   ?`<p class="big ${mSave>=a.rate?'good':'bad'}">${kc(a.rate)} / měsíc</p><p>Splátka úvěru ${kc(a.loan)} na ${S.loanYears} let. Úspora na energiích je ${kc(mSave)} měsíčně – ${mSave>=a.rate?'<b>úspora pokryje celou splátku</b>, čerpadlo se splácí samo.':'úspora pokryje '+Math.round(mSave/a.rate*100)+' % splátky.'}${a.net>a.loan?` Zbytek ${kc(a.net-a.loan)} hradíte z vlastních zdrojů.`:''}</p>`
+   :S.support==='light'?`<p class="big good">${kc(a.sub)}</p><p>Dotace NZÚ Light pro zranitelné domácnosti (pobírající příspěvek na bydlení, starobní nebo invalidní důchod). Vlastní náklady po dotaci ${kc(a.net)}.</p>`
+   :`<p class="big">${kc(a.inv)}</p><p>Investice bez podpory. Většina domácností může využít bezúročný úvěr NZÚ – přepněte nahoře.</p>`;
+  $('co2Box').innerHTML=`<p class="big ${a.co2save>0?'good':''}">${a.co2save>0?'−':'+'}${(Math.abs(a.co2save)).toLocaleString('cs-CZ',{maximumFractionDigits:1})} t CO₂</p><p>ročně oproti současnému topení. Elektřina počítána s emisním faktorem 0,45 kg CO₂/kWh (mix ČR).</p>`;
+  drawChart();renderPro();
+}
+
+/* ====== LICENCE ====== */
+const b64u={dec:s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0))};
+let LIC=null;
+async function verify(code){
+  try{
+    const m=String(code).trim().match(/^TCP1-([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/);if(!m)return null;
+    const key=await crypto.subtle.importKey('jwk',CONFIG.pubKey,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+    const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64u.dec(m[2]),new TextEncoder().encode(m[1]));
+    if(!ok)return null;
+    const p=JSON.parse(new TextDecoder().decode(b64u.dec(m[1])));
+    if(p.x&&new Date(p.x+'T23:59:59')<new Date())return {...p,expired:true};
+    return p;
+  }catch{return null}
+}
+const isPro=()=>!!LIC&&!LIC.expired;
+const isFirm=()=>isPro()&&LIC.p==='firma';
+function setBadge(){$('planBadge').textContent=isFirm()?'PRO Firma':isPro()?'PRO':'Zdarma'}
+
+/* ====== PRO ====== */
+const TABS=[{id:'rooms',n:'Ztráty po místnostech'},{id:'sens',n:'Citlivost na ceny'},{id:'all',n:'Všechny zdroje tepla'},{id:'projects',n:'Projekty'},{id:'report',n:'Report pro klienta'}];
+let tab='rooms';
+$('tabs').innerHTML=TABS.map(t=>`<button role="tab" data-t="${t.id}">${t.n}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;renderPro()}});
+const UV={pas:{w:.15,o:.8,f:.15,c:.12},new:{w:.25,o:1.1,f:.3,c:.2},zat:{w:.3,o:1.2,f:.45,c:.25},cast:{w:.6,o:1.4,f:.8,c:.35},old:{w:1.2,o:2.5,f:1,c:.8},vold:{w:1.5,o:2.8,f:1.2,c:1}};
+function roomCalc(){
+  const reg=REG.find(x=>x.id===S.region),u=UV[S.ins]||UV.cast;
+  return S.rooms.map(r=>{const dT=r.t-reg.te,V=r.a*r.h;
+    const tr=((Math.max(0,r.w-r.o))*u.w+r.o*u.o+(r.fl?r.a*u.f*.6:0)+(r.cl?r.a*u.c:0))*dT;
+    const ve=.34*.5*V*dT;return {...r,W:tr+ve,tr,ve}});
+}
+function renderPro(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+  const r=lastR;if(!r)return;let h='';
+  if(tab==='rooms'){
+    const rc=roomCalc(),tot=rc.reduce((s,x)=>s+x.W,0);
+    h=`<div class="scroll"><table id="roomT"><thead><tr><th>Místnost</th><th>Plocha m²</th><th>Výška m</th><th>Teplota °C</th><th>Ochlaz. stěny m²</th><th>z toho okna m²</th><th>Podlaha na terénu</th><th>Strop pod střechou</th><th class="num">Ztráta W</th><th></th></tr></thead><tbody>
+    ${rc.map((x,i)=>`<tr data-i="${i}"><td><input data-f="n" value="${esc(x.n)}" style="min-width:9em"></td>${['a','h','t','w','o'].map(f=>`<td><input type="number" step="any" data-f="${f}" value="${x[f]}" style="width:5.5em"></td>`).join('')}<td><input type="checkbox" data-f="fl" ${x.fl?'checked':''} style="width:22px;min-height:22px"></td><td><input type="checkbox" data-f="cl" ${x.cl?'checked':''} style="width:22px;min-height:22px"></td><td class="num"><b>${fmt(x.W)}</b></td><td><button class="btn ghost" type="button" data-del="${i}" aria-label="Smazat">×</button></td></tr>`).join('')}
+    </tbody></table></div>
+    <p style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn ghost" type="button" id="addRoom">+ Přidat místnost</button><button class="btn" type="button" id="useRooms">${S.useRooms?'Počítat zpět podle objemu domu':'Použít součet v kalkulaci'}</button> <span>Součet: <b>${(tot/1000).toLocaleString('cs-CZ',{maximumFractionDigits:2})} kW</b> (prostup + větrání, U-hodnoty podle zateplení)</span></p>`;
+  } else if(tab==='sens'){
+    const steps=[-20,-10,0,10,20,40];
+    h=`<p>Návratnost TČ vzduch–voda, když se změní cena elektřiny (řádky) a cena vašeho současného paliva (sloupce).</p><div class="scroll"><table><thead><tr><th>Elektřina \\ ${esc(FUEL[r.cur.f].n)}</th>${steps.map(s=>`<th class="num">${s>0?'+':''}${s} %</th>`).join('')}</tr></thead><tbody>
+    ${steps.map(e=>`<tr><th>${e>0?'+':''}${e} %</th>${steps.map(f=>{const s2=structuredClone(S);s2.price.tc*=1+e/100;s2.price[r.cur.f]*=1+f/100;if(r.cur.f==='el')s2.price.el=S.price.el*(1+e/100);s2.known='';const p=calc(s2).air.pay;return `<td class="num" style="background:${p<=8?'color-mix(in srgb,var(--ok) 18%,transparent)':p<=15?'color-mix(in srgb,var(--sun) 30%,transparent)':'color-mix(in srgb,var(--heat) 14%,transparent)'}">${yrs(p)}</td>`}).join('')}</tr>`).join('')}
+    </tbody></table></div><p class="note">Zelená do 8 let, žlutá do 15 let, červená déle. Počítáno bez zadaného ročního nákladu, z ceníku energií.</p>`;
+  } else if(tab==='all'){
+    const list=[...r.all.map(x=>({n:x.n,c:x.cost,co2:x.co2t,inv:0})),{n:'TČ vzduch–voda '+r.air.size+' kW',c:r.air.cost,co2:r.air.co2t,inv:r.air.net},{n:'TČ země–voda '+r.gr.size+' kW',c:r.gr.cost,co2:r.gr.co2t,inv:r.gr.net}];
+    const g=1+S.growth/100,sum20=c=>{let s=0;for(let i=0;i<20;i++)s+=c*g**i;return s};
+    list.forEach(x=>x.t20=x.inv+sum20(x.c));list.sort((a,b)=>a.t20-b.t20);
+    h=`<div class="scroll"><table class="stack"><thead><tr><th>Zdroj tepla</th><th class="num">Roční náklad</th><th class="num">t CO₂/rok</th><th class="num">Investice (čistá)</th><th class="num">Celkem za 20 let</th></tr></thead><tbody>
+    ${list.map(x=>`<tr><td>${esc(x.n)}</td><td class="num">${kc(x.c)}</td><td class="num">${x.co2.toLocaleString('cs-CZ',{maximumFractionDigits:1})}</td><td class="num">${x.inv?kc(x.inv):'stávající'}</td><td class="num"><b>${kc(x.t20)}</b></td></tr>`).join('')}</tbody></table></div><p class="note">Seřazeno podle celkových nákladů za 20 let. Investice do nového kotle na plyn, pelety apod. není započtena.</p>`;
+  } else if(tab==='projects'){
+    const P=store.get('tc.projects',[]);
+    h=`<form id="projF" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><input id="projN" placeholder="Název projektu, např. RD Novákovi, Kolín" style="flex:1 1 260px"><button class="btn">Uložit aktuální výpočet</button></form>
+    ${P.length?`<div class="scroll"><table class="stack"><thead><tr><th>Projekt</th><th>Uloženo</th><th class="num">Ztráta</th><th class="num">Úspora/rok</th><th></th></tr></thead><tbody>${P.map((p,i)=>`<tr><td>${esc(p.name)}</td><td>${esc(p.date)}</td><td class="num">${esc(p.loss)} kW</td><td class="num">${esc(p.save)}</td><td><button class="btn ghost" type="button" data-load="${i}">Otevřít</button> <button class="btn ghost" type="button" data-pdel="${i}">Smazat</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Zatím žádné uložené projekty.</p>'}
+    <p style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" type="button" id="expP">Kopírovat zálohu projektů</button><button class="btn ghost" type="button" id="impP">Vložit zálohu</button></p>`;
+  } else if(tab==='report'){
+    const b=S.brand,firm=isFirm(),today=new Date().toLocaleDateString('cs-CZ');
+    h=`${firm?`<div class="fields noprint" style="margin-bottom:14px"><label><span>Vaše firma (na reportu)</span><input id="bName" value="${esc(b.name)}"></label><label><span>Kontakt</span><input id="bContact" value="${esc(b.contact)}"></label><label class="full"><span>Cenová nabídka / poznámka pro klienta</span><textarea id="bOffer" rows="2">${esc(b.offer)}</textarea></label></div>`:'<p class="note noprint">Vlastní firmu a cenovou nabídku na report přidáte s licencí PRO Firma.</p>'}
+    <div class="report" id="rep"><h2>Posouzení tepelného čerpadla</h2><p>${firm&&b.name?esc(b.name)+(b.contact?' · '+esc(b.contact):''):'Kalkulačka TČ · INNTEO Sulas s.r.o.'} · ${today}</p>
+    <table><tbody>
+    <tr><th>Objekt</th><td>${fmt(S.area)} m², ${esc(r.ins.n.toLowerCase())}, ${esc(r.reg.n.split(' (')[0].toLowerCase())}</td></tr>
+    <tr><th>Tepelná ztráta</th><td>${(Math.round(r.loss*10)/10).toLocaleString('cs-CZ')} kW při ${r.reg.te} °C${S.useRooms?' (výpočet po místnostech)':''}</td></tr>
+    <tr><th>Potřeba tepla</th><td>${fmt(r.Qh)} kWh vytápění + ${fmt(r.Qw)} kWh teplá voda</td></tr>
+    <tr><th>Současné topení</th><td>${esc(r.cur.n)} – ${kc(r.cur.cost)} ročně</td></tr>
+    <tr><th>Návrh</th><td>TČ vzduch–voda ${r.air.size} kW, ${esc(r.em.n.toLowerCase())}, SCOP ${r.air.scop.toLocaleString('cs-CZ')}</td></tr>
+    <tr><th>Provoz s TČ</th><td>${kc(r.air.cost)} ročně (úspora ${kc(r.air.save)})</td></tr>
+    <tr><th>Investice</th><td>${kc(r.air.inv)}${S.support==='light'?' − dotace '+kc(r.air.sub)+' = '+kc(r.air.net):''}${S.support==='loan'?' · bezúročný úvěr '+kc(r.air.loan)+', splátka '+kc(r.air.rate)+'/měs.':''}</td></tr>
+    <tr><th>Návratnost</th><td><b>${yrs(r.air.pay)}</b></td></tr>
+    <tr><th>Alternativa</th><td>TČ země–voda ${r.gr.size} kW: ${kc(r.gr.cost)} ročně, investice ${kc(r.gr.net)}, návratnost ${yrs(r.gr.pay)}</td></tr>
+    <tr><th>Emise CO₂</th><td>úspora ${r.air.co2save.toLocaleString('cs-CZ',{maximumFractionDigits:1})} t ročně</td></tr>
+    ${firm&&b.offer?`<tr><th>Nabídka</th><td>${esc(b.offer).replace(/\n/g,'<br>')}</td></tr>`:''}
+    </tbody></table><p class="note" style="margin-top:12px;color:#555">Orientační výpočet, nenahrazuje projekt ani výpočet podle ČSN EN 12831.</p></div>
+    <p class="noprint" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" id="printRep">Tisk / uložit jako PDF</button><button class="btn ghost" type="button" id="copyRep">Kopírovat text reportu</button></p>`;
+  }
+  const locked=!isPro();
+  $('proWrap').innerHTML=locked?`<div class="locked"><div class="inner">${h}</div><div class="lockmsg"><div><h3>Odemkněte PRO</h3><p>${esc(TABS.find(t=>t.id===tab).n)} a další nástroje jsou součástí PRO. Od 199 Kč jednorázově.</p><p style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#cenik">Zobrazit ceník</a><button class="btn ghost" type="button" data-key>Mám klíč</button></p></div></div></div>`:h;
+}
+$('proWrap').addEventListener('input',e=>{
+  const t=e.target,tr=t.closest('tr[data-i]');
+  if(tr&&t.dataset.f){const R=S.rooms[+tr.dataset.i];R[t.dataset.f]=t.type==='checkbox'?(t.checked?1:0):t.type==='number'?+t.value:t.value;
+    if(S.useRooms)S.roomLoss=roomCalc().reduce((s,x)=>s+x.W,0)/1000;store.set('tc.state',S);
+    if(t.type==='checkbox'){update()}else{const rc=roomCalc();tr.querySelector('td.num b').textContent=fmt(rc[+tr.dataset.i].W)}}
+  if(t.id==='bName')S.brand.name=t.value;if(t.id==='bContact')S.brand.contact=t.value;if(t.id==='bOffer')S.brand.offer=t.value;
+  if(['bName','bContact','bOffer'].includes(t.id))store.set('tc.state',S);
+});
+$('proWrap').addEventListener('change',e=>{if(['bName','bContact','bOffer'].includes(e.target.id))renderPro();if(e.target.closest('tr[data-i]')&&e.target.type!=='checkbox')update()});
+$('proWrap').addEventListener('submit',e=>{e.preventDefault();if(e.target.id!=='projF')return;
+  const P=store.get('tc.projects',[]),name=$('projN').value.trim()||('Projekt '+(P.length+1));
+  if(!isFirm()&&P.length>=3){toast('PRO Domácnost ukládá 3 projekty. Neomezeně s PRO Firma.');return}
+  P.unshift({name,date:new Date().toLocaleString('cs-CZ'),loss:(Math.round(lastR.loss*10)/10).toLocaleString('cs-CZ'),save:kc(lastR.air.save),s:structuredClone(S)});store.set('tc.projects',P);toast('Projekt uložen');renderPro()});
+$('proWrap').addEventListener('click',async e=>{const t=e.target.closest('button,a');if(!t)return;
+  if(t.hasAttribute('data-key'))return keyDialog();
+  if(t.id==='addRoom'){S.rooms.push({n:'Místnost',a:12,h:S.height||2.6,t:20,w:10,o:2,fl:0,cl:0});update()}
+  if(t.dataset.del){S.rooms.splice(+t.dataset.del,1);update()}
+  if(t.id==='useRooms'){S.useRooms=!S.useRooms;S.roomLoss=roomCalc().reduce((s,x)=>s+x.W,0)/1000;update();toast(S.useRooms?'Kalkulace počítá se ztrátou po místnostech':'Kalkulace počítá podle objemu domu')}
+  if(t.dataset.load){const p=store.get('tc.projects',[])[+t.dataset.load];if(p){S=Object.assign(structuredClone(DEF),p.s);fillForm();update();toast('Načteno: '+p.name);location.hash='kalkulacka'}}
+  if(t.dataset.pdel){const P=store.get('tc.projects',[]);P.splice(+t.dataset.pdel,1);store.set('tc.projects',P);renderPro()}
+  if(t.id==='expP'){copy(JSON.stringify(store.get('tc.projects',[])),'Záloha projektů zkopírována')}
+  if(t.id==='impP'){dialog(`<h3>Vložit zálohu projektů</h3><textarea id="impT" rows="6" placeholder="Sem vložte zkopírovanou zálohu"></textarea><p style="margin-top:12px;display:flex;gap:8px"><button class="btn" type="button" id="impGo">Vložit</button><button class="btn ghost" type="button" data-close>Zavřít</button></p>`)}
+  if(t.id==='printRep'){try{window.print()}catch{toast('Tisk zde není dostupný – použijte Kopírovat')}}
+  if(t.id==='copyRep'){copy($('rep').innerText,'Report zkopírován')}
+});
+async function copy(text,msg){try{await navigator.clipboard.writeText(text);toast(msg)}catch{dialog(`<h3>Zkopírujte ručně</h3><textarea rows="8" readonly>${esc(text)}</textarea><p style="margin-top:12px"><button class="btn ghost" type="button" data-close>Zavřít</button></p>`)}}
+
+/* ====== DIALOGY ====== */
+function dialog(html){$('dlgIn').innerHTML=html;const d=$('dlg');if(!d.open){try{d.showModal()}catch{d.setAttribute('open','')}}}
+$('dlg').addEventListener('click',async e=>{const t=e.target;
+  if(t===$('dlg')||t.hasAttribute('data-close')){$('dlg').close();return}
+  if(t.id==='impGo'){try{const arr=JSON.parse($('impT').value);if(!Array.isArray(arr))throw 0;const P=store.get('tc.projects',[]);store.set('tc.projects',[...arr,...P]);$('dlg').close();renderPro();toast('Projekty vloženy')}catch{toast('Záloha není platná')}}
+  if(t.id==='keyGo'){const p=await verify($('keyIn').value);
+    if(!p){$('keyMsg').textContent='Klíč není platný. Zkontrolujte, že jste zkopírovali celý text.';return}
+    if(p.expired){$('keyMsg').textContent='Platnost licence skončila '+new Date(p.x).toLocaleDateString('cs-CZ')+'. Prodlužte ji v ceníku.';return}
+    store.set('tc.lic',$('keyIn').value.trim());LIC=p;setBadge();renderPro();renderPlans();$('dlg').close();toast('PRO odemčeno – děkujeme!')}
+  if(t.id==='keyOut'){store.set('tc.lic','');LIC=null;setBadge();renderPro();renderPlans();$('dlg').close()}
+});
+function keyDialog(){
+  dialog(isPro()?`<h3>Licence aktivní</h3><p>${LIC.p==='firma'?'PRO Firma':'PRO Domácnost'} · ${esc(LIC.n)}${LIC.x?' · platí do '+new Date(LIC.x).toLocaleDateString('cs-CZ'):' · bez omezení'}</p><p style="display:flex;gap:8px"><button class="btn ghost" type="button" id="keyOut">Odebrat z tohoto zařízení</button><button class="btn" type="button" data-close>Zavřít</button></p>`
+  :`<h3>Aktivovat licenční klíč</h3><p>Vložte klíč, který vám přišel e-mailem (začíná TCP1-).</p><textarea id="keyIn" rows="4" spellcheck="false"></textarea><p class="note bad" id="keyMsg"></p><p style="display:flex;gap:8px"><button class="btn" type="button" id="keyGo">Aktivovat</button><button class="btn ghost" type="button" data-close>Zavřít</button></p>`)}
+$('haveKey').addEventListener('click',keyDialog);
+$('planBadge').addEventListener('click',keyDialog);
+
+/* ====== CENÍK ====== */
+const PLANS=[
+  {id:'free',n:'Zdarma',price:'0 Kč',per:'',f:['Výkon čerpadla a tepelná ztráta','Roční úspora a návratnost','Bezúročný úvěr a dotace NZÚ','Graf nákladů na 20 let'],cta:'Používáte právě teď'},
+  {id:'home',n:'PRO Domácnost',price:'199 Kč',per:'jednorázově',star:1,f:['Vše ze Zdarma','Ztráty po jednotlivých místnostech','Citlivost na ceny energií','Srovnání 9 zdrojů tepla včetně CO₂','Report k tisku a do PDF','3 uložené projekty'],cta:'Koupit PRO Domácnost'},
+  {id:'firm',n:'PRO Firma',price:'490 Kč',per:'měsíčně, nebo 4 900 Kč ročně',f:['Vše z PRO Domácnost','Report s vaší firmou a cenovou nabídkou','Neomezeně projektů klientů','Záloha a přenos projektů','Faktura s DPH, pro montážníky a projektanty'],cta:'Koupit PRO Firma'}];
+function renderPlans(){
+  $('plans').innerHTML=PLANS.map(p=>`<div class="plan ${p.star?'star':''}"><h3>${p.n}</h3><div class="price">${p.price} <small>${p.per}</small></div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul>
+  ${p.id==='free'?`<span class="note">${p.cta}</span>`:(isFirm()||(isPro()&&p.id==='home'))?'<span class="good"><b>Aktivní</b></span>':`<button class="btn ${p.star?'':'ghost'}" type="button" data-buy="${p.id}">${p.cta}</button>`}</div>`).join('');
+}
+$('plans').addEventListener('click',e=>{const b=e.target.closest('[data-buy]');if(!b)return;const id=b.dataset.buy;
+  const L=CONFIG.payLinks,links=id==='home'?[[L.home,'Zaplatit 199 Kč kartou']]:[[L.firmM,'Měsíčně 490 Kč'],[L.firmY,'Ročně 4 900 Kč']];
+  const has=links.filter(l=>l[0]);
+  const subj=encodeURIComponent('Objednávka '+(id==='home'?'PRO Domácnost':'PRO Firma')+' – Kalkulačka TČ');
+  const body=encodeURIComponent('Dobrý den,\nobjednávám '+(id==='home'?'PRO Domácnost (199 Kč)':'PRO Firma (měsíčně 490 Kč / ročně 4 900 Kč – zvolte)')+'.\n\nJméno / firma:\nIČO (pro fakturu):\nE-mail pro licenční klíč:\n');
+  dialog(`<h3>${id==='home'?'PRO Domácnost':'PRO Firma'}</h3>
+   ${has.length?`<p>Platba kartou proběhne na zabezpečené platební bráně. Licenční klíč vám pošleme e-mailem.</p><p style="display:flex;gap:8px;flex-wrap:wrap">${has.map(l=>`<a class="btn" href="${esc(l[0])}" target="_blank" rel="noopener">${l[1]}</a>`).join('')}</p><p class="note">Nebo na fakturu:</p>`:'<p>Pošlete objednávku e-mailem. Obratem vám přijde faktura (převod nebo QR platba) a po úhradě licenční klíč.</p>'}
+   <p><a class="btn ${has.length?'ghost':''}" href="mailto:${CONFIG.email}?subject=${subj}&body=${body}">Objednat e-mailem</a></p>
+   <p class="note">E-mail: <b>${CONFIG.email}</b> · předmět „Objednávka ${id==='home'?'PRO Domácnost':'PRO Firma'}“</p>
+   <p><button class="btn ghost" type="button" data-close>Zavřít</button></p>`)});
+
+/* ====== POPTÁVKA ====== */
+$('lead').addEventListener('submit',async e=>{e.preventDefault();const r=lastR;
+  const sum=`Výpočet: ${fmt(S.area)} m², ${r.ins.n}, ${r.reg.n}; topení: ${r.cur.n} (${kc(r.cur.cost)}/rok); ztráta ${(Math.round(r.loss*10)/10).toLocaleString('cs-CZ')} kW; návrh TČ vzduch–voda ${r.air.size} kW; úspora ${kc(r.air.save)}/rok; návratnost ${yrs(r.air.pay)}; soustava ${r.em.n}; osob ${S.persons}; podpora ${SUP.find(x=>x.id===S.support).n}.`;
+  const data={jmeno:$('lName').value,telefon:$('lPhone').value,email:$('lMail').value,obec:$('lCity').value,poznamka:$('lNote').value,vypocet:sum};
+  if(CONFIG.leadEndpoint){try{const res=await fetch(CONFIG.leadEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+      if(res.ok){$('leadMsg').innerHTML='<b class="good">Děkujeme, poptávka byla odeslána. Ozveme se do 2 pracovních dnů.</b>';e.target.reset();return}}catch{}}
+  const body=encodeURIComponent(Object.entries(data).map(([k,v])=>k+': '+v).join('\n'));
+  $('leadMsg').innerHTML=`Dokončete odeslání ve svém e-mailu: <a href="mailto:${CONFIG.email}?subject=${encodeURIComponent('Poptávka tepelného čerpadla')}&body=${body}"><b>otevřít e-mail s předvyplněnou poptávkou</b></a>, nebo napište na ${CONFIG.email}.`;
+  location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent('Poptávka tepelného čerpadla')}&body=${body}`;
+});
+
+/* ====== FAQ ====== */
+const FAQ=[
+ ['Vyplatí se tepelné čerpadlo v roce 2026?','Nejvíc se vyplatí při náhradě elektrických přímotopů, propanu a starých plynových kotlů – návratnost bývá 5 až 10 let. Při náhradě dřeva nebo uhlí je úspora menší, ale získáte pohodlí a čistý provoz. Kalkulačka výše to spočítá pro váš dům.'],
+ ['Jaký výkon tepelného čerpadla potřebuji?','Výkon se řídí tepelnou ztrátou domu při nejnižší venkovní teplotě v místě (−12 až −19 °C). Zateplený dům 140 m² mívá ztrátu 5 až 7 kW, nezateplený 10 až 14 kW. Předimenzované čerpadlo často cykluje a ztrácí účinnost.'],
+ ['Jaké jsou dotace na tepelné čerpadlo v roce 2026?','Program Nová zelená úsporám v roce 2026 nabízí většině domácností bezúročný úvěr (u rodinného domu až 350 000 Kč na vzduch–voda a 400 000 Kč na země–voda). Přímou dotaci kolem 150 000 Kč dostanou zranitelné domácnosti v programu NZÚ Light. Podmínky se mění, ověřte je na novazelenausporam.cz.'],
+ ['Vzduch–voda, nebo země–voda?','Vzduch–voda je levnější a rychle se instaluje, hodí se do většiny domů. Země–voda (vrty) je dražší, ale má vyšší a stabilnější účinnost i v mrazech a vydrží déle. Rozdíl ve srovnání vidíte v grafu na 20 let.'],
+ ['Funguje tepelné čerpadlo se starými radiátory?','Ano, ale s nižší účinností, protože radiátory potřebují vyšší teplotu vody. Pomůže větší nebo nízkoteplotní radiátor v nejchladnějších místnostech a zateplení. V kalkulačce přepněte otopnou soustavu a uvidíte rozdíl.'],
+ ['Kolik stojí provoz tepelného čerpadla?','Za vytápění a teplou vodu zaplatíte zhruba třetinu až čtvrtinu spotřebovaného tepla v elektřině. Se sazbou D56d nebo D57d je to u zatepleného rodinného domu obvykle 15 000 až 30 000 Kč ročně.'],
+ ['Co je SCOP?','Sezónní topný faktor – kolik kWh tepla čerpadlo vyrobí z 1 kWh elektřiny za celou topnou sezónu. Kalkulačka počítá s reálnými hodnotami 2,9 až 5,0 podle typu čerpadla a teploty otopné vody.']];
+$('faqList').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:FAQ.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});document.head.append(ld);
+
+/* ====== START ====== */
+fillForm();update();renderPlans();
+(async()=>{const k=store.get('tc.lic','');if(k){LIC=await verify(k);setBadge();renderPro();renderPlans()}})();
+if(/zaplaceno/.test(location.hash)){dialog('<h3>Děkujeme za platbu!</h3><p>Licenční klíč vám pošleme e-mailem obvykle do několika hodin. Pak ho vložte přes „Mám licenční klíč“.</p><p><button class="btn" type="button" data-close>Rozumím</button></p>')}
+}
+</script>
+</body>
+</html>
