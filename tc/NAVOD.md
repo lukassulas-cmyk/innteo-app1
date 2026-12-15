@@ -41,13 +41,19 @@ Orientačně: 1 500 návštěv měsíčně → ~2 % poptávek = 30 poptávek →
 4. Odkazy vložte do `tc/index.html` → `CONFIG.payLinks` (`home`, `firmM`, `firmY`).
 5. Stripe vám pošle e-mail o platbě → vydáte klíč postupem výše.
 
-## Poptávky přímo do schránky (doporučeno)
+## Poptávky chodí na e-mail – jednorázová aktivace
 
-Bez nastavení se poptávka odešle přes e-mailového klienta zákazníka (část lidí to nedokončí).
-Lepší: založte zdarma formulář na formspree.io, jeho adresu (`https://formspree.io/f/…`) vložte do `CONFIG.leadEndpoint`.
-Poptávky pak chodí rovnou na e-mail i s celým výpočtem.
+Poptávky z formuláře odesílá služba FormSubmit přímo na **info@innteo.cz** (i s celým výpočtem).
+**Po první poptávce přijde na info@innteo.cz e-mail „Action Required: Activate FormSubmit“ – klikněte na Activate.**
+Teprve pak chodí poptávky automaticky. Doporučuji si hned poslat zkušební poptávku sami.
+Kdyby služba nefungovala, formulář zákazníkovi nabídne odeslání přes jeho e-mail, žádná poptávka se neztratí.
 
 ## Jak dostat lidi na web
+
+- **Google Search Console** (zdarma, 10 minut): search.google.com/search-console → přidat web
+  `https://lukassulas-cmyk.github.io/innteo-app1/tc/` → ověřit → odeslat sitemapu `tc/sitemap.xml`.
+  Google pak stránku rychleji najde a uvidíte, na co ji lidé hledají.
+- **Sdílení:** tlačítko „Sdílet výsledek odkazem“ vytvoří odkaz s výpočtem; ve Facebooku a WhatsAppu se zobrazí náhledový obrázek.
 
 - **Google (SEO):** stránka cílí na „kalkulačka tepelného čerpadla“, „vyplatí se tepelné čerpadlo“, „návratnost tepelného čerpadla“,
   „dotace tepelné čerpadlo 2026“. Pomůže vlastní doména (např. `kalkulackatc.cz`) a odkazy z webu innteo.cz.
