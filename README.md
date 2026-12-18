@@ -15,7 +15,13 @@ Jedna aplikace, více podob:
 
 Funguje **offline** – po prvním načtení se vše uloží v zařízení.
 
-## Co aplikace umí (v4.0)
+## Co aplikace umí (v4.2)
+
+- **🌐 Jazyky** (nové v 4.2): čeština, angličtina, němčina, polština. Výběr v hlavičce, jinak podle jazyka telefonu (slovenština → čeština). Překlady jsou v `www/i18n.js` (klíč = český text). Nový český text v aplikaci = doplnit překlad do `i18n.js`, jinak se zobrazí česky. Překládá se i exportovaný protokol pro zákazníka. Dlouhé referenční bloky CODESYS/MaR zůstávají česky.
+- Texty obchodů pro EN/DE/PL: `store/app-store-listing-intl.md`.
+
+- **🌍 Pravidla trhu** (nové v 4.1): CZ, DE, SK, PL, UK, USA, Indie – kalkulačka povinností (interval kontroly těsnosti, LDS, záznamy) a přehled předpisů se zdroji. Data jsou v `www/index.html` → `MARKETS` / `EU_LEAK`, ověřeno k 18. 12. 2026 – při změně zákona upravit tam a změnit `RULES_VERIFIED`.
+- **Nový vzhled podle innteo.net**: barvy (#E4161C / #4A90D9 / #070a12), písma Inter + Space Grotesk (v `www/fonts`, fungují offline), originální logo INNTEO (www/icons/logo-word.png + točící se logo-fan.png, upravené pro tmavé pozadí), animace. Ikony a úvodní obrazovka z originálního větráku.
 
 - Servisní protokol s **automatickým ukládáním rozpracovaného formuláře** a **archivem protokolů**
 - Export protokolu (HTML → tisk / PDF), v Android aplikaci přes systémové *Sdílet* (e-mail, WhatsApp, Disk…)

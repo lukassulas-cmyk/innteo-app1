@@ -9,16 +9,20 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0A0E17">
+<meta name="theme-color" content="#070a12">
 <title>INNTEO Sulas – HVAC/MaR Field Tool</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-display:swap;font-weight:300 700;src:url(fonts/space-grotesk-latin-ext-wght-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-display:swap;font-weight:300 700;src:url(fonts/space-grotesk-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0A0E17;--card:#111827;--accent:#F59E0B;--accentDk:#D97706;--green:#10B981;--red:#EF4444;--blue:#3B82F6;--purple:#8B5CF6;--text:#F3F4F6;--dim:#9CA3AF;--muted:#6B7280;--border:#1F2937;--inp:#0D1117}
-body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;-webkit-tap-highlight-color:transparent}
+:root{--bg:#070a12;--bg2:#0b101b;--card:#0f1523;--accent:#E4161C;--accent2:#F23A40;--accentDk:#B4366A;--cold:#4A90D9;--navy:#1D5A95;--mix:#B4366A;--green:#10B981;--red:#EF4444;--blue:#4A90D9;--purple:#8B5CF6;--text:#eef2f7;--dim:#9aa6b8;--muted:#667085;--border:#1c2435;--inp:#0a0f19;--grad:linear-gradient(90deg,#F23A40 0%,#B4366A 48%,#4A90D9 100%);--radius:18px;--fh:'Space Grotesk','Inter',system-ui,sans-serif}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;min-height:100vh;-webkit-tap-highlight-color:transparent}
 .app{max-width:880px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(90px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--card);border:1px solid var(--accent);color:var(--text);padding:10px 16px;border-radius:8px;font-size:12px;z-index:100;box-shadow:0 6px 24px rgba(0,0,0,.5);max-width:92vw}
 .header{display:flex;align-items:center;gap:10px;padding:6px 0 14px}
@@ -28,7 +32,7 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
 .tabs{display:flex;gap:3px;overflow-x:auto;padding-bottom:10px;border-bottom:1px solid var(--border);scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{padding:7px 11px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--dim);font-size:11px;font-weight:500;cursor:pointer;white-space:nowrap;font-family:'Courier New',monospace;transition:all .15s}
-.tab.active{border:2px solid var(--accent);background:rgba(245,158,11,.12);color:var(--accent);font-weight:700}
+.tab.active{border:2px solid var(--accent);background:rgba(228,22,28,.12);color:var(--accent);font-weight:700}
 .content{margin-top:16px}
 h2.sec{color:var(--accent);font-size:18px;margin-bottom:14px;font-weight:800}
 .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:14px}
@@ -44,7 +48,7 @@ select.inp{cursor:pointer}
 .btn-primary{background:var(--accent);color:#000}
 .btn-sm{padding:6px 12px;font-size:12px}
 .btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--border)}
-.btn-ghost.active{border:2px solid var(--accent);background:rgba(245,158,11,.12);color:var(--accent)}
+.btn-ghost.active{border:2px solid var(--accent);background:rgba(228,22,28,.12);color:var(--accent)}
 .btn-danger{background:var(--red);color:#000}
 .result-box{padding:12px;border-radius:7px;text-align:center;margin-top:8px}
 .result-val{font-size:26px;font-weight:800;font-family:monospace}
@@ -60,32 +64,79 @@ select.inp{cursor:pointer}
 .progress-bar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:8px}
 .progress-fill{height:100%;border-radius:3px;transition:width .3s}
 .accordion{background:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:6px;overflow:hidden}
-.accordion.open{background:rgba(245,158,11,.06);border-color:rgba(245,158,11,.25)}
+.accordion.open{background:rgba(228,22,28,.06);border-color:rgba(228,22,28,.25)}
 .acc-head{padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .acc-head span{color:var(--text);font-weight:700;font-size:13px}
 .acc-toggle{color:var(--accent);transition:transform .2s}
 .accordion.open .acc-toggle{transform:rotate(45deg)}
 .acc-body{padding:0 14px 12px;font-family:monospace;font-size:11px;line-height:1.8;color:var(--dim);white-space:pre-wrap}
 .code-block{background:var(--inp);border:1px solid var(--border);border-radius:6px;padding:12px;font-family:'Courier New',monospace;font-size:11px;line-height:1.7;color:#E5E7EB;overflow-x:auto;white-space:pre;margin:8px 0}
-.code-kw{color:#F59E0B}
+.code-kw{color:#E4161C}
 .code-cm{color:#6B7280;font-style:italic}
 .code-str{color:#10B981}
 .code-type{color:#3B82F6}
 table.data-table{width:100%;border-collapse:collapse;font-size:11px}
-table.data-table th{padding:8px 10px;text-align:left;color:var(--accent);font-weight:700;border-bottom:2px solid var(--border);background:rgba(245,158,11,.08)}
+table.data-table th{padding:8px 10px;text-align:left;color:var(--accent);font-weight:700;border-bottom:2px solid var(--border);background:rgba(228,22,28,.08)}
 table.data-table td{padding:6px 10px;border-bottom:1px solid var(--border)}
 .sig-canvas{background:var(--inp);border:1px solid var(--border);border-radius:7px;touch-action:none;cursor:crosshair;display:block;max-width:100%}
 .diag-option{padding:12px 16px;background:var(--inp);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;text-align:left;cursor:pointer;transition:all .15s;display:block;width:100%;margin-bottom:6px}
-.diag-option:hover{border-color:var(--accent);background:rgba(245,158,11,.06)}
+.diag-option:hover{border-color:var(--accent);background:rgba(228,22,28,.06)}
 .info-tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;margin-right:4px}
 @media(max-width:600px){.grid2,.grid3{grid-template-columns:1fr}}
 /* iOS: písmo < 16px v polích způsobí přiblížení stránky při klepnutí */
 @media(pointer:coarse){input.inp,select.inp,textarea.inp{font-size:16px}}
 html{-webkit-text-size-adjust:100%}
+/* ══ INNTEO brand v4.1 – sladěno s innteo.net ══ */
+body{background:radial-gradient(900px 500px at 110% -10%,rgba(74,144,217,.10),transparent 60%),radial-gradient(800px 500px at -20% 0%,rgba(228,22,28,.10),transparent 60%),var(--bg);background-attachment:fixed}
+h2.sec,.card-title,.logo-text{font-family:var(--fh)}
+.header{position:sticky;top:0;z-index:20;margin:0 -14px;padding:calc(8px + env(safe-area-inset-top)) 14px 12px;background:rgba(7,10,18,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.app{padding-top:0}
+.brand-logo{display:flex;align-items:center;gap:3px;height:26px}.brand-wordimg{height:22px;width:auto;display:block}.brand-fan{width:28px;height:28px;flex:none;animation:fanspin 6s linear infinite;filter:drop-shadow(0 3px 10px rgba(74,144,217,.35))}
+.header:active .brand-fan{animation-duration:1.1s}
+.brand-word{font-family:var(--fh);font-weight:700;font-size:21px;letter-spacing:.06em;line-height:1}
+.brand-word b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-sub{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:9.5px;letter-spacing:.18em}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(228,22,28,.6);animation:pulse 2s infinite}
+.hdr-lang{appearance:none;-webkit-appearance:none;text-align:center}.header>div:nth-child(2){flex:1;min-width:0}.logo-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hdr-flag{white-space:nowrap;flex:none;margin-left:auto;padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:12px;font-weight:600;cursor:pointer}
+.tabs{margin-top:12px;gap:6px;border-bottom:none;padding-bottom:4px}
+.tab{font-family:inherit;border-radius:999px;padding:8px 13px;font-size:12px;font-weight:600;background:rgba(15,21,35,.7)}
+.tab.active{border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;color:#fff;box-shadow:0 6px 22px rgba(228,22,28,.22)}
+h2.sec{font-size:22px;font-weight:700;letter-spacing:-.01em;color:var(--text)}
+h2.sec::after{content:"";display:block;width:54px;height:3px;border-radius:3px;background:var(--grad);margin-top:8px}
+.card{border-radius:var(--radius);border:1px solid var(--border);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{border-color:rgba(228,22,28,.35);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.btn{font-family:inherit;border-radius:999px;font-weight:600;transition:transform .15s ease,box-shadow .2s ease,background .2s ease}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 30px rgba(228,22,28,.3)}
+.btn-primary:hover{background:var(--accent2);box-shadow:0 10px 40px rgba(228,22,28,.45)}
+.btn-danger{color:#fff}
+input.inp,select.inp,textarea.inp{border-radius:12px;transition:border-color .2s,box-shadow .2s}
+input.inp:focus,select.inp:focus,textarea.inp:focus{border-color:var(--cold);box-shadow:0 0 0 3px rgba(74,144,217,.18)}
+.content>*{animation:fadeUp .45s cubic-bezier(.2,.7,.2,1) both}
+.content>*:nth-child(2){animation-delay:.04s}.content>*:nth-child(3){animation-delay:.08s}.content>*:nth-child(4){animation-delay:.12s}.content>*:nth-child(5){animation-delay:.16s}.content>*:nth-child(n+6){animation-delay:.2s}
+.toast{border-radius:999px;border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;animation:fadeUp .3s both}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes fanspin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Pravidla trhů */
+.mk-grid{display:flex;gap:8px;overflow-x:auto;margin:0 -14px 14px;padding:4px 14px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}.mk-grid::-webkit-scrollbar{display:none}.mk{flex:0 0 148px;scroll-snap-align:start}
+.mk{padding:12px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;text-align:left;font-family:inherit;transition:all .2s}
+.mk .f{font-size:22px}.mk .n{font-weight:700;font-size:13px;margin-top:4px}.mk .s{font-size:10.5px;color:var(--dim);margin-top:2px}
+.mk.active{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;box-shadow:0 8px 26px rgba(228,22,28,.2)}
+.rule{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12.5px;line-height:1.55}
+.rule:last-child{border-bottom:none}.rule .k{min-width:118px;color:var(--dim);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.verdict{padding:16px;border-radius:16px;margin-top:10px;background:linear-gradient(135deg,rgba(228,22,28,.14),rgba(29,90,149,.18));border:1px solid rgba(74,144,217,.3)}
+.verdict .big{font-family:var(--fh);font-size:24px;font-weight:700}
+.src a{color:var(--cold);word-break:break-word}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.05em}
+@media(max-width:600px){.rule{flex-direction:column;gap:2px}}
 </style>
 </head>
 <body>
 <div class="app" id="app"></div>
+<script src="i18n.js"></script>
 
 <script>
 // ════════════════════════════════════════════════════════════
@@ -93,8 +144,8 @@ html{-webkit-text-size-adjust:100%}
 // PWA (web) + Android aplikace (Capacitor) – viz README.md
 // ════════════════════════════════════════════════════════════
 
-const APP_VERSION="4.0.0";
-const TABS=["protocol","checklist","errors","diag","calc","pt","fgas","clients","mar","codesys","cheat","ref","data"];
+const APP_VERSION="4.2.1";
+const TABS=["rules","protocol","checklist","errors","diag","calc","pt","fgas","clients","mar","codesys","cheat","ref","data"];
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const IS_NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const PLATFORM=IS_NATIVE?window.Capacitor.getPlatform():"web";
@@ -104,7 +155,7 @@ function load(key,def){try{const v=localStorage.getItem(key);return v?JSON.parse
 function store(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){toast("⚠️ Nelze uložit data: "+e.message)}}
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 function today(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().split("T")[0]}
-function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),3200)}
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=typeof T==="function"?T(msg):msg;document.body.append(t);setTimeout(()=>t.remove(),3200)}
 
 // Uložení souboru: v Android aplikaci přes systémové sdílení, na webu stažením
 async function saveFile(name,content,mime){
@@ -129,6 +180,45 @@ async function saveFile(name,content,mime){
   return true;
 }
 function safeName(s){return String(s||"INNTEO").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]+/g,"_")}
+
+
+// ── JAZYKY (i18n) ──────────────────────────────────────────
+const LANGS={cs:"🇨🇿 Čeština",en:"🇬🇧 English",de:"🇩🇪 Deutsch",pl:"🇵🇱 Polski"};
+let LANG=(()=>{const s=load("innteo_lang",null);if(LANGS[s])return s;const n=(navigator.language||"cs").slice(0,2).toLowerCase();return LANGS[n]?n:(n==="sk"?"cs":"en")})();
+function L3(en,de,pl){return {en,de,pl}[LANG]}
+const PATS=[
+ [/^(R\S+) – Saturační tlak \(bar gauge\)$/,m=>m[1]+L3(" – Saturation pressure (bar gauge)"," – Sättigungsdruck (bar Überdruck)"," – Ciśnienie nasycenia (bar nadciśn.)")],
+ [/^⚡ Co musím u tohohle zařízení\? (\S+)$/,m=>L3("⚡ What does this unit require? ","⚡ Was gilt für diese Anlage? ","⚡ Czego wymaga to urządzenie? ")+m[1]],
+ [/^(\S+) (.+) – co platí$/,m=>m[1]+" "+T(m[2])+L3(" – what applies"," – was gilt"," – co obowiązuje")],
+ [/^🗂️ Archiv protokolů \((\d+)\)$/,m=>L3("🗂️ Report archive (","🗂️ Protokollarchiv (","🗂️ Archiwum protokołów (")+m[1]+")"],
+ [/^Chlazení · Topení · Klima · v(.+)$/,m=>L3("Cooling · Heating · Climate · v","Kälte · Heizung · Klima · v","Chłodzenie · Ogrzewanie · Klima · v")+m[1]],
+ [/^✓ (.+)$/,m=>"✓ "+T(m[1])],
+ [/^Kontrola těsnosti každých (\d+) měsíců$/,m=>L3("Leak check every "+m[1]+" months","Dichtheitsprüfung alle "+m[1]+" Monate","Kontrola szczelności co "+m[1]+" mies.")],
+ [/^Limit úniku (\d+) % ročně$/,m=>L3("Leak-rate limit "+m[1]+" % per year","Leckraten-Grenzwert "+m[1]+" % pro Jahr","Limit wycieku "+m[1]+" % rocznie")],
+ [/^Datum: (.*)$/,m=>L3("Date: ","Datum: ","Data: ")+m[1]],
+ [/^Technik: (.*)$/,m=>L3("Technician: ","Techniker: ","Technik: ")+m[1]],
+ [/^Protokol – (.*)$/,m=>L3("Report – ","Protokoll – ","Protokół – ")+m[1]],
+];
+function T(s){
+  if(LANG==="cs"||s==null)return s;
+  const m=window.I18N&&I18N[LANG];
+  if(m&&Object.prototype.hasOwnProperty.call(m,s))return m[s];
+  for(const[re,f]of PATS){const x=s.match(re);if(x)return f(x)}
+  return s;
+}
+function translateTree(root){
+  if(LANG==="cs"||!root)return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){const raw=n.nodeValue,t=raw.trim();if(!t||t.length>400)continue;const r=T(t);if(r!==t)n.nodeValue=raw.replace(t,r)}
+  root.querySelectorAll&&root.querySelectorAll("[placeholder],[title]").forEach(e=>{if(e.placeholder){const r=T(e.placeholder.trim());if(r)e.placeholder=r}if(e.title)e.title=T(e.title)});
+}
+function translateHtml(html){
+  if(LANG==="cs")return html;
+  try{const doc=new DOMParser().parseFromString(html,"text/html");doc.documentElement.lang=LANG;doc.title=T(doc.title);translateTree(doc.body);return "<!DOCTYPE html>"+doc.documentElement.outerHTML}catch(e){return html}
+}
+function setLang(l){LANG=LANGS[l]?l:"cs";store("innteo_lang",LANG);document.documentElement.lang=LANG;render()}
+document.documentElement.lang=LANG;
+(()=>{const c=window.confirm.bind(window),a=window.alert.bind(window);window.confirm=m=>c(T(m));window.alert=m=>a(T(m))})();
 
 // ── DATA ───────────────────────────────────────────────────
 
@@ -811,6 +901,9 @@ let state={
   cdSec:null,
   // Cheatsheet
   csExp:null,
+  // Pravidla trhů
+  market:load("innteo_market","CZ"),
+  lc:{ref:"R32",kg:"",type:"ac",herm:false,lds:false,resid:false},
 };
 
 // Rozpracovaný protokol přežije zavření aplikace
@@ -844,13 +937,14 @@ function render(){
   
   // Header
   app.append(h("div",{className:"header"},
-    h("div",{className:"logo-box"},"IS"),
-    h("div",null,h("div",{className:"logo-text"},"INNTEO Sulas"),h("div",{className:"logo-sub"},"HVAC • MaR Field Tool v"+APP_VERSION))
+    h("div",null,h("div",{className:"brand-logo"},h("img",{src:"icons/logo-word.png",alt:"INNTEO",className:"brand-wordimg"}),h("img",{src:"icons/logo-fan.png",alt:"",className:"brand-fan"})),h("div",{className:"logo-sub"},h("span",{className:"live-dot"}),"Chlazení · Topení · Klima · v"+APP_VERSION)),
+    (()=>{const sel=h("select",{className:"hdr-flag hdr-lang","aria-label":"Language",onChange:e=>setLang(e.target.value)});Object.entries(LANGS).forEach(([k,v])=>{const o=h("option",{value:k},v.split(" ")[0]+" "+k.toUpperCase());if(k===LANG)o.selected=true;sel.append(o)});return sel})(),
+    h("button",{className:"hdr-flag",style:{marginLeft:"6px"},onClick:()=>{state.tab="rules";store("innteo_tab","rules");render();window.scrollTo(0,0)}},(MARKETS[state.market]||MARKETS.CZ).flag+" "+state.market)
   ));
   
   // Tabs
   const tabs=[
-    {id:"protocol",l:"📋 Protokol"},{id:"checklist",l:"✅ Check"},{id:"errors",l:"⚠️ Error"},
+    {id:"rules",l:"🌍 Pravidla"},{id:"protocol",l:"📋 Protokol"},{id:"checklist",l:"✅ Check"},{id:"errors",l:"⚠️ Error"},
     {id:"diag",l:"🔍 Diagn."},{id:"calc",l:"🔢 Kalkulačky"},{id:"pt",l:"🌡️ P-T"},
     {id:"fgas",l:"📗 F-Gas"},{id:"clients",l:"👥 Klienti"},{id:"mar",l:"📐 Veličiny"},
     {id:"codesys",l:"💻 CODESYS"},{id:"cheat",l:"📖 MaR Cheat"},{id:"ref",l:"🧊 Chladiva"},
@@ -868,6 +962,7 @@ function render(){
   
   const content=h("div",{className:"content"});
   switch(state.tab){
+    case"rules":renderRules(content);break;
     case"protocol":renderProtocol(content);break;
     case"checklist":renderChecklist(content);break;
     case"errors":renderErrors(content);break;
@@ -883,6 +978,7 @@ function render(){
     case"data":renderData(content);break;
   }
   app.append(content);
+  translateTree(app);
 }
 
 // Helper to create field
@@ -909,6 +1005,150 @@ function selectField(label,key,obj,options,onChange){
   });
   d.append(sel);
   return d;
+}
+
+
+// ── PRAVIDLA TRHŮ (legislativa F-plynů / chladiv) ─────────────
+// Ověřeno k 18. 12. 2026. Shrnutí pro technika, ne právní rada – vždy ověřte u zdroje.
+const RULES_VERIFIED="18. 12. 2026";
+const EU_LEAK={law:"Nařízení (EU) 2024/573 o F-plynech (platí od 11. 3. 2024)",
+  leak:"Kontroly těsnosti od 5 t CO₂e: ≥5 t → 12 měs. · ≥50 t → 6 měs. · ≥500 t → 3 měs. S detekcí úniků (LDS) se intervaly zdvojnásobí. Hermeticky uzavřené: povinnost od 10 t CO₂e. Po opravě úniku ověřit těsnost do 1 měsíce.",
+  lds:"Systém detekce úniků povinný od 500 t CO₂e, kontrola LDS 1×/12 měs.",
+  records:"Záznamy o zařízení (náplň, doplnění, odsátí, kontroly, kdo je provedl) min. 5 let.",
+  bans:"Servis chladivy s GWP ≥ 2500: chlazení zakázáno od 2025, klimatizace a TČ od 2026 (výjimka: recyklované/regenerované). Od 2032 GWP ≥ 750 pro stacionární chlazení (mimo chillery). Zákazy uvádění split klimatizací a TČ s vyšším GWP postupně 2027–2035.",
+  cert:"Certifikace osob i firem. Nově povinné opakovací školení min. 1×/7 let (od 12. 3. 2027) a rozšíření na přírodní chladiva (R290, R744, R717) a HFO. Stávající certifikáty platí, přechod do 12. 3. 2029."};
+const MARKETS={
+ CZ:{flag:"🇨🇿",name:"Česko",unit:"kg",region:"EU",sub:"EU 2024/573 + zákon 73/2012 Sb.",
+   national:"Zákon č. 73/2012 Sb. (o látkách poškozujících ozonovou vrstvu a F-plynech) + vyhláška 257/2012 Sb. Certifikáty vydává Sdružení pro certifikaci osob (SCHKT)/MŽP pověřené subjekty.",
+   report:"Certifikované osoby hlásí množství F-plynů použitých při instalaci a servisu a odsátá chladiva. Novela zákona 73/2012 (sněmovní tisk 14, adaptace na 2024/573) je ve Sněmovně – 1. čtení 1. 7. 2026, nyní ve výboru pro ŽP. Počítejte s rozšířením IS certifikovaných osob a opakovacím školením do 12. 3. 2029.",
+   lang:"čeština",
+   src:[["Nařízení (EU) 2024/573","https://eur-lex.europa.eu/eli/reg/2024/573"],["Novela 73/2012 – sněmovní tisk 14","https://psp.cz/eknih/2025ps/stenprot/024schuz/bqbs/b28502001.htm"]]},
+ DE:{flag:"🇩🇪",name:"Německo",unit:"kg",region:"EU",sub:"EU 2024/573 + ChemKlimaschutzV 2026",
+   national:"Nová Chemikalien-Klimaschutzverordnung (ChemKlimaschutzV, BGBl. 16. 4. 2026, účinná od 17. 4. 2026). Sachkunde nově i pro propan, CO₂, amoniak a HFO. Nové kategorie A1–D místo I–IV (převodník v UBA FAQ).",
+   report:"Stávající Sachkundebescheinigungen platí do 12. 3. 2029 – pak jen po Auffrischungskurs (§ 8 odst. 1). Firemní certifikace (Zertifizierung) zůstává. Kurz si ověřte v seznamu uznaných kurzů Bund-Länder-AG.",
+   lang:"němčina",
+   src:[["IHK – nová ChemKlimaschutzV","https://www.ihk.de/karlsruhe/fachthemen/umwelt/chemikalien/chemikalien-klimaschutzverordnung/chemklimaschutzv-neue-chemikalien-7039104"],["ChemKlimaschutzV 2026 (gesetze-im-internet)","https://www.gesetze-im-internet.de/chemklimaschutzv_2026/BJNR0640B0026.html"]]},
+ SK:{flag:"🇸🇰",name:"Slovensko",unit:"kg",region:"EU",sub:"EU 2024/573 + zákon 286/2009 Z. z.",
+   national:"Zákon č. 286/2009 Z. z. o fluórovaných skleníkových plynoch (v znení zákona 210/2019 Z. z.). Certifikácia osôb a firiem cez poverené certifikačné orgány MŽP SR.",
+   report:"Národní adaptace na 2024/573 – stav k 12/2026 ověřte na slov-lex.sk. Přímo platí unijní pravidla (intervaly, záznamy 5 let, zákazy servisu).",
+   lang:"slovenština",
+   src:[["Zákon 286/2009 Z. z. (slov-lex)","https://static.slov-lex.sk/pdf/SK/ZZ/2009/286/ZZ_2009_286_20200101.pdf"]]},
+ PL:{flag:"🇵🇱",name:"Polsko",unit:"kg",region:"EU",sub:"EU 2024/573 + ustawa 2015 + CRO",
+   national:"Ustawa z 15. 5. 2015 o substancjach zubożających warstwę ozonową oraz o niektórych fluorowanych gazach cieplarnianych. Certyfikaty: UDT (osoby i firmy).",
+   report:"Povinná elektronická Karta urządzenia v Centralnym Rejestrze Operatorów (CRO, cro.ichp.pl) pro zařízení od 5 t CO₂e – zápisy dělá certifikovaný technik. Papírová evidence nestačí.",
+   lang:"polština",
+   src:[["CRO – gov.pl","https://www.gov.pl/web/klimat/centralny-rejestr-operatorow-cro"]]},
+ UK:{flag:"🇬🇧",name:"Velká Británie",unit:"kg",region:"GB",sub:"GB F-gas Regulation (retained 517/2014)",
+   leak:"Od 5 t CO₂e: ≥5 t → 12 měs. (24 s LDS) · ≥50 t → 6 měs. (12) · ≥500 t → 3 měs. (6). Hermeticky uzavřené pod 10 t CO₂e bez povinnosti. Po opravě kontrola do 1 měsíce.",
+   lds:"LDS povinný nad 500 t CO₂e, kontrola LDS 1×/6 měs.",
+   records:"Záznamy min. 5 let (typ a množství plynu, t CO₂e, doplnění/odsátí, technik a jeho certifikát, data a výsledky kontrol).",
+   bans:"Zákaz nových single split klimatizací s GWP > 750 (pod 3 kg) od 2025. DEFRA reformuje HFC phase-down (konzultace 11/2025) – sledujte gov.uk.",
+   cert:"Technik i firma musí mít certifikát od orgánu schváleného ve UK (např. REFCOM, Quidos). Severní Irsko se řídí pravidly EU.",
+   national:"Velká Británie má vlastní verzi F-gas nařízení po brexitu (SI 2015/310 + retained Reg. 517/2014). Štítek na zařízení: plyn, kg, CO₂e, GWP.",
+   report:"Hlášení výrobců/dovozců na Environment Agency. Servisní firma vede logbook zařízení.",
+   lang:"angličtina",
+   src:[["NetRegs – F-gas controls","https://www.netregs.org.uk/environmental-topics/air-pollution/fluorinated-gases-f-gases/stationary-refrigeration-air-conditioning-and-heat-pumps-f-gas-controls/"],["GOV.UK – HFC phasedown","https://www.gov.uk/government/consultations/amending-the-hydrofluorocarbon-phasedown-schedule/outcome/summary-of-responses-and-government-response"]]},
+ US:{flag:"🇺🇸",name:"USA",unit:"lb",region:"US",sub:"EPA §608 + AIM Act (40 CFR 82 a 84)",
+   leak:"Od 1. 1. 2026 (AIM Act, ER&R rule): zařízení s ≥15 lb HFC chladiva s GWP > 53. Limity úniku za rok: komfortní chlazení 10 %, komerční chlazení 20 %, průmyslové chlazení 30 %. Při překročení oprava do 30 dnů od doplnění + ověřovací test (následný do 10 dnů). Bytové a lehké komerční klimatizace/TČ jsou výjimkou.",
+   lds:"Inspekce: komerční/průmysl ≥500 lb čtvrtletně, 15–500 lb ročně, komfortní chlazení ročně – dokud únik neklesne pod limit. ALD lze použít místo inspekcí; u velkých systémů může být povinná.",
+   records:"Záznamy min. 3 roky (doplnění, opravy, testy, technik).",
+   bans:"Technology Transitions: nové bytové klimatizace a TČ od 2025 s GWP < 700 (R454B, R32). Prodej chladiva jen certifikovaným technikům.",
+   cert:"EPA Section 608: Type I (malá zařízení ≤5 lb), Type II (vysokotlaké), Type III (nízkotlaké), Universal. Certifikát nevyprší.",
+   national:"Clean Air Act §608 (40 CFR 82 Subpart F) + AIM Act Emissions Reduction & Reclamation (40 CFR 84). Některé státy (Kalifornie – CARB RMP) mají přísnější pravidla.",
+   report:"Hlášení u zařízení nad limit úniku a u velkých systémů. Kalifornie: registrace a hlášení CARB RMP.",
+   lang:"angličtina · jednotky lb, psi, °F",
+   src:[["EPA ER&R – leak repair fact sheet","https://www.epa.gov/system/files/documents/2026-01/er-r-fact-sheet-leak-repair-2026-01-13_1.pdf"],["EPA Section 608 certification","https://www.epa.gov/section608/types-technician-certification"]]},
+ IN:{flag:"🇮🇳",name:"Indie",unit:"kg",region:"IN",sub:"Kigali + BEE + ODS Rules 2000",
+   leak:"Žádné celostátní povinné intervaly kontrol těsnosti jako v EU. Doporučená dobrá praxe: roční kontrola, vakuování a plnění vážením (vysoké míry doplňování chladiva jsou v Indii známý problém).",
+   lds:"Bez celostátní povinnosti.",
+   records:"Bez celostátní povinnosti pro servis – vedení záznamů je konkurenční výhoda (záruky, korporátní klienti).",
+   bans:"Kigali dodatek: Indie (skupina 2) zmrazí spotřebu HFC v roce 2028, první snížení 2032. Pokojové klimatizace mají výchozí nastavení 24 °C (od 1. 1. 2020) a energetické štítky BEE (ISEER).",
+   cert:"Povinná státní licence technika neexistuje; školení a certifikace přes Skill India / ESSCI a program HPMP (MoEFCC). R22 se postupně vyřazuje (ODS Rules 2000).",
+   national:"Ozone Depleting Substances (Regulation and Control) Rules 2000, India Cooling Action Plan (ICAP 2019), BEE Standards & Labelling.",
+   report:"Hlášení se týká výrobců a dovozců (MoEFCC), ne servisních techniků.",
+   lang:"angličtina (hindština výhoda)",
+   src:[["Cooling Post – 24 °C default","https://www.coolingpost.com/world-news/india-sets-24oc-as-air-conditioning-default/"],["CEEW – India HFC phasedown","https://www.ceew.in/sites/default/files/ceew-india-hfc-phasedown-pfas-refrigerants.pdf"]]},
+};
+
+// Výpočet povinnosti pro konkrétní zařízení
+function leakVerdict(m,lc){
+  const r=REFRIGERANTS.find(x=>x.code===lc.ref)||{gwp:0};
+  let kg=parseFloat(String(lc.kg).replace(",","."));
+  if(!(kg>0))return null;
+  if(m.unit==="lb")kg=kg*0.45359237;
+  const t=kg*r.gwp/1000;
+  const out={t,kg,gwp:r.gwp,interval:"",note:"",level:"ok"};
+  if(m.region==="EU"||m.region==="GB"){
+    const lim=(m.region==="EU"&&lc.herm)?10:5;
+    const residHit=false;
+    if(t<lim&&!residHit){out.interval="Bez povinné kontroly těsnosti";out.note=T(lc.herm?"Hermeticky uzavřené zařízení pod 10 t CO₂e.":"Náplň pod 5 t CO₂e.");if(m.region==="EU"&&lc.herm&&kg>2&&r.gwp>0)out.note+=T(" U nefluorovaných HFO z přílohy II platí limity v kg – ověřte v čl. 4 nařízení.");return out}
+    let mo=t>=500?3:t>=50?6:12; if(lc.lds)mo*=2;
+    out.level=t>=500?"hi":t>=50?"mid":"low";
+    out.interval="Kontrola těsnosti každých "+mo+" měsíců";
+    out.note=(t>=500?T("Systém detekce úniků je POVINNÝ. "):"")+T("Záznamy uchovat min. 5 let.");
+    if(r.gwp>=2500)out.note+=T(" Chladivo s GWP ≥ 2500 – servis jen recyklovaným/regenerovaným chladivem.");
+    return out;
+  }
+  if(m.region==="US"){
+    const lb=kg/0.45359237;
+    if(lb<15||r.gwp<=53){out.interval="Mimo leak-repair pravidla AIM Act";out.note=T(lb<15?"Náplň pod 15 lb.":"GWP ≤ 53.");return out}
+    if(lc.type==="ac"&&lc.resid){out.interval="Bytová / lehká komerční klimatizace – výjimka";out.note=T("Platí §608 (recyklace, certifikovaný technik), ne leak-rate limity.");return out}
+    const rate=lc.type==="comref"?20:lc.type==="ipr"?30:10;
+    out.level="mid";out.interval="Limit úniku "+rate+" % ročně";
+    out.note=T("Při překročení oprava do 30 dnů + ověřovací testy. ")+T((lc.type!=="ac"&&lb>=500)?"Inspekce čtvrtletně.":"Inspekce ročně.")+T(" Záznamy 3 roky.");
+    return out;
+  }
+  out.interval="Bez celostátní povinné kontroly";out.note=T("Doporučeno: roční kontrola a záznam do protokolu – argument pro korporátní klienty.");return out;
+}
+
+function brandFan(size){
+  return `<svg class="brand-fan" viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F23A40"/><stop offset=".5" stop-color="#B4366A"/><stop offset="1" stop-color="#4A90D9"/></linearGradient></defs><g fill="url(#fg)">${[0,90,180,270].map(a=>`<path transform="rotate(${a} 32 32)" d="M32 28c-2-9 1-19 10-23 6-2 10 3 8 8-2 6-9 10-18 15z"/>`).join("")}</g><circle cx="32" cy="32" r="6.5" fill="#070a12" stroke="url(#fg)" stroke-width="2.5"/></svg>`;
+}
+
+function renderRules(c){
+  const key=MARKETS[state.market]?state.market:"CZ";const m=MARKETS[key];
+  const R=m.region==="EU"?Object.assign({},EU_LEAK,m):m;
+  c.append(h("h2",{className:"sec"},"🌍 Pravidla trhu"));
+  c.append(h("div",{style:{fontSize:"12px",color:"var(--dim)",marginBottom:"14px"}},"Vyberte zemi – aplikace ukáže, co tam zákon vyžaduje u klimatizací, TČ a chlazení. Ověřeno k "+RULES_VERIFIED+"."));
+  const g=h("div",{className:"mk-grid"});
+  Object.entries(MARKETS).forEach(([k,v])=>g.append(h("button",{className:"mk"+(k===key?" active":""),onClick:()=>{state.market=k;store("innteo_market",k);render()}},h("div",{className:"f"},v.flag),h("div",{className:"n"},v.name),h("div",{className:"s"},v.sub))));
+  c.append(g);
+
+  // Kalkulačka povinností
+  const lc=state.lc;
+  const calc=h("div",{className:"card"});
+  calc.append(h("div",{className:"card-title"},"⚡ Co musím u tohohle zařízení? "+m.flag));
+  const gr=h("div",{className:"grid3"});
+  gr.append(selectField("Chladivo","ref",lc,REFRIGERANTS.map(r=>({value:r.code,label:r.code+" (GWP "+r.gwp+")"}))));
+  const kgF=h("div",{className:"field"},h("label",{className:"lbl"},"Náplň ("+m.unit+")"),h("input",{className:"inp",type:"number",inputmode:"decimal",value:lc.kg,placeholder:m.unit==="lb"?"např. 25":"např. 4.2",onInput:e=>{lc.kg=e.target.value;upd()}}));
+  gr.append(kgF);
+  gr.append(selectField("Typ","type",lc,[{value:"ac",label:"Klimatizace / TČ"},{value:"comref",label:"Komerční chlazení"},{value:"ipr",label:"Průmyslové chlazení"},{value:"chiller",label:"Chiller"}]));
+  calc.append(gr);
+  const opts=h("div",{className:"flex-wrap",style:{marginBottom:"4px"}});
+  [["herm","Hermeticky uzavřené"],["lds","Má detekci úniků (LDS)"]].concat(m.region==="US"?[["resid","Bytová / lehká komerční"]]:[]).forEach(([k,l])=>opts.append(h("button",{className:"btn btn-sm btn-ghost"+(lc[k]?" active":""),onClick:()=>{lc[k]=!lc[k];render()}},(lc[k]?"✓ ":"")+l)));
+  calc.append(opts);
+  const box=h("div");calc.append(box);
+  function upd(){
+    box.innerHTML="";const v=leakVerdict(m,lc);
+    if(!v){box.append(h("div",{style:{fontSize:"12px",color:"var(--muted)"}},"Zadejte náplň – výsledek se spočítá hned."));return}
+    const col=v.level==="hi"?"var(--accent2)":v.level==="mid"?"#F5A524":v.level==="low"?"var(--cold)":"var(--green)";
+    box.append(h("div",{className:"verdict"},
+      h("div",{style:{fontSize:"11px",color:"var(--dim)",letterSpacing:".08em",textTransform:"uppercase"}},v.t.toFixed(2)+" t CO₂e · "+v.kg.toFixed(2)+" kg · GWP "+v.gwp),
+      h("div",{className:"big",style:{color:col,marginTop:"4px"}},v.interval),
+      h("div",{style:{fontSize:"12.5px",marginTop:"6px",lineHeight:"1.5"}},v.note)));
+    translateTree(box);
+  }
+  upd();
+  c.append(calc);
+
+  // Přehled pravidel
+  const card=h("div",{className:"card"});
+  card.append(h("div",{className:"card-title"},m.flag+" "+m.name+" – co platí"));
+  [["Předpis",m.region==="EU"?EU_LEAK.law:m.national],["Kontroly",R.leak],["Detekce úniků",R.lds],["Záznamy",R.records],["Zákazy / GWP",R.bans],["Certifikace",R.cert],[m.region==="EU"?"Národní pravidla":"Další",m.region==="EU"?m.national:null],["Hlášení",m.report],["Jazyk trhu",m.lang]].forEach(([k,v])=>{if(v)card.append(h("div",{className:"rule"},h("div",{className:"k"},k),h("div",null,v)))});
+  c.append(card);
+  const src=h("div",{className:"card src",style:{fontSize:"11.5px"}});
+  src.innerHTML="<div class='card-title'>📎 Zdroje</div>"+m.src.concat(m.region==="EU"?[["Nařízení (EU) 2024/573 – EUR-Lex","https://eur-lex.europa.eu/eli/reg/2024/573"]]:[]).map(([t,u])=>`<div style="margin-bottom:6px">• <a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></div>`).join("")+"<div style='color:var(--muted);margin-top:8px'>Shrnutí pro praxi, ne právní rada. Před auditem vždy ověřte aktuální znění předpisu.</div>";
+  c.append(src);
 }
 
 // ── PROTOCOL ───────────────────────────────────────────────
@@ -953,7 +1193,7 @@ function renderProtocol(c){
   g2.append(field("S/N","sn",f));
   eq.append(g2);
   const ri=REFRIGERANTS.find(r=>r.code===f.refrigerant);
-  if(ri)eq.append(h("div",{style:{marginTop:"6px",padding:"6px 10px",background:"rgba(245,158,11,.1)",borderRadius:"6px",fontSize:"11px",color:"#FCD34D"}},"ℹ️ "+ri.code+": "+ri.type+" | GWP: "+ri.gwp+" | "+ri.safety+" | "+ri.note));
+  if(ri)eq.append(h("div",{style:{marginTop:"6px",padding:"6px 10px",background:"rgba(228,22,28,.1)",borderRadius:"6px",fontSize:"11px",color:"#FCD34D"}},"ℹ️ "+ri.code+": "+ri.type+" | GWP: "+ri.gwp+" | "+ri.safety+" | "+ri.note));
   c.append(eq);
   
   // Measurements
@@ -1009,16 +1249,16 @@ function archiveProtocol(f){
 }
 
 function printProtocol(f,ri){
-  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Protokol – ${esc(state.company.name)}</title>
+  let html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Protokol – ${esc(state.company.name)}</title>
 <style>*{margin:0;box-sizing:border-box}body{font-family:'Segoe UI',Arial;font-size:10pt;padding:25px;max-width:780px;margin:0 auto}
-h1{font-size:16pt;color:#F59E0B;border-bottom:3px solid #F59E0B;padding-bottom:6px}h2{font-size:12pt;margin:14px 0 6px;border-left:4px solid #F59E0B;padding-left:8px}
+h1{font-size:16pt;color:#E4161C;border-bottom:3px solid #E4161C;padding-bottom:6px}h2{font-size:12pt;margin:14px 0 6px;border-left:4px solid #E4161C;padding-left:8px}
 table{width:100%;border-collapse:collapse;margin:6px 0}td{padding:5px 8px;border:1px solid #d1d5db;font-size:9pt}td:first-child{background:#f3f4f6;font-weight:600;width:28%}
 .box{border:1px solid #d1d5db;border-radius:5px;padding:10px;min-height:35px;font-size:9pt;white-space:pre-wrap}
 .footer{margin-top:24px;display:flex;justify-content:space-between;border-top:2px solid #e5e7eb;padding-top:16px}
 .sig{text-align:center;width:45%}.sig-line{border-bottom:1px solid #000;height:50px}
 .sig span{font-size:8pt;color:#6B7280}</style></head><body>
 <div style="display:flex;justify-content:space-between;margin-bottom:16px">
-<div><div style="font-size:20pt;font-weight:900;color:#F59E0B">${esc(state.company.name)}</div><div style="font-size:8pt;color:#6B7280">${esc(state.company.line)}${state.company.contact?"<br>"+esc(state.company.contact):""}</div></div>
+<div><div style="font-size:20pt;font-weight:900;color:#E4161C">${esc(state.company.name)}</div><div style="font-size:8pt;color:#6B7280">${esc(state.company.line)}${state.company.contact?"<br>"+esc(state.company.contact):""}</div></div>
 <div style="text-align:right;font-size:9pt"><strong>SERVISNÍ PROTOKOL</strong><br>Datum: ${esc(f.serviceDate)}<br>Technik: ${esc(f.techName)||"—"}</div></div>
 <h2>Zákazník</h2><table><tr><td>Jméno</td><td colspan="3">${esc(f.clientName)||"—"}</td></tr><tr><td>Adresa</td><td colspan="3">${esc(f.clientAddress)||"—"}</td></tr><tr><td>Tel</td><td>${esc(f.clientPhone)||"—"}</td><td>Email</td><td>${esc(f.clientEmail)||"—"}</td></tr><tr><td>Místo</td><td colspan="3">${esc(f.location)||"—"}</td></tr></table>
 <h2>Zařízení</h2><table><tr><td>Výrobce</td><td>${esc(f.manufacturer)||"—"}</td><td>Model</td><td>${esc(f.model)||"—"}</td></tr><tr><td>S/N</td><td>${esc(f.sn)||"—"}</td><td>Servis</td><td>${esc(f.serviceType)||"—"}</td></tr><tr><td>Chladivo</td><td>${esc(f.refrigerant)||"—"}</td><td colspan="2">${ri?ri.type+" | GWP:"+ri.gwp+" | "+ri.safety:""}</td></tr></table>
@@ -1027,10 +1267,11 @@ table{width:100%;border-collapse:collapse;margin:6px 0}td{padding:5px 8px;border
 <h2>Závady</h2><div class="box">${esc(f.findings)||"—"}</div>
 <h2>Doporučení</h2><div class="box">${esc(f.recs)||"—"}</div>
 ${f.parts?"<h2>Materiál</h2><div class='box'>"+esc(f.parts)+"</div>":""}
-${f.hours?"<div style='background:#FEF3C7;border:1px solid #F59E0B;border-radius:5px;padding:8px;margin:8px 0;font-size:9pt'>Čas: <strong>"+esc(f.hours)+" h</strong></div>":""}
+${f.hours?"<div style='background:#FDECEC;border:1px solid #E4161C;border-radius:5px;padding:8px;margin:8px 0;font-size:9pt'>Čas: <strong>"+esc(f.hours)+" h</strong></div>":""}
 <div class="footer"><div class="sig"><div class="sig-line"></div><span>Technik</span><br><strong>${esc(f.techName)||""}</strong></div><div class="sig"><div class="sig-line"></div><span>Zákazník</span><br><strong>${esc(f.clientName)||""}</strong></div></div>
-<div style="text-align:center;margin-top:20px;font-size:7pt;color:#999">${esc(state.company.name)} • ${new Date().toLocaleString("cs-CZ")}</div></body></html>`;
-  saveFile('servisni-protokol-'+safeName(f.clientName)+'-'+f.serviceDate+'.html',html,'text/html')
+<div style="text-align:center;margin-top:20px;font-size:7pt;color:#999">${esc(state.company.name)} • ${new Date().toLocaleString({cs:"cs-CZ",en:"en-GB",de:"de-DE",pl:"pl-PL"}[LANG]||"cs-CZ")}</div></body></html>`;
+  html=translateHtml(html);
+  saveFile(L3('service-report-','serviceprotokoll-','protokol-serwisowy-')&&LANG!=='cs'?L3('service-report-','serviceprotokoll-','protokol-serwisowy-')+safeName(f.clientName)+'-'+f.serviceDate+'.html':'servisni-protokol-'+safeName(f.clientName)+'-'+f.serviceDate+'.html',html,'text/html')
     .then(ok=>{if(ok&&!IS_NATIVE&&!IS_IOS)toast('📄 Protokol stažen – otevřete ho a vytiskněte / uložte jako PDF (Ctrl+P).');})
     .catch(e=>{
       try{const w=window.open("","_blank");w.document.write(html);w.document.close();setTimeout(()=>w.print(),500);}
@@ -1049,7 +1290,7 @@ function renderChecklist(c){
   if(!state.clSel)return;
   const items=CHECKLISTS[state.clSel];
   const done=state.clChk.filter(Boolean).length,pct=Math.round(done/items.length*100);
-  const prog=h("div",{className:"card",style:{background:"linear-gradient(135deg,#111827,rgba(245,158,11,.04))"}});
+  const prog=h("div",{className:"card",style:{background:"linear-gradient(135deg,#111827,rgba(228,22,28,.04))"}});
   prog.append(h("div",{style:{display:"flex",justifyContent:"space-between"}},h("span",{style:{fontWeight:700}},state.clSel),h("span",{style:{color:pct===100?"var(--green)":"var(--accent)",fontWeight:800,fontSize:"18px"}},pct+"%")));
   const bar=h("div",{className:"progress-bar"});bar.append(h("div",{className:"progress-fill",style:{width:pct+"%",background:pct===100?"var(--green)":"var(--accent)"}}));
   prog.append(bar);prog.append(h("div",{style:{fontSize:"11px",color:"var(--dim)",marginTop:"4px"}},done+"/"+items.length));
@@ -1087,7 +1328,7 @@ function renderErrors(c){
 function renderDiag(c){
   c.append(h("h2",{className:"sec"},"🔍 Diagnostický průvodce"));
   const cur=DIAG_TREE[state.diagPath[state.diagPath.length-1]];
-  const cd=h("div",{className:"card",style:{background:"linear-gradient(135deg,#111827,rgba(245,158,11,.04))"}});
+  const cd=h("div",{className:"card",style:{background:"linear-gradient(135deg,#111827,rgba(228,22,28,.04))"}});
   cd.append(h("div",{style:{fontSize:"11px",color:"var(--dim)",marginBottom:"8px"}},"Krok "+state.diagPath.length));
   cd.append(h("div",{style:{fontSize:"15px",fontWeight:700,marginBottom:"16px"}},cur.q));
   if(cur.r){
@@ -1222,7 +1463,7 @@ function renderFgas(c){
   }
   
   // Info box
-  const info=h("div",{className:"card",style:{marginTop:"16px",background:"rgba(245,158,11,.05)",borderColor:"rgba(245,158,11,.2)"}});
+  const info=h("div",{className:"card",style:{marginTop:"16px",background:"rgba(228,22,28,.05)",borderColor:"rgba(228,22,28,.2)"}});
   info.innerHTML=`<div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px">📌 Intervaly kontrol těsnosti</div><div style="font-size:11px;color:var(--dim);font-family:monospace;line-height:1.8">≥ 5t CO₂e   → 1×/12 měs.
 ≥ 50t CO₂e  → 1×/6 měs.
 ≥ 500t CO₂e → 1×/3 měs.
@@ -1505,7 +1746,7 @@ function showInstallBanner(app) {
   // Only show if not already in standalone mode
   if (IS_NATIVE || window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) return;
   
-  const banner = h("div", {style:{background:"linear-gradient(135deg,rgba(245,158,11,.15),rgba(245,158,11,.05))",border:"1px solid rgba(245,158,11,.3)",borderRadius:"10px",padding:"14px",marginBottom:"14px",fontSize:"12px",color:"var(--text)"}});
+  const banner = h("div", {style:{background:"linear-gradient(135deg,rgba(228,22,28,.15),rgba(228,22,28,.05))",border:"1px solid rgba(228,22,28,.3)",borderRadius:"10px",padding:"14px",marginBottom:"14px",fontSize:"12px",color:"var(--text)"}});
   
   banner.append(h("div",{style:{fontWeight:700,fontSize:"13px",marginBottom:"6px",color:"var(--accent)"}},"📱 Nainstalovat jako aplikaci"));
   

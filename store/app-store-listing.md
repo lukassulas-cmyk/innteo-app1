@@ -1,12 +1,12 @@
 # App Store – texty pro zápis aplikace
 
-Zkopírujte do App Store Connect → aplikace → *App Store* → verze 4.0.0.
+Zkopírujte do App Store Connect → aplikace → *App Store* → verze 4.1.0.
 Limity znaků jsou ověřené.
 
 | Pole | Hodnota |
 |---|---|
 | **Název** (max 30) | `INNTEO Field Tool` |
-| **Podtitul** (max 30) | `HVAC a MaR v kapse technika` |
+| **Podtitul** (max 30) | `F-plyny a protokoly bez stresu` |
 | **Kategorie** | Primární: *Business* · Sekundární: *Utilities* |
 | **Cena** | Zdarma |
 | **Věkové hodnocení** | 4+ (na všechny otázky „Ne") |
@@ -25,13 +25,19 @@ HVAC,MaR,chladivo,F-Gas,servis,protokol,klimatizace,tepelné čerpadlo,P-T,CODES
 ## Propagační text (max 170)
 
 ```
-Servisní protokoly, F-Gas evidence, P-T tabulky, chybové kódy a kalkulačky MaR – vše v jedné aplikaci, i bez signálu na střeše nebo ve strojovně.
+Nově: Pravidla trhu. Zadejte chladivo a náplň – aplikace řekne, jak často musíte kontrolovat těsnost v ČR, DE, SK, PL, UK, USA i Indii.
 ```
 
 ## Popis
 
 ```
 INNTEO Field Tool je pracovní nástroj servisního technika HVAC a MaR. Vše, co na zakázce potřebujete, máte v telefonu – a funguje i bez připojení k internetu.
+
+PRAVIDLA TRHU (NOVĚ)
+• 7 zemí: Česko, Německo, Slovensko, Polsko, Velká Británie, USA, Indie
+• Zadáte chladivo a náplň → interval kontroly těsnosti, povinná detekce úniků, jak dlouho držet záznamy
+• EU 2024/573, německá ChemKlimaschutzV 2026, US EPA §608 + AIM Act, GB F-gas
+• Odkazy na zdrojové předpisy, datum ověření
 
 SERVISNÍ PROTOKOL
 • Zákazník, zařízení, chladivo, měření (HP/LP, přehřátí, podchlazení, teploty)
