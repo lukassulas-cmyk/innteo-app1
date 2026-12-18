@@ -1,13 +1,13 @@
 {
   "name": "innteo-field-tool",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "private": true,
   "description": "INNTEO Sulas – HVAC/MaR Field Tool (PWA + Android)",
   "scripts": {
     "serve": "npx --yes http-server www -p 8080 -c-1",
     "check": "node scripts/check.mjs",
     "android:add": "cap add android",
-    "android:icons": "capacitor-assets generate --android --iconBackgroundColor '#F59E0B' --iconBackgroundColorDark '#F59E0B' --splashBackgroundColor '#0A0E17' --splashBackgroundColorDark '#0A0E17'",
+    "android:icons": "capacitor-assets generate --android --iconBackgroundColor '#E4161C' --iconBackgroundColorDark '#E4161C' --splashBackgroundColor '#070a12' --splashBackgroundColorDark '#070a12'",
     "android:sync": "cap sync android",
     "android:open": "cap open android"
   },

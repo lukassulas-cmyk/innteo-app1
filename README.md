@@ -15,7 +15,10 @@ Jedna aplikace, více podob:
 
 Funguje **offline** – po prvním načtení se vše uloží v zařízení.
 
-## Co aplikace umí (v4.0)
+## Co aplikace umí (v4.1)
+
+- **🌍 Pravidla trhu** (nové v 4.1): CZ, DE, SK, PL, UK, USA, Indie – kalkulačka povinností (interval kontroly těsnosti, LDS, záznamy) a přehled předpisů se zdroji. Data jsou v `www/index.html` → `MARKETS` / `EU_LEAK`, ověřeno k 18. 12. 2026 – při změně zákona upravit tam a změnit `RULES_VERIFIED`.
+- **Nový vzhled podle innteo.net**: barvy (#E4161C / #4A90D9 / #070a12), písma Inter + Space Grotesk (v `www/fonts`, fungují offline), točící se větrák v logu, animace. Nové ikony a úvodní obrazovka.
 
 - Servisní protokol s **automatickým ukládáním rozpracovaného formuláře** a **archivem protokolů**
 - Export protokolu (HTML → tisk / PDF), v Android aplikaci přes systémové *Sdílet* (e-mail, WhatsApp, Disk…)
