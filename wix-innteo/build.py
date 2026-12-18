@@ -53,7 +53,7 @@ def build_index():
     assert 'img/innteo-dark' not in s and 'img/innteo-light' not in s
     s = rep(s, 'href="podminky.html"', 'href="/obchodni-podminky.html"', 2)
     s = rep(s, 'href="soukromi.html"', 'href="/ochrana-osobnich-udaju.html"', 2)
-    s = rep(s, '"provider":{"@type":"Organization","name":"INNTEO Sulas s.r.o.","email":"info@innteo.cz"}', '"provider":{"@type":"Organization","name":"INNTEO Sulas s.r.o.","email":"info@innteo.net","url":"https://www.innteo.net/"}')
+    s = rep(s, '"provider":{"@type":"Organization","name":"INNTEO Sulas s.r.o.","email":"info@innteo.net"}', '"provider":{"@type":"Organization","name":"INNTEO Sulas s.r.o.","email":"info@innteo.net","url":"https://www.innteo.net/"}')
     # --- účet v hlavičce ---
     s = rep(s, '<span id="plan" role="button" tabindex="0">PRO</span>', '<span id="plan" role="button" tabindex="0">PRO</span>\n    <span id="acct" class="acct"></span>')
     s = rep(s, '#burger{display:none;', '.acct{display:flex;align-items:center;gap:6px;font-weight:600;font-size:15px;min-height:40px}.acct a{text-decoration:none;color:var(--muted)}.acct a:hover{color:var(--ink)}.acct .who{max-width:12em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n#burger{display:none;')
@@ -258,10 +258,8 @@ const s0 = getMemberState(); if (!s0.loading && s0.loggedIn) location.replace(ba
 
 def build_config():
     s = open(os.path.join(TC, 'config.js'), encoding='utf-8').read()
-    s = rep(s, "  email: 'info@innteo.cz',", "  email: 'info@innteo.net',")
-    s = rep(s, "  phone: '',          // např. '+420 777 000 000' – zobrazí se u poptávky", "  phone: '+420 602 705 240',")
     s = rep(s, "  site: 'https://lukassulas-cmyk.github.io/innteo-app1/tc/',", "  site: 'https://www.innteo.net/kalkulacka.html',")
-    s = rep(s, "  leadEndpoint: 'https://formsubmit.co/ajax/info@innteo.cz',", "  leadEndpoint: '',")
+    s = rep(s, "  leadEndpoint: 'https://formsubmit.co/ajax/info@innteo.net',", "  leadEndpoint: '',")
     s = s.rstrip().rstrip('};').rstrip().rstrip(',') + ''',
   // Tarify Wix Pricing Plans (www.innteo.net → Správa webu → Cenové plány)
   wixPlans: { home: '%s', firmM: '%s', firmY: '%s' },
