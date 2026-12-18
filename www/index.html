@@ -91,7 +91,7 @@ body{background:radial-gradient(900px 500px at 110% -10%,rgba(74,144,217,.10),tr
 h2.sec,.card-title,.logo-text{font-family:var(--fh)}
 .header{position:sticky;top:0;z-index:20;margin:0 -14px;padding:calc(8px + env(safe-area-inset-top)) 14px 12px;background:rgba(7,10,18,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
 .app{padding-top:0}
-.brand-fan{width:38px;height:38px;flex:none;animation:fanspin 6s linear infinite;filter:drop-shadow(0 4px 14px rgba(228,22,28,.35))}
+.brand-logo{display:flex;align-items:center;gap:3px;height:26px}.brand-wordimg{height:22px;width:auto;display:block}.brand-fan{width:28px;height:28px;flex:none;animation:fanspin 6s linear infinite;filter:drop-shadow(0 3px 10px rgba(74,144,217,.35))}
 .header:active .brand-fan{animation-duration:1.1s}
 .brand-word{font-family:var(--fh);font-weight:700;font-size:21px;letter-spacing:.06em;line-height:1}
 .brand-word b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -144,7 +144,7 @@ input.inp:focus,select.inp:focus,textarea.inp:focus{border-color:var(--cold);box
 // PWA (web) + Android aplikace (Capacitor) – viz README.md
 // ════════════════════════════════════════════════════════════
 
-const APP_VERSION="4.2.0";
+const APP_VERSION="4.2.1";
 const TABS=["rules","protocol","checklist","errors","diag","calc","pt","fgas","clients","mar","codesys","cheat","ref","data"];
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const IS_NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
@@ -937,8 +937,7 @@ function render(){
   
   // Header
   app.append(h("div",{className:"header"},
-    h("div",{innerHTML:brandFan(38),style:{display:"flex"}}),
-    h("div",null,h("div",{className:"brand-word",innerHTML:"INN<b>TEO</b>"}),h("div",{className:"logo-sub"},h("span",{className:"live-dot"}),"Chlazení · Topení · Klima · v"+APP_VERSION)),
+    h("div",null,h("div",{className:"brand-logo"},h("img",{src:"icons/logo-word.png",alt:"INNTEO",className:"brand-wordimg"}),h("img",{src:"icons/logo-fan.png",alt:"",className:"brand-fan"})),h("div",{className:"logo-sub"},h("span",{className:"live-dot"}),"Chlazení · Topení · Klima · v"+APP_VERSION)),
     (()=>{const sel=h("select",{className:"hdr-flag hdr-lang","aria-label":"Language",onChange:e=>setLang(e.target.value)});Object.entries(LANGS).forEach(([k,v])=>{const o=h("option",{value:k},v.split(" ")[0]+" "+k.toUpperCase());if(k===LANG)o.selected=true;sel.append(o)});return sel})(),
     h("button",{className:"hdr-flag",style:{marginLeft:"6px"},onClick:()=>{state.tab="rules";store("innteo_tab","rules");render();window.scrollTo(0,0)}},(MARKETS[state.market]||MARKETS.CZ).flag+" "+state.market)
   ));

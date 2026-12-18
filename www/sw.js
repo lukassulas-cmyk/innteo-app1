@@ -1,6 +1,6 @@
 // INNTEO Sulas – service worker (offline režim)
 // Při každém vydání zvyšte VERSION, aby se stáhla nová verze aplikace.
-const VERSION = 'innteo-v4.2.0';
+const VERSION = 'innteo-v4.2.1';
 const ASSETS = [
   './',
   './index.html',
@@ -13,6 +13,8 @@ const ASSETS = [
   './icons/maskable-512.png',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
+  './icons/logo-word.png',
+  './icons/logo-fan.png',
   './fonts/inter-latin-wght-normal.woff2',
   './fonts/inter-latin-ext-wght-normal.woff2',
   './fonts/space-grotesk-latin-wght-normal.woff2',
