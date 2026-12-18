@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>Přihlášení – TČ Kompas | INNTEO</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Přihlášení a registrace pro kalkulačku tepelného čerpadla TČ Kompas od INNTEO.">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=inter:400,500,600,700|space-grotesk:500,600,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070a12;--card:#0f1523;--ink:#eef2f7;--muted:#9aa6b8;--line:#1c2435;--brand:#e4161c;--brand-d:#c10f15;--blue:light-dark(#1d5a95,#6fa9ff);--red:light-dark(#b8121a,#ff8d90);--green:light-dark(#0c8f4f,#3fd486)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,4vw,40px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:800;font-size:19px}
+.logo small{display:block;font-weight:600;font-size:12px;color:var(--muted)}
+header nav a{color:var(--muted);font-weight:600;text-decoration:none;font-size:15px}
+main{flex:1;display:grid;place-items:center;padding:24px 16px 56px}
+.card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,36px);box-shadow:0 24px 60px -24px rgba(16,24,40,.25)}
+h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:28px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}p{margin:0 0 16px}.muted{color:var(--muted)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--bg);border-radius:12px;margin:18px 0 20px}
+.tabs button{all:unset;text-align:center;padding:10px;border-radius:9px;font-weight:700;cursor:pointer;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 6px rgba(16,24,40,.12)}
+.tabs button:focus-visible{outline:3px solid var(--blue)}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 14px}label span{display:block;margin-bottom:6px}
+input{width:100%;min-height:48px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button.go{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--brand);color:#fff;font:700 16px Inter,system-ui,sans-serif;cursor:pointer;margin-top:6px;box-shadow:0 6px 16px -6px rgba(228,22,28,.42)}
+button.go:hover{background:var(--brand-d)}button.go:disabled{opacity:.6;cursor:default}
+button.go:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.err{color:var(--red);font-size:14px;min-height:1.4em;margin:8px 0 0}
+.note{background:var(--bg);border-radius:12px;padding:14px;font-size:14px}
+[hidden]{display:none!important}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:20px}footer a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/kalkulacka.html"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4161c"/><stop offset="1" stop-color="#1d5a95"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M8 15.5 16 9l8 6.5V24H8z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 19.5c1.3-1.2 2.7-1.2 4 0s2.7 1.2 4 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>TČ Kompas<small>od INNTEO</small></span></a>
+  <nav><a href="/kalkulacka.html">Zpět na kalkulačku</a></nav>
+</header>
+<main>
+  <div class="card">
+    <h1 id="title">Váš účet TČ Kompas</h1>
+    <p class="muted" id="lead">Přihlaste se a nástroje PRO se vám odemknou na každém zařízení.</p>
+    <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="in" aria-selected="true">Přihlásit se</button><button type="button" role="tab" data-tab="up" aria-selected="false">Nový účet</button></div>
+    <form id="fIn" novalidate>
+      <label><span>E-mail</span><input name="email" type="email" required autocomplete="email"></label>
+      <label><span>Heslo</span><input name="password" type="password" required autocomplete="current-password"></label>
+      <button class="go" type="submit">Přihlásit se</button>
+      <p class="err" role="alert"></p>
+    </form>
+    <form id="fUp" novalidate hidden>
+      <div class="row"><label><span>Jméno</span><input name="firstName" required autocomplete="given-name"></label><label><span>Příjmení</span><input name="lastName" autocomplete="family-name"></label></div>
+      <label><span>E-mail</span><input name="email" type="email" required autocomplete="email"></label>
+      <label><span>Heslo (aspoň 6 znaků)</span><input name="password" type="password" required minlength="6" autocomplete="new-password"></label>
+      <button class="go" type="submit">Vytvořit účet</button>
+      <p class="err" role="alert"></p>
+    </form>
+    <form id="fCode" novalidate hidden>
+      <p class="note">Na váš e-mail jsme poslali ověřovací kód. Opište ho sem.</p>
+      <label><span>Ověřovací kód</span><input name="code" required inputmode="numeric" autocomplete="one-time-code"></label>
+      <button class="go" type="submit">Ověřit</button>
+      <p class="err" role="alert"></p>
+    </form>
+    <p class="note" id="approval" hidden>Účet čeká na schválení. Jakmile ho schválíme, přijde vám e-mail.</p>
+  </div>
+</main>
+<footer>INNTEO Sulas s.r.o. · <a href="/obchodni-podminky.html">Obchodní podmínky</a> · <a href="/ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></footer>
+<script type="module">
+import { subscribeMember, getMemberState, login, register, verifyEmail } from "/js/wix/member-store.js";
+const $ = (id) => document.getElementById(id);
+const rt = new URLSearchParams(location.search).get("returnTo") || "/kalkulacka.html";
+const back = rt.charAt(0) === "/" && rt.charAt(1) !== "/" ? rt : "/kalkulacka.html";
+const forms = { in: $("fIn"), up: $("fUp"), code: $("fCode") };
+const ERR = { invalidPassword: "Nesprávné heslo.", invalidEmail: "Účet s tímto e-mailem neexistuje.", emailAlreadyExists: "Účet s tímto e-mailem už existuje – přihlaste se.", resetPassword: "Je potřeba obnovit heslo. Napište nám na info@innteo.net." };
+function showOnly(el) { [forms.in, forms.up, forms.code, $("approval")].forEach((x) => (x.hidden = x !== el)); document.querySelector(".tabs").hidden = el === forms.code || el === $("approval"); }
+function tab(name) { document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === name)); showOnly(forms[name]); }
+document.querySelector(".tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) tab(b.dataset.tab); });
+function show(r, form) {
+  if (r.state === "SUCCESS") { location.assign(back); return; }
+  if (r.state === "EMAIL_VERIFICATION_REQUIRED") { showOnly(forms.code); return; }
+  if (r.state === "OWNER_APPROVAL_REQUIRED") { showOnly($("approval")); return; }
+  form.querySelector(".err").textContent = ERR[r.errorCode] || r.error || "Nepodařilo se. Zkontrolujte údaje a zkuste to znovu.";
+}
+function bind(form, action) {
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const b = form.querySelector("button[type=submit]");
+    b.disabled = true; form.querySelector(".err").textContent = "";
+    action(form.elements).then((r) => show(r, form)).catch((err) => show({ state: "FAILURE", error: err && err.message ? err.message : String(err) }, form)).then(() => { b.disabled = false; });
+  });
+}
+bind(forms.in, (f) => login(f.email.value.trim(), f.password.value));
+bind(forms.up, (f) => register(f.email.value.trim(), f.password.value, { firstName: f.firstName.value.trim(), lastName: f.lastName.value.trim() }));
+bind(forms.code, (f) => verifyEmail(f.code.value.trim()));
+subscribeMember((s) => { if (!s.loading && s.loggedIn) location.replace(back); });
+const s0 = getMemberState(); if (!s0.loading && s0.loggedIn) location.replace(back);
+</script>
+</body>
+</html>
