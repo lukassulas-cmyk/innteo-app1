@@ -1,0 +1,8 @@
+{
+  "appId": "cz.innteo.nemcina",
+  "appName": "Němčina do práce",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0f3d2e"
+  }
+}

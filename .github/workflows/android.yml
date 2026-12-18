@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, 'claude/**']
     tags: ['v*']
-    paths-ignore: ['tc/**']
+    paths-ignore: ['tc/**', 'nemcina/**', '.github/workflows/nemcina-android.yml']
   pull_request:
   workflow_dispatch:
 

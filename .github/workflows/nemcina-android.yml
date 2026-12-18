@@ -1,0 +1,107 @@
+name: Němčina do práce – Android
+
+# Sestaví Android aplikaci „Němčina do práce“ (složka nemcina/).
+# Bez secrets: testovací APK (debug) ke stažení z Artifacts.
+# Se secrets NEMCINA_KEYSTORE_*: podepsané APK + AAB pro Google Play.
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    tags: ['nemcina-v*']
+    paths: ['nemcina/**', '.github/workflows/nemcina-android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nemcina-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: nemcina
+    env:
+      HAS_KEYSTORE: ${{ secrets.NEMCINA_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: nemcina/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Kontrola webové části
+        run: node scripts/check.mjs
+
+      - name: Instalace závislostí
+        run: npm ci
+
+      - name: Vygenerování Android projektu
+        run: |
+          npx cap add android
+          npm run android:icons
+          npx cap sync android
+          sed -i 's/-all\.zip/-bin.zip/; s/^networkTimeout=.*/networkTimeout=120000/' android/gradle/wrapper/gradle-wrapper.properties
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Verze aplikace
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          CODE=${{ github.run_number }}
+          sed -i "s/versionCode [0-9]*/versionCode $CODE/; s/versionName \"[^\"]*\"/versionName \"$VERSION\"/" android/app/build.gradle
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Build APK (debug)
+        working-directory: nemcina/android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Build podepsaného APK a AAB (release)
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.NEMCINA_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.NEMCINA_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.NEMCINA_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.NEMCINA_KEY_PASSWORD }}
+        working-directory: nemcina/android
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
+          ./gradlew assembleRelease bundleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file=$PWD/release.keystore \
+            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+          rm release.keystore
+
+      - name: Přejmenování výstupů
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/Nemcina-${VERSION}-debug.apk"
+          if [ -f android/app/build/outputs/apk/release/app-release.apk ]; then
+            cp android/app/build/outputs/apk/release/app-release.apk "dist/Nemcina-${VERSION}.apk"
+            cp android/app/build/outputs/bundle/release/app-release.aab "dist/Nemcina-${VERSION}.aab"
+          fi
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nemcina-android-${{ env.VERSION }}
+          path: nemcina/dist/*
+
+      - name: GitHub Release (při tagu nemcina-v*)
+        if: startsWith(github.ref, 'refs/tags/nemcina-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: nemcina/dist/*
+          generate_release_notes: true
