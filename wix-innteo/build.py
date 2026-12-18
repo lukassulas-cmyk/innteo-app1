@@ -69,6 +69,7 @@ def build_index():
                "  :`<h3>Aktivovat licenci</h3><p class=\"muted small\">Zaplatili jste PRO přes web? Stačí se <a href=\"/prihlaseni.html?returnTo=%2Fkalkulacka.html\">přihlásit</a>, odemkne se samo. Licenční klíč z e-mailu (po platbě na fakturu) vložte sem:</p>",
                s, count=1, flags=re.S)
     assert 'wxOut' in s, 'keyDialog nenahrazen'
+    s = rep(s, '<p class="muted">Vložte licenční klíč z e-mailu. Začíná znaky TCP1-.</p>', '')
     s = rep(s, "  if(t.id==='keyOut'){", "  if(t.id==='wxOut'){$('dlg').close();WX.logout&&WX.logout('/kalkulacka.html').catch(()=>{});return}\n  if(t.id==='keyOut'){")
     # --- ceník: ceny z Wixu, nákup přes Wix checkout ---
     s = rep(s, "price:PR.home,per:'jednorázově, bez předplatného'", "price:PR.home,wp:'home',per:'jednorázově, bez předplatného'")
@@ -275,7 +276,17 @@ def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, 'kalkulacka'))
-    open(os.path.join(OUT, 'kalkulacka.html'), 'w', encoding='utf-8').write(build_index())
+    html = build_index()
+    # styly a skript do samostatných souborů (menší přenosy, lepší cache)
+    i = html.index('<style>'); j = html.index('</style>', i)
+    css = html[i + len('<style>'):j].strip('\n') + '\n'
+    html = html[:i] + '<link rel="stylesheet" href="/kalkulacka/app.css">' + html[j + len('</style>'):]
+    k = html.rindex('<script>\n{'); m = html.index('</script>', k)
+    js = html[k + len('<script>\n'):m].strip('\n') + '\n'
+    html = html[:k] + '<script src="/kalkulacka/app.js"></script>' + html[m + len('</script>'):]
+    open(os.path.join(OUT, 'kalkulacka.html'), 'w', encoding='utf-8').write(html)
+    open(os.path.join(OUT, 'kalkulacka', 'app.css'), 'w', encoding='utf-8').write(css)
+    open(os.path.join(OUT, 'kalkulacka', 'app.js'), 'w', encoding='utf-8').write(js)
     open(os.path.join(OUT, 'obchodni-podminky.html'), 'w', encoding='utf-8').write(build_terms())
     open(os.path.join(OUT, 'prihlaseni.html'), 'w', encoding='utf-8').write(LOGIN)
     open(os.path.join(OUT, 'kalkulacka', 'config.js'), 'w', encoding='utf-8').write(build_config())

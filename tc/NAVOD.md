@@ -29,7 +29,7 @@ Orientačně: 1 500 návštěv měsíčně → ~2 % poptávek = 30 poptávek →
 
 ## Jak prodat licenci (dnes, bez platební brány)
 
-1. Zákazník klikne v Ceníku na „Koupit“ → pošle objednávku e-mailem na info@innteo.cz.
+1. Zákazník klikne v Ceníku na „Koupit“ → pošle objednávku e-mailem na info@innteo.net.
 2. Vystavíte fakturu. Po zaplacení otevřete `…/tc/licence.html`.
 3. Při prvním použití vložte **soukromý klíč** ze souboru `TAJNE-licencni-klic.txt` (prohlížeč si ho zapamatuje).
 4. Vyplňte jméno/e-mail zákazníka, plán a platnost → **Vydat klíč** → zkopírujte připravený text do e-mailu.
@@ -47,8 +47,8 @@ Orientačně: 1 500 návštěv měsíčně → ~2 % poptávek = 30 poptávek →
 
 ## Poptávky chodí na e-mail – jednorázová aktivace
 
-Poptávky z formuláře odesílá služba FormSubmit přímo na **info@innteo.cz** (i s celým výpočtem).
-**Po první poptávce přijde na info@innteo.cz e-mail „Action Required: Activate FormSubmit“ – klikněte na Activate.**
+Poptávky z formuláře odesílá služba FormSubmit přímo na **info@innteo.net** (i s celým výpočtem).
+**Po první poptávce přijde na info@innteo.net e-mail „Action Required: Activate FormSubmit“ – klikněte na Activate.**
 Teprve pak chodí poptávky automaticky. Doporučuji si hned poslat zkušební poptávku sami.
 Kdyby služba nefungovala, formulář zákazníkovi nabídne odeslání přes jeho e-mail, žádná poptávka se neztratí.
 
