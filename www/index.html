@@ -97,7 +97,7 @@ h2.sec,.card-title,.logo-text{font-family:var(--fh)}
 .brand-word b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo-sub{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:9.5px;letter-spacing:.18em}
 .live-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(228,22,28,.6);animation:pulse 2s infinite}
-.hdr-flag{margin-left:auto;padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:12px;font-weight:600;cursor:pointer}
+.hdr-lang{appearance:none;-webkit-appearance:none;text-align:center}.header>div:nth-child(2){flex:1;min-width:0}.logo-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hdr-flag{white-space:nowrap;flex:none;margin-left:auto;padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:12px;font-weight:600;cursor:pointer}
 .tabs{margin-top:12px;gap:6px;border-bottom:none;padding-bottom:4px}
 .tab{font-family:inherit;border-radius:999px;padding:8px 13px;font-size:12px;font-weight:600;background:rgba(15,21,35,.7)}
 .tab.active{border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;color:#fff;box-shadow:0 6px 22px rgba(228,22,28,.22)}
@@ -136,6 +136,7 @@ input.inp:focus,select.inp:focus,textarea.inp:focus{border-color:var(--cold);box
 </head>
 <body>
 <div class="app" id="app"></div>
+<script src="i18n.js"></script>
 
 <script>
 // ════════════════════════════════════════════════════════════
@@ -143,7 +144,7 @@ input.inp:focus,select.inp:focus,textarea.inp:focus{border-color:var(--cold);box
 // PWA (web) + Android aplikace (Capacitor) – viz README.md
 // ════════════════════════════════════════════════════════════
 
-const APP_VERSION="4.1.0";
+const APP_VERSION="4.2.0";
 const TABS=["rules","protocol","checklist","errors","diag","calc","pt","fgas","clients","mar","codesys","cheat","ref","data"];
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const IS_NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
@@ -154,7 +155,7 @@ function load(key,def){try{const v=localStorage.getItem(key);return v?JSON.parse
 function store(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){toast("⚠️ Nelze uložit data: "+e.message)}}
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 function today(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().split("T")[0]}
-function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),3200)}
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=typeof T==="function"?T(msg):msg;document.body.append(t);setTimeout(()=>t.remove(),3200)}
 
 // Uložení souboru: v Android aplikaci přes systémové sdílení, na webu stažením
 async function saveFile(name,content,mime){
@@ -179,6 +180,45 @@ async function saveFile(name,content,mime){
   return true;
 }
 function safeName(s){return String(s||"INNTEO").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]+/g,"_")}
+
+
+// ── JAZYKY (i18n) ──────────────────────────────────────────
+const LANGS={cs:"🇨🇿 Čeština",en:"🇬🇧 English",de:"🇩🇪 Deutsch",pl:"🇵🇱 Polski"};
+let LANG=(()=>{const s=load("innteo_lang",null);if(LANGS[s])return s;const n=(navigator.language||"cs").slice(0,2).toLowerCase();return LANGS[n]?n:(n==="sk"?"cs":"en")})();
+function L3(en,de,pl){return {en,de,pl}[LANG]}
+const PATS=[
+ [/^(R\S+) – Saturační tlak \(bar gauge\)$/,m=>m[1]+L3(" – Saturation pressure (bar gauge)"," – Sättigungsdruck (bar Überdruck)"," – Ciśnienie nasycenia (bar nadciśn.)")],
+ [/^⚡ Co musím u tohohle zařízení\? (\S+)$/,m=>L3("⚡ What does this unit require? ","⚡ Was gilt für diese Anlage? ","⚡ Czego wymaga to urządzenie? ")+m[1]],
+ [/^(\S+) (.+) – co platí$/,m=>m[1]+" "+T(m[2])+L3(" – what applies"," – was gilt"," – co obowiązuje")],
+ [/^🗂️ Archiv protokolů \((\d+)\)$/,m=>L3("🗂️ Report archive (","🗂️ Protokollarchiv (","🗂️ Archiwum protokołów (")+m[1]+")"],
+ [/^Chlazení · Topení · Klima · v(.+)$/,m=>L3("Cooling · Heating · Climate · v","Kälte · Heizung · Klima · v","Chłodzenie · Ogrzewanie · Klima · v")+m[1]],
+ [/^✓ (.+)$/,m=>"✓ "+T(m[1])],
+ [/^Kontrola těsnosti každých (\d+) měsíců$/,m=>L3("Leak check every "+m[1]+" months","Dichtheitsprüfung alle "+m[1]+" Monate","Kontrola szczelności co "+m[1]+" mies.")],
+ [/^Limit úniku (\d+) % ročně$/,m=>L3("Leak-rate limit "+m[1]+" % per year","Leckraten-Grenzwert "+m[1]+" % pro Jahr","Limit wycieku "+m[1]+" % rocznie")],
+ [/^Datum: (.*)$/,m=>L3("Date: ","Datum: ","Data: ")+m[1]],
+ [/^Technik: (.*)$/,m=>L3("Technician: ","Techniker: ","Technik: ")+m[1]],
+ [/^Protokol – (.*)$/,m=>L3("Report – ","Protokoll – ","Protokół – ")+m[1]],
+];
+function T(s){
+  if(LANG==="cs"||s==null)return s;
+  const m=window.I18N&&I18N[LANG];
+  if(m&&Object.prototype.hasOwnProperty.call(m,s))return m[s];
+  for(const[re,f]of PATS){const x=s.match(re);if(x)return f(x)}
+  return s;
+}
+function translateTree(root){
+  if(LANG==="cs"||!root)return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){const raw=n.nodeValue,t=raw.trim();if(!t||t.length>400)continue;const r=T(t);if(r!==t)n.nodeValue=raw.replace(t,r)}
+  root.querySelectorAll&&root.querySelectorAll("[placeholder],[title]").forEach(e=>{if(e.placeholder){const r=T(e.placeholder.trim());if(r)e.placeholder=r}if(e.title)e.title=T(e.title)});
+}
+function translateHtml(html){
+  if(LANG==="cs")return html;
+  try{const doc=new DOMParser().parseFromString(html,"text/html");doc.documentElement.lang=LANG;doc.title=T(doc.title);translateTree(doc.body);return "<!DOCTYPE html>"+doc.documentElement.outerHTML}catch(e){return html}
+}
+function setLang(l){LANG=LANGS[l]?l:"cs";store("innteo_lang",LANG);document.documentElement.lang=LANG;render()}
+document.documentElement.lang=LANG;
+(()=>{const c=window.confirm.bind(window),a=window.alert.bind(window);window.confirm=m=>c(T(m));window.alert=m=>a(T(m))})();
 
 // ── DATA ───────────────────────────────────────────────────
 
@@ -899,7 +939,8 @@ function render(){
   app.append(h("div",{className:"header"},
     h("div",{innerHTML:brandFan(38),style:{display:"flex"}}),
     h("div",null,h("div",{className:"brand-word",innerHTML:"INN<b>TEO</b>"}),h("div",{className:"logo-sub"},h("span",{className:"live-dot"}),"Chlazení · Topení · Klima · v"+APP_VERSION)),
-    h("button",{className:"hdr-flag",onClick:()=>{state.tab="rules";store("innteo_tab","rules");render();window.scrollTo(0,0)}},(MARKETS[state.market]||MARKETS.CZ).flag+" "+state.market)
+    (()=>{const sel=h("select",{className:"hdr-flag hdr-lang","aria-label":"Language",onChange:e=>setLang(e.target.value)});Object.entries(LANGS).forEach(([k,v])=>{const o=h("option",{value:k},v.split(" ")[0]+" "+k.toUpperCase());if(k===LANG)o.selected=true;sel.append(o)});return sel})(),
+    h("button",{className:"hdr-flag",style:{marginLeft:"6px"},onClick:()=>{state.tab="rules";store("innteo_tab","rules");render();window.scrollTo(0,0)}},(MARKETS[state.market]||MARKETS.CZ).flag+" "+state.market)
   ));
   
   // Tabs
@@ -938,6 +979,7 @@ function render(){
     case"data":renderData(content);break;
   }
   app.append(content);
+  translateTree(app);
 }
 
 // Helper to create field
@@ -1040,24 +1082,24 @@ function leakVerdict(m,lc){
   if(m.region==="EU"||m.region==="GB"){
     const lim=(m.region==="EU"&&lc.herm)?10:5;
     const residHit=false;
-    if(t<lim&&!residHit){out.interval="Bez povinné kontroly těsnosti";out.note=lc.herm?"Hermeticky uzavřené zařízení pod 10 t CO₂e.":"Náplň pod 5 t CO₂e.";if(m.region==="EU"&&lc.herm&&kg>2&&r.gwp>0)out.note+=" U nefluorovaných HFO z přílohy II platí limity v kg – ověřte v čl. 4 nařízení.";return out}
+    if(t<lim&&!residHit){out.interval="Bez povinné kontroly těsnosti";out.note=T(lc.herm?"Hermeticky uzavřené zařízení pod 10 t CO₂e.":"Náplň pod 5 t CO₂e.");if(m.region==="EU"&&lc.herm&&kg>2&&r.gwp>0)out.note+=T(" U nefluorovaných HFO z přílohy II platí limity v kg – ověřte v čl. 4 nařízení.");return out}
     let mo=t>=500?3:t>=50?6:12; if(lc.lds)mo*=2;
     out.level=t>=500?"hi":t>=50?"mid":"low";
     out.interval="Kontrola těsnosti každých "+mo+" měsíců";
-    out.note=(t>=500?"Systém detekce úniků je POVINNÝ. ":"")+(residHit&&t<5?"Zařízení v obytné budově s náplní ≥3 kg – kontrola dle EU 2024/573. ":"")+"Záznamy uchovat "+(m.region==="EU"?"min. 5 let":"min. 5 let")+".";
-    if(r.gwp>=2500)out.note+=" Chladivo s GWP ≥ 2500 – servis jen recyklovaným/regenerovaným chladivem.";
+    out.note=(t>=500?T("Systém detekce úniků je POVINNÝ. "):"")+T("Záznamy uchovat min. 5 let.");
+    if(r.gwp>=2500)out.note+=T(" Chladivo s GWP ≥ 2500 – servis jen recyklovaným/regenerovaným chladivem.");
     return out;
   }
   if(m.region==="US"){
     const lb=kg/0.45359237;
-    if(lb<15||r.gwp<=53){out.interval="Mimo leak-repair pravidla AIM Act";out.note=lb<15?"Náplň pod 15 lb.":"GWP ≤ 53.";return out}
-    if(lc.type==="ac"&&lc.resid){out.interval="Bytová / lehká komerční klimatizace – výjimka";out.note="Platí §608 (recyklace, certifikovaný technik), ne leak-rate limity.";return out}
+    if(lb<15||r.gwp<=53){out.interval="Mimo leak-repair pravidla AIM Act";out.note=T(lb<15?"Náplň pod 15 lb.":"GWP ≤ 53.");return out}
+    if(lc.type==="ac"&&lc.resid){out.interval="Bytová / lehká komerční klimatizace – výjimka";out.note=T("Platí §608 (recyklace, certifikovaný technik), ne leak-rate limity.");return out}
     const rate=lc.type==="comref"?20:lc.type==="ipr"?30:10;
     out.level="mid";out.interval="Limit úniku "+rate+" % ročně";
-    out.note="Při překročení oprava do 30 dnů + ověřovací testy. "+((lc.type!=="ac"&&lb>=500)?"Inspekce čtvrtletně.":"Inspekce ročně.")+" Záznamy 3 roky.";
+    out.note=T("Při překročení oprava do 30 dnů + ověřovací testy. ")+T((lc.type!=="ac"&&lb>=500)?"Inspekce čtvrtletně.":"Inspekce ročně.")+T(" Záznamy 3 roky.");
     return out;
   }
-  out.interval="Bez celostátní povinné kontroly";out.note="Doporučeno: roční kontrola a záznam do protokolu – argument pro korporátní klienty.";return out;
+  out.interval="Bez celostátní povinné kontroly";out.note=T("Doporučeno: roční kontrola a záznam do protokolu – argument pro korporátní klienty.");return out;
 }
 
 function brandFan(size){
@@ -1095,6 +1137,7 @@ function renderRules(c){
       h("div",{style:{fontSize:"11px",color:"var(--dim)",letterSpacing:".08em",textTransform:"uppercase"}},v.t.toFixed(2)+" t CO₂e · "+v.kg.toFixed(2)+" kg · GWP "+v.gwp),
       h("div",{className:"big",style:{color:col,marginTop:"4px"}},v.interval),
       h("div",{style:{fontSize:"12.5px",marginTop:"6px",lineHeight:"1.5"}},v.note)));
+    translateTree(box);
   }
   upd();
   c.append(calc);
@@ -1207,7 +1250,7 @@ function archiveProtocol(f){
 }
 
 function printProtocol(f,ri){
-  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Protokol – ${esc(state.company.name)}</title>
+  let html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Protokol – ${esc(state.company.name)}</title>
 <style>*{margin:0;box-sizing:border-box}body{font-family:'Segoe UI',Arial;font-size:10pt;padding:25px;max-width:780px;margin:0 auto}
 h1{font-size:16pt;color:#E4161C;border-bottom:3px solid #E4161C;padding-bottom:6px}h2{font-size:12pt;margin:14px 0 6px;border-left:4px solid #E4161C;padding-left:8px}
 table{width:100%;border-collapse:collapse;margin:6px 0}td{padding:5px 8px;border:1px solid #d1d5db;font-size:9pt}td:first-child{background:#f3f4f6;font-weight:600;width:28%}
@@ -1227,8 +1270,9 @@ table{width:100%;border-collapse:collapse;margin:6px 0}td{padding:5px 8px;border
 ${f.parts?"<h2>Materiál</h2><div class='box'>"+esc(f.parts)+"</div>":""}
 ${f.hours?"<div style='background:#FDECEC;border:1px solid #E4161C;border-radius:5px;padding:8px;margin:8px 0;font-size:9pt'>Čas: <strong>"+esc(f.hours)+" h</strong></div>":""}
 <div class="footer"><div class="sig"><div class="sig-line"></div><span>Technik</span><br><strong>${esc(f.techName)||""}</strong></div><div class="sig"><div class="sig-line"></div><span>Zákazník</span><br><strong>${esc(f.clientName)||""}</strong></div></div>
-<div style="text-align:center;margin-top:20px;font-size:7pt;color:#999">${esc(state.company.name)} • ${new Date().toLocaleString("cs-CZ")}</div></body></html>`;
-  saveFile('servisni-protokol-'+safeName(f.clientName)+'-'+f.serviceDate+'.html',html,'text/html')
+<div style="text-align:center;margin-top:20px;font-size:7pt;color:#999">${esc(state.company.name)} • ${new Date().toLocaleString({cs:"cs-CZ",en:"en-GB",de:"de-DE",pl:"pl-PL"}[LANG]||"cs-CZ")}</div></body></html>`;
+  html=translateHtml(html);
+  saveFile(L3('service-report-','serviceprotokoll-','protokol-serwisowy-')&&LANG!=='cs'?L3('service-report-','serviceprotokoll-','protokol-serwisowy-')+safeName(f.clientName)+'-'+f.serviceDate+'.html':'servisni-protokol-'+safeName(f.clientName)+'-'+f.serviceDate+'.html',html,'text/html')
     .then(ok=>{if(ok&&!IS_NATIVE&&!IS_IOS)toast('📄 Protokol stažen – otevřete ho a vytiskněte / uložte jako PDF (Ctrl+P).');})
     .catch(e=>{
       try{const w=window.open("","_blank");w.document.write(html);w.document.close();setTimeout(()=>w.print(),500);}
