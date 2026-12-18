@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
-<title>Vydání licence – Kalkulačka TČ</title>
+<title>Vydání licence – TČ Kompas</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <style>
@@ -48,7 +48,7 @@ $('go').addEventListener('click',async()=>{
     const body=b64u(new TextEncoder().encode(JSON.stringify(payload)));
     const sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(body));
     const code='TCP1-'+body+'.'+b64u(sig);
-    $('out').value=`${code}\n\n---\nDobrý den,\n\nděkujeme za zakoupení ${payload.p==='firma'?'PRO Firma':'PRO Domácnost'} pro Kalkulačku tepelného čerpadla.\n\nVáš licenční klíč:\n${code}\n\nAktivace: otevřete kalkulačku, dole v Ceníku klikněte na „Mám licenční klíč“ a klíč vložte.${payload.x?'\nPlatnost do: '+payload.x:''}\n\nS pozdravem\nINNTEO Sulas s.r.o.`;
+    $('out').value=`${code}\n\n---\nDobrý den,\n\nděkujeme za zakoupení ${payload.p==='firma'?'PRO Firma':'PRO Domácnost'} pro TČ Kompas – kalkulačku tepelného čerpadla.\n\nVáš licenční klíč:\n${code}\n\nAktivace: otevřete TČ Kompas, nahoře klikněte na „Mám licenci“ a klíč vložte.${payload.x?'\nPlatnost do: '+payload.x:''}\n\nS pozdravem\nINNTEO Sulas s.r.o.`;
     $('msg').textContent='Hotovo. Text zkopírujte do e-mailu zákazníkovi.';
   }catch(e){$('msg').textContent='Chyba: soukromý klíč není platný ('+e.message+').'}
 });

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>Ochrana osobních údajů – TČ Kompas</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ochrana osobních údajů služby TČ Kompas – kalkulačky tepelného čerpadla.">
+<script src="config.js"></script>
+<style>
+@font-face{font-family:Jakarta;font-display:swap;font-weight:200 800;src:url(fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+20A0-20C0,U+2113,U+A720-A7FF}
+@font-face{font-family:Jakarta;font-display:swap;font-weight:200 800;src:url(fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1320);--ink:light-dark(#0f1b2d,#eef2f7);--muted:light-dark(#56667c,#9db0c6);--line:light-dark(#e3e8ef,#23334c);--soft:light-dark(#f5f7fa,#0f1a2a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Jakarta,system-ui,sans-serif}
+header{border-bottom:1px solid var(--line)}header div,main{max-width:760px;margin:0 auto;padding:0 20px}
+header div{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+header a{font-weight:800;font-size:18px;text-decoration:none;color:inherit;display:flex;gap:10px;align-items:center}
+header nav a{font-weight:600;font-size:15px;color:var(--muted)}
+main{padding-block:40px 72px}h1{font-size:clamp(30px,4vw,40px);line-height:1.15;letter-spacing:-.03em;margin:0 0 8px}
+h2{font-size:20px;margin:32px 0 8px;letter-spacing:-.01em}p,li{color:var(--ink)}.muted{color:var(--muted)}
+.box{background:var(--soft);border-radius:14px;padding:16px 20px;margin:20px 0}a{color:#d4560c}
+</style>
+</head>
+<body>
+<header><div><a href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#f26b1d"/><path d="M8 15.5 16 9l8 6.5V24H8z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 19.5c1.3-1.2 2.7-1.2 4 0s2.7 1.2 4 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>TČ Kompas</a><nav><a href="./">Zpět na kalkulačku</a></nav></div></header>
+<main>
+<h1>Ochrana osobních údajů</h1>
+<p class="muted">Platné od 18. 12. 2026</p>
+<div class="box" id="seller"></div>
+<p>Na ochraně soukromí nám záleží. Kalkulačka je navržená tak, aby o vás věděla co nejméně.</p>
+<h2>Kalkulačka</h2>
+<p>Údaje, které do kalkulačky zadáte (plocha domu, topení apod.), a uložené projekty zůstávají pouze ve vašem prohlížeči (localStorage). Nikam se neodesílají a provozovatel k nim nemá přístup. Smazat je můžete vymazáním dat stránky v prohlížeči.</p>
+<h2>Poptávkový formulář</h2>
+<p>Pokud odešlete poptávku, zpracováváme jméno, e-mail, telefon, obec, poznámku a souhrn výpočtu. Účelem je vypracování nabídky a komunikace s vámi (právní základ: opatření před uzavřením smlouvy na vaši žádost). Data předává na e-mail provozovatele služba FormSubmit (formsubmit.co). Údaje uchováváme nejdéle 2 roky od posledního kontaktu, pokud nevznikne smluvní vztah.</p>
+<h2>Objednávky licencí</h2>
+<p>Při nákupu zpracováváme údaje potřebné k fakturaci a dodání licence (jméno nebo firma, IČO, e-mail). Účetní doklady uchováváme po dobu stanovenou zákonem. Platby kartou zpracovává platební brána; údaje o kartě provozovatel nevidí.</p>
+<h2>Hosting a cookies</h2>
+<p>Web je hostován na GitHub Pages, který může v serverových protokolech dočasně zaznamenat IP adresu z bezpečnostních důvodů. Web nepoužívá reklamní ani analytické cookies. Písma jsou uložena přímo na webu, nenačítají se od třetích stran.</p>
+<h2>Vaše práva</h2>
+<p>Máte právo na přístup k údajům, jejich opravu, výmaz, omezení zpracování, přenositelnost a vznesení námitky. Stačí napsat na e-mail provozovatele níže. Můžete se také obrátit na Úřad pro ochranu osobních údajů (www.uoou.cz).</p>
+<p>Správce osobních údajů: <span data-c="company"></span>, kontakt: <span data-c="email"></span>.</p>
+</main>
+<script>
+{const C=window.TC_CONFIG||{};const e=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('seller').innerHTML=`<b>${e(C.company)}</b>${C.ico?'<br>IČO: '+e(C.ico):''}${C.address?'<br>Sídlo: '+e(C.address):''}<br>E-mail: <a href="mailto:${e(C.email)}">${e(C.email)}</a>${C.phone?'<br>Telefon: '+e(C.phone):''}`;
+document.querySelectorAll('[data-c]').forEach(n=>n.textContent=C[n.dataset.c]||'');}
+</script>
+</body>
+</html>

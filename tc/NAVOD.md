@@ -1,4 +1,8 @@
-# Kalkulačka tepelného čerpadla – návod k provozu a prodeji
+# TČ Kompas – kalkulačka tepelného čerpadla: návod k provozu a prodeji
+
+> **Všechna nastavení firmy jsou v jednom souboru `tc/config.js`:** IČO, sídlo, telefon, e-mail,
+> odkazy na platební bránu, ceny. Doplňte hlavně **IČO a sídlo** – zobrazí se v patičce
+> a v obchodních podmínkách (`tc/podminky.html`), bez nich by prodej licencí nebyl v pořádku.
 
 **Co to je:** webová aplikace pro domácnosti „Vyplatí se mi tepelné čerpadlo?“. Člověk zadá dům a současné topení
 a hned vidí potřebný výkon, roční úsporu, návratnost a splátku bezúročného úvěru NZÚ 2026. Každý výpočet končí
@@ -38,7 +42,7 @@ Orientačně: 1 500 návštěv měsíčně → ~2 % poptávek = 30 poptávek →
 1. Založte účet na stripe.com (nebo Comgate / GoPay pro české platby a QR).
 2. Vytvořte 3 *Payment Links*: 199 Kč jednorázově, 490 Kč měsíčně, 4 900 Kč ročně.
 3. U každého nastavte po zaplacení přesměrování na `https://lukassulas-cmyk.github.io/innteo-app1/tc/#zaplaceno`.
-4. Odkazy vložte do `tc/index.html` → `CONFIG.payLinks` (`home`, `firmM`, `firmY`).
+4. Odkazy vložte do `tc/config.js` → `payLinks` (`home`, `firmM`, `firmY`).
 5. Stripe vám pošle e-mail o platbě → vydáte klíč postupem výše.
 
 ## Poptávky chodí na e-mail – jednorázová aktivace
@@ -64,5 +68,5 @@ Kdyby služba nefungovala, formulář zákazníkovi nabídne odeslání přes je
 
 ## Úprava čísel
 
-Výchozí ceny energií, investic a dotací jsou v `tc/index.html` v objektech `FUEL`, `DEF` a `SRC`.
+Ceny licencí jsou v `tc/config.js` (`prices`). Výchozí ceny energií, investic a dotací jsou v `tc/index.html` v objektech `FUEL`, `DEF` a `SRC`.
 Podmínky NZÚ ověřujte na novazelenausporam.cz a čísla upravte, když se změní.
